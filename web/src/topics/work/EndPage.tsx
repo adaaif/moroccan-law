@@ -58,7 +58,8 @@ export default function EndPage({ slug }: { slug: string }) {
   const detail = (l: (typeof lines)[number]) => l.key === 'notice'
     ? (l.detail.months ? t('end.detail.noticeMonths', { n: l.detail.months }) : t('end.detail.noticeDays', { n: l.detail.days }))
     : l.key === 'severance' ? t('end.detail.severance', { hours: l.detail.hours, hourly: nf.format(Number(l.detail.hourly)) })
-      : l.key === 'leave' ? t('end.detail.leave', { days: l.detail.days })
+      : l.key === 'leave' ? (Number(l.detail.notice) > 0 ? t('end.detail.leaveNotice', { days: l.detail.days, notice: l.detail.notice })
+        : t('end.detail.leave', { days: l.detail.days }))
         : t('end.detail.damages', { years: l.detail.years });
   const share = () => whatsapp([t('end.message'), ...owed.map((l) => `${t(`end.line.${l.key}`)}: ${dh(l.amount)}`),
     `${t('end.total')}: ${dh(total)}`, here()].join('\n'));

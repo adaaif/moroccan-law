@@ -1,9 +1,12 @@
 """How a reader came to a visit's first page, read from the referring site's host when the browser did not say it
-(page.shown's `source`): a search engine, an assistant, a social network or a messenger, another site, or none.
-Only the host is ever sent, never the page it came from: what was searched or asked stays with the reader.
+(page.shown's `source`): a search engine, an assistant, a social network or a messenger, the site's own phone app,
+another site, or none. Only the host is ever sent, never the page it came from: what was searched or asked stays with
+the reader.
 
 A phone's app that opens the site gives its package as the host (`android-app://com.whatsapp/`): the few that matter
-are named with the sites."""
+are named with the sites. The site's own app, «الإرث المغربي», marks its links (`ref=irth-app`), and the browser says
+'app' itself; its id (APP_PACKAGE) is read here for a link that came without the mark."""
+from django.conf import settings
 
 SEARCH = ('google', 'bing', 'duckduckgo', 'yahoo', 'yandex', 'ecosia', 'qwant', 'baidu', 'brave', 'startpage')
 # What stands before a search engine's name in its hosts: «www.google.co.ma», «search.brave.com», «r.search.yahoo.com».
@@ -31,10 +34,12 @@ def _search_engine(host: str) -> bool:
 
 
 def of(ref: str | None) -> str:
-    """'search', 'assistant', 'social', 'site', or 'direct' when no host came."""
+    """'search', 'assistant', 'social', 'app', 'site', or 'direct' when no host came."""
     if not ref:
         return 'direct'
     host = ref.lower()
+    if settings.APP_PACKAGE and host == settings.APP_PACKAGE.lower():
+        return 'app'
     if _under(host, ASSISTANTS):
         return 'assistant'
     if _under(host, SOCIAL):

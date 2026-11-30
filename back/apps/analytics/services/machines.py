@@ -102,7 +102,9 @@ FAMILIES = [(name, re.compile(pattern, re.I)) for name, pattern in (
 
 # The kinds of address: Django's doors, the assistants' MCP server, the admin and files, then the pages' (registry.KINDS).
 KINDS = ('api', 'mcp', 'admin', 'file') + registry.KINDS
-FOLDERS =('/assets/', '/static/', '/media/', '/fonts/', '/brand/', '/icons/', '/geo/', '/blog/posters/', '/sitemaps/')
+# /app/updates/: the phone app's updates (deploy/nginx.conf), whose assets have no extension.
+FOLDERS =('/assets/', '/static/', '/media/', '/fonts/', '/brand/', '/icons/', '/geo/', '/blog/posters/', '/sitemaps/',
+          '/app/updates/')
 FILE = re.compile(r'\.(js|mjs|css|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|otf|json|xml|txt|webmanifest|wasm|gz|br|'
                   r'pdf|mp3|m4a|aac|mp4)$', re.I)
 # The pages, by their address's first part, as the comment above registry.KINDS gives them; /ma/, /bo/, /topics/ and
@@ -116,7 +118,7 @@ PAGES = {
     'forgot': 'account', 'reset': 'account', 'connect': 'account', 'auth': 'account', 'letters': 'account',
     'review': 'account',
     'about': 'page', 'data': 'page', 'rules': 'page', 'privacy': 'page', 'corrections': 'page', 'check': 'page',
-    'ai': 'page',
+    'ai': 'page', 'app': 'page',
     'embed': 'embed',
 }
 
@@ -162,6 +164,9 @@ def kind_of(path: str) -> str:
         return 'topic'
     if first == 'blog':
         return 'post' if len(parts) >= 2 else 'blog'
+    if first == 'app' and len(parts) > 1:
+        # /app is a page; under it, the file the phone app reads once a day (/app/irth.json) is no page shown.
+        return 'file' if FILE.search(parts[-1]) else 'other'
     if first in PAGES:
         return PAGES[first]
     return 'file' if FILE.search(parts[-1]) else 'other'

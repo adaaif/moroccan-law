@@ -1118,7 +1118,11 @@
   lead:
     ar: 'البرلمان والنقابات والخبراء والصحافة: كل واحد بالعنوان ديالو كما نشر، والتاريخ، وجملة وحدة منسوبة ليه، والرابط للمقال كامل. الأرقام ديال القانون كناخذوها غير من النص.'
     fr: 'Le Parlement, les syndicats, les experts et la presse : chacun avec son titre tel que publié, sa date, une phrase attribuée et le lien vers l’article. Les chiffres de la loi viennent du texte seul.'
-  checked_on: '2026-11-15'
+  checked_on: '2026-11-28'
+  # Nine more on 28 Nov 2026, the bill before the Chamber of Councillors (the minister's presentation and reply, the
+  # groups, unions and employers in the general discussion, article 7's 40 % in the detailed one, the Head of
+  # Government on the social agreements), each read whole from its kept copy. The CGEM's councillor is named two ways
+  # by two outlets («عموري», «معموري»): our sentence names his group.
   # Fourteen more on 15 Nov 2026, the week the Chamber of Representatives voted (the committee's amendments, the groups'
   # explanations of vote, the minister's replies, the employers before the second chamber), each read whole from its kept
   # copy; an outlet's count that differs from the committee's own table is left out of our sentence.
@@ -1625,3 +1629,111 @@
       said: {ar: 'الجريدة كتحكي كيفاش داز التصويت: الجزء الأول نهار السبت فالصباح من بعد جواب الحكومة، ومن الجوج ديال العشية الجزء الثاني والمشروع كامل، والجلسة سالات فالحداش ديال الليل؛ ودابا، حسب الجريدة، عند مجلس المستشارين 22 يوم على الأكثر، ومن بعد 6 أيام لمجلس النواب فالقراءة الثانية.', fr: 'Le journal retrace le vote : la première partie samedi matin après la réponse du gouvernement, la deuxième partie et l’ensemble à partir de 14 heures, jusqu’à 23 heures ; selon lui, la Chambre des conseillers dispose désormais de 22 jours au plus, puis la Chambre des représentants de 6 jours pour la deuxième lecture.'}
       file: sources/press/plf2027/medias24-1115-vote.html
       sha256: 33cd2ffa20a17487522486cf554cdafc4615aef6ca0144dc937a703a464c9706
+    - key: le360-1117-conseillers
+      type: press
+      outlet: {ar: 'لو360', fr: 'Le360'}
+      date: '2026-11-17'
+      lang: fr
+      title: 'Chambre des conseillers: le PLF 2027 entame son parcours'
+      url: 'https://fr.le360.ma/economie/chambre-des-conseillers-le-plf-2027-entame-son-parcours_TPIP34BNN5CHZD2K4DGVDTMODQ/'
+      said: {ar: 'حسب الجريدة، دراسة المشروع فمجلس المستشارين بدات نهار الثلاثاء 17 نونبر بعرض ديال وزير المالية ومن بعدو مناقشة عامة ديال الفرق؛ وكتذكّر بجواب الوزير فمجلس النواب على المعارضة اللي شافت فالنص وثيقة محاسباتية بلا رؤية اقتصادية.', fr: 'Selon le journal, l’examen du projet à la Chambre des conseillers démarre le mardi 17 novembre par un exposé du ministre des Finances, suivi d’un débat général des groupes ; il rappelle la réponse du ministre, devant les députés, à l’opposition qui voyait dans le texte un simple document comptable sans vision économique.'}
+      file: sources/press/plf2027/le360-1117-conseillers.html
+      sha256: 15fe31c93922cc3cb835b6b2079c39d363c18e8ea423c575f3b7f936ab187de2
+    - key: lavieeco-1117-conseillers
+      type: government
+      outlet: {ar: 'لافي إيكو', fr: 'La Vie éco'}
+      date: '2026-11-17'
+      lang: fr
+      title: 'PLF 2027 : Ce que la Chambre des représentants a modifié'
+      url: 'https://www.lavieeco.com/au-royaume/plf-2027-ce-que-la-chambre-des-representants-a-modifie/'
+      quotes:
+        - who: {ar: 'فوزي لقجع، وزير الاقتصاد والمالية والنجاعة العمومية، أمام لجنة المالية بمجلس المستشارين', fr: 'Fouzi Lekjaa, ministre de l’Économie, des Finances et de la Performance publique, devant la commission des finances de la Chambre des conseillers'}
+          says: {ar: 'كيقول بلي التزامات المشروع غلافها 63 مليار درهم، وبلي النواب طلعو تعويض التدريب المعفي من الضريبة على الدخل من 6.000 لـ8.000 درهم فالشهر، وعتبة الاقتطاع من المنبع على المقاول الذاتي من 80.000 لـ100.000 درهم بسعر 20% عوض 30%، ومداخيل الكراء المعفية من الاقتطاع من المنبع من 40.000 لـ60.000 درهم فالعام، ونقصو صلاحية شهادة الوضعية الجبائية من 6 شهور لـ30 يوم.', fr: 'chiffre à 63 milliards de DH les engagements du projet et passe en revue les amendements des députés : l’indemnité de stage exonérée d’IR portée de 6 000 à 8 000 DH par mois, le seuil de la retenue à la source des auto-entrepreneurs relevé de 80 000 à 100 000 DH au taux de 20 % au lieu de 30 %, les revenus fonciers dispensés de retenue à la source portés de 40 000 à 60 000 DH par an, et l’attestation de régularité fiscale valable 30 jours au lieu de six mois.'}
+      file: sources/press/plf2027/lavieeco-1117-conseillers.html
+      sha256: 400f42389ab2cb391ad6b55318b0f9fe745e8ec1ed2cb6199a8c19c8405a6ef3
+    - key: hespress-1119-balance
+      type: press
+      outlet: {ar: 'هسبريس', fr: 'Hespress'}
+      date: '2026-11-19'
+      lang: ar
+      title: 'ميزان القوى بمجلس المستشارين يميل لصالح الحكومة في "مالية 2027"'
+      url: 'https://www.hespress.com/%D9%85%D9%8A%D8%B2%D8%A7%D9%86-%D8%A7%D9%84%D9%82%D9%88%D9%89-%D8%A8%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D9%8A%D9%86-%D9%8A%D9%85%D9%8A%D9%84-%D9%84%D8%B5%D8%A7-1842237.html'
+      said: {ar: 'الجريدة كتنقل على مصدر من مجلس المستشارين بلي ميزان القوى فالغرفة الثانية كيميل للأغلبية وكيرجّح يدوز المشروع، بشرط يحضرو المستشارين ديالها؛ وبلي المعارضة تقدر تنحصر فالتجمع الوطني للأحرار والحركة الشعبية ومستشارَين، فانتظار موقف الاتحاد المغربي للشغل.', fr: 'Le journal cite une source à la Chambre des conseillers : le rapport de forces y penche pour la majorité, qui devrait faire passer le projet si ses conseillers sont présents ; l’opposition pourrait se limiter au RNI, au Mouvement populaire et à deux conseillers, en attendant la position de l’UMT.'}
+      file: sources/press/plf2027/hespress-1119-balance.html
+      sha256: e84943098560c3bb9d7c8a5fef83fc7a19409da952077e2ee53701bd35e10784
+    - key: h24info-1120-unions
+      type: unions
+      outlet: {ar: 'إتش24 أنفو', fr: 'H24info'}
+      date: '2026-11-20'
+      lang: fr
+      title: 'Chambre des conseillers : les syndicats saluent les mesures du PLF 2027'
+      url: 'https://h24info.ma/maroc/chambre-des-conseillers-les-syndicats-saluent-les-mesures-du-plf-2027/'
+      quotes:
+        - who: {ar: 'فريق الاتحاد العام للشغالين بالمغرب بمجلس المستشارين', fr: 'le groupe de l’UGTM à la Chambre des conseillers'}
+          says: {ar: 'كيشوف فمراجعة جدول الضريبة على الدخل، بالشريحة المعفية 60.000 درهم وثلاث أشطر عوض خمسة وأعلى سعر 30%، أساس العدالة الضريبية، بشرط تواكبها محاربة التهرب الضريبي؛ وكيقول بلي إصلاح التقاعد ما يدوز غير بالحوار، بلا ما يتحمل الأجراء بوحدهم الكلفة ديالو.', fr: 'voit dans la révision du barème de l’IR (tranche exonérée à 60 000 DH, trois tranches au lieu de cinq, taux marginal de 30 %) le fondement de la justice fiscale, à condition de lutter contre l’évasion fiscale ; selon lui, la réforme des retraites ne peut se faire que par le dialogue, sans en faire supporter le coût aux seuls travailleurs.'}
+        - who: {ar: 'فريق الاتحاد المغربي للشغل', fr: 'le groupe de l’UMT'}
+          says: {ar: 'كيقول بلي قانون المالية ماشي غير وثيقة محاسباتية، وبلي الاعتمادات القطاعية باقية ما كافياش للقطاعات ذات الأولوية وللمطالب الاجتماعية، وكيطالب بمأسسة حوار اجتماعي حقيقي والوفاء بالالتزامات.', fr: 'estime que la loi de finances n’est pas qu’un document comptable, juge les crédits sectoriels insuffisants pour les secteurs prioritaires et les revendications sociales, et demande un véritable dialogue social institutionnalisé et le respect des engagements.'}
+        - who: {ar: 'مجموعة الكونفدرالية الديمقراطية للشغل', fr: 'le groupement de la CDT'}
+          says: {ar: 'كتتسائل واش حوالي مليار درهم كافي باش ترجع أسعار المواد الغذائية لمستوى معقول، وكتقول بلي حماية القدرة الشرائية ما تقدرش تبقى على تدابير ظرفية: خاص الزيادة فالأجور والمعاشات حسب غلاء المعيشة ومحاربة الاحتكار والمضاربة.', fr: 'se demande si environ un milliard de DH suffit pour ramener les prix alimentaires à des niveaux raisonnables ; selon lui, le pouvoir d’achat ne peut reposer sur des mesures conjoncturelles : il faut revaloriser salaires et pensions selon le coût de la vie et lutter contre les monopoles et la spéculation.'}
+      file: sources/press/plf2027/h24info-1120-unions.html
+      sha256: 403f0808709fdb431fea65aa37a27210bbb692006b040334fdb7aa61c83312a8
+    - key: fnh-1120-debats
+      type: parliament
+      outlet: {ar: 'فينانس نيوز إيبدو', fr: 'Finances News Hebdo'}
+      date: '2026-11-20'
+      lang: fr
+      title: 'PLF 2027 : les choix économiques et sociaux au cœur des débats à la Chambre des conseillers'
+      url: 'https://fnh.ma/articles/plf-2027-les-choix-economiques-et-sociaux-au-c-ur-des-debats-a-la-chambre-des-conseillers'
+      said: {ar: 'حسب الجريدة، فالمناقشة العامة فلجنة المالية بمجلس المستشارين فرق الأغلبية ثمنات الجانب الاجتماعي والتنموي ديال المشروع؛ وفريق التجمع الوطني للأحرار تسائل واش الزيادة فالمعاشات غادي تشمل كل الصناديق، وشكون غادي يستافد من مجانية فاتورة الضو تحت 100 درهم إلا كانت الأسر كتشارك عداد واحد؛ والفريق الحركي شاف بلي فرضيات النمو مربوطة بالشتا.', fr: 'Selon le journal, lors de la discussion générale en commission à la Chambre des conseillers, les groupes de la majorité saluent la dimension sociale et de développement du projet ; le groupe du RNI demande si la hausse des pensions vaudra pour toutes les caisses et quels ménages auront la gratuité de la facture d’électricité sous 100 DH quand ils partagent un compteur ; le Mouvement populaire juge les hypothèses de croissance tributaires des pluies.'}
+      file: sources/press/plf2027/fnh-1120-debats.html
+      sha256: 8b2437702adc94cda9fe2bf259c881240d3ca2caff88e0c4f27d54b106725cca
+    - key: le360-1120-lekjaa
+      type: government
+      outlet: {ar: 'لو360', fr: 'Le360'}
+      date: '2026-11-20'
+      lang: ar
+      title: 'لقجع يدافع عن دستورية مالية 2027.. ويكشف كلفة أولويات الولاية الحكومية بـ350 مليار درهم'
+      url: 'https://ar.le360.ma/politique/GTNKL2CQ4ZDZXGTE7CCZAWZHEY/'
+      quotes:
+        - who: {ar: 'فوزي لقجع، وزير الاقتصاد والمالية والنجاعة العمومية، فجوابو على المستشارين', fr: 'Fouzi Lekjaa, ministre de l’Économie, des Finances et de la Performance publique, en réponse aux conseillers'}
+          says: {ar: 'كيقول بلي المشروع ما فيه حتى التزام كيمس سنوية الميزانية: التدبير الوحيد اللي كيمتد حتى 2031 هو إصلاح الضريبة على الدخل، والبرلمان يقدر يبدلو فكل قانون مالية جاي؛ وكيقدّر كلفة الأولويات الخمس بـ350 مليار درهم على الولاية الحكومية، منها 62 مليار فالعام الأول.', fr: 'affirme que le projet ne contient aucun engagement contraire à l’annualité budgétaire : la seule mesure étalée jusqu’en 2031 est la réforme de l’IR, que le Parlement peut modifier à chaque loi de finances ; il chiffre les cinq priorités à 350 milliards de DH sur le mandat, dont 62 milliards la première année.'}
+      file: sources/press/plf2027/le360-1120-lekjaa.html
+      sha256: 28fc665f4a7ec5422645c11c3f4b5fe9cb5adbab3abbd3eaf7bc4d6c73e05bfd
+    - key: al3omk-1123-fuel
+      type: employers
+      outlet: {ar: 'العمق', fr: 'Al3omk'}
+      date: '2026-11-23'
+      lang: ar
+      title: '“الباطرونا” ترفض رفع ضريبة شركات المحروقات .. ومستشارون يخشون تحمل المستهلك كلفة الزيادة'
+      url: 'https://al3omk.com/1213234.html'
+      quotes:
+        - who: {ar: 'فريق الاتحاد العام لمقاولات المغرب بمجلس المستشارين', fr: 'le groupe de la CGEM à la Chambre des conseillers'}
+          says: {ar: 'كيدافع على عدم رفع الضريبة على شركات المحروقات لـ40%: كيقول بلي هامش الربح عند عدد منها ما كيفوتش 3%، وكيتسائل علاش تضريب قطاع واحد.', fr: 'défend le maintien de l’impôt des sociétés pétrolières sous 40 % : selon lui, la marge de plusieurs d’entre elles ne dépasse pas 3 %, et il s’interroge sur une fiscalité visant un seul secteur.'}
+        - who: {ar: 'لحسن حداد، مستشار عن الفريق الاستقلالي', fr: 'Lahcen Haddad, conseiller du groupe istiqlalien'}
+          says: {ar: 'كيشوف التدبير مهم، وكيطالب بآليات لمراقبة هوامش التوزيع وأثمنة المحطات باش الشركات ما تدوزش الكلفة للمستهلك.', fr: 'juge la mesure importante et demande des mécanismes de contrôle des marges de distribution et des prix à la pompe, pour que les sociétés ne répercutent pas le coût sur le consommateur.'}
+      file: sources/press/plf2027/al3omk-1123-fuel.html
+      sha256: eac8baa7b0e69837d2828d138bbe35706e3b19c134bcf4198d11bff795fdfe32
+    - key: febrayer-1123-setti
+      type: unions
+      outlet: {ar: 'فبراير', fr: 'Febrayer'}
+      date: '2026-11-23'
+      lang: ar
+      title: 'السطي يسائل لقجع حول استثناء شركات الإسمنت والاتصالات من ضريبة الـ40 في المائة'
+      url: 'https://febrayer.com/1170331.html'
+      quotes:
+        - who: {ar: 'خالد السطي، مستشار عن الاتحاد الوطني للشغل بالمغرب', fr: 'Khalid Satti, conseiller de l’UNTM'}
+          says: {ar: 'كيتسائل علاش شركات الإسمنت والاتصالات اللي كتربح فوق 100 مليون درهم ما دخلاتش فسعر 40% بحال شركات المحروقات، وكيذكّر بلي رفع الضريبة على شركات التأمين من 35% لـ40% طلّع، حسب قولو، كلفة التأمين على المواطنين.', fr: 'demande pourquoi les cimentiers et les opérateurs télécoms qui gagnent plus de 100 millions de DH échappent au taux de 40 % appliqué aux sociétés pétrolières, et rappelle que le passage de 35 à 40 % pour les assureurs a, selon lui, renchéri l’assurance pour les citoyens.'}
+      file: sources/press/plf2027/febrayer-1123-setti.html
+      sha256: 2ddf53f39d96c48d50183198c9a36768d6aa4772a7e8e3bbc193ccfd96389026
+    - key: akhirsaa-1126-mansouri
+      type: government
+      outlet: {ar: 'آخر ساعة', fr: 'Akhir Saa'}
+      date: '2026-11-26'
+      lang: ar
+      title: '50 مليار درهم لتنفيذ الاتفاقات الاجتماعية... المنصوري تكشف مستجدات الحوار مع النقابات'
+      url: 'https://www.akhirsaa.com/50-%D9%85%D9%84%D9%8A%D8%A7%D8%B1-%D8%AF%D8%B1%D9%87%D9%85-%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0-%D8%A7%D9%84%D8%A7%D8%AA%D9%81%D8%A7%D9%82%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9/'
+      quotes:
+        - who: {ar: 'فاطمة الزهراء المنصوري، رئيسة الحكومة، فمجلس الحكومة', fr: 'Fatima Zahra Mansouri, cheffe du gouvernement, en Conseil de gouvernement'}
+          says: {ar: 'كتقول بلي المشروع فيه تدابير باش تتنفذ التزامات اتفاقي 2022 و2024 مع النقابات، بغلاف كيقرب لـ50 مليار درهم، وبلي المشاورات الأولية مع المركزيات النقابية والمنظمات المهنية دازت فأجواء إيجابية وغادي تكمل قبل جولات الحوار الاجتماعي.', fr: 'affirme que le projet contient des mesures pour appliquer les engagements des accords sociaux de 2022 et 2024, pour près de 50 milliards de DH, et que les premières consultations avec les centrales syndicales et les organisations professionnelles se sont tenues dans un climat positif et se poursuivront avant les rounds du dialogue social.'}
+      file: sources/press/plf2027/akhirsaa-1126-mansouri.html
+      sha256: 9a5b59806091e5ae39dd5b830883a0ac3c844478067a1f32484356bf522a109c

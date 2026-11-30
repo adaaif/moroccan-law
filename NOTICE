@@ -89,7 +89,8 @@ Statistics
 Used by the code, not in this repository
 ----------------------------------------
 DB-IP's IP to ASN Lite database (fetched by manage.py fetch_geoip, for the day of reading's ceiling per network
-  operator): IP Geolocation by DB-IP, https://db-ip.com. CC BY 4.0.
+  operator) and, on ask, its IP to City Lite database (fetch_geoip --city, for the city in the log of a page sent by a
+  link): IP Geolocation by DB-IP, https://db-ip.com. CC BY 4.0.
 bge-m3, the search's meaning model (BAAI, https://huggingface.co/BAAI/bge-m3): MIT License; its folder keeps
   SOURCE.txt with its origin and hash.
 ParadeDB (pg_search, https://github.com/paradedb/paradedb): AGPL-3.0, run as the database server.

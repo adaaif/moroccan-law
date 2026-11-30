@@ -18,7 +18,8 @@ HEADERS = REPO / 'deploy' / 'nginx-headers.conf'
 OWN = {'ma', 'search', 'words', 'texts', 'connect', 'embed'}
 # What nginx gives to something else than the shell: a route's name among the shell's would take it over (a regex
 # location is chosen before a prefix one).
-ELSEWHERE = {'ma', 'api', 'admin', 'static', 'assets', 'fonts', 'gate', 'oauth', 'mcp', 'sitemaps', 'art', 'brand'}
+ELSEWHERE = {'ma', 'api', 'admin', 'static', 'assets', 'fonts', 'gate', 'oauth', 'mcp', 'sitemaps', 'art', 'brand',
+             'notes'}
 
 pytestmark = pytest.mark.skipif(not (NGINX.exists() and APP.exists()), reason='the repository is not beside the app')
 
@@ -291,3 +292,31 @@ def test_the_mcp_server_closes_with_the_site():
         if name != '@DOMAIN@' and 'location = /mcp {' in server:
             old = server[server.index('location = /mcp {'):server.index('location / {')]
             assert '''if ($law_gate = closed) { return 401 '{"errors": [{"field": "gate", "code": "locked"}]}'; }''' in old
+
+
+def test_a_note_is_djangos_behind_the_gate_never_indexed_and_never_listed():
+    # apps.notes logs each opening, so every request reaches Django; a closed site closes the notes too.
+    notes = _locations(_main_server())['location ^~ /notes/ {']
+    for line in ('auth_request /_gate;', 'limit_req zone=law_pages burst=40 nodelay;', 'proxy_pass http://law_django;',
+                 'add_header X-Robots-Tag "noindex, nofollow" always;', 'proxy_hide_header X-Robots-Tag;',
+                 'proxy_hide_header X-Frame-Options;', 'proxy_hide_header X-Content-Type-Options;'):
+        assert line in notes, line
+    assert 'try_files' not in notes and 'expires' not in notes
+    from apps.seo.views import CLOSED
+    assert not any(p.startswith('/notes') for p in CLOSED)         # robots.txt does not name them either
+    assert not any(p.startswith('/notes') for p in sitemaps.PAGES)
+
+
+def test_every_bulletin_address_the_web_writes_names_an_edition_the_site_has():
+    """An issue's address is /bo/<edition>/<number> (Django's issue_page, the app's IssuePage), its edition as
+    apps.sources names it: «/bo/ar/2371», the inheritance calculator's link to the 1958 book, answered 404 on the live
+    site until 18 Nov 2026."""
+    from apps.sources.models import Edition
+
+    written = []
+    for path in sorted((REPO / 'web' / 'src').rglob('*')):
+        if path.suffix in ('.ts', '.tsx', '.json') and path.is_file():
+            for edition in re.findall(r'''["'`/]bo/([a-z_]+)/(?:[0-9]|\$\{)''', path.read_text(encoding='utf-8')):
+                written.append((path.relative_to(REPO).as_posix(), edition))
+    assert written, 'no Bulletin address was found written in the web'
+    assert [w for w in written if w[1] not in Edition.values] == []

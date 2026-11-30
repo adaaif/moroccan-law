@@ -1,5 +1,6 @@
 """F1 of the family plan: corrections read against a page's image, recorded and applied from a YAML file."""
 from datetime import UTC, date
+from io import StringIO
 
 import pytest
 from django.core.management import call_command
@@ -46,6 +47,35 @@ def test_a_heading_put_right_mends_every_article_it_stands_over_and_comes_back_a
     Article.objects.filter(eid='art_20').update(heading_path=head)
     assert reapply(list(Article.objects.all()), text.akn_uri) == 1
     assert 'والولاية' in Article.objects.get(eid='art_20').heading_path[1]
+
+
+def test_a_heading_the_copy_swallowed_goes_back_over_its_articles(tmp_path):
+    # Law 18.12: Adala's copy ends art. 102 with the third subsection's heading, and keeps a subsection over its first
+    # article only. The page prints the heading over arts 103 and 104.
+    text = Text.objects.create(akn_uri='/akn/ma/act/loi/18-12', type='law', number='18-12', title_ar='حوادث الشغل')
+    v = Version.objects.create(text=text, language='ar', valid_from=date(2025, 3, 3), consolidation=Consolidation.ADALA)
+    head = ['القسم الرابع: التعويض', 'الفرع الثاني: إيرادات ذوي الحقوق']
+    for n in (102, 103, 104):
+        Article.objects.create(version=v, order=n, label=f'المادة {n}', number=str(n), eid=f'art_{n}', heading_path=head,
+                               body='تسقط فيه حقوقه في الإيراد.\nالقسم الفرعي الثالث: الإيراد الممنوح للأصول' if n == 102
+                               else 'يمنح لكل واحد من الأصول إيراد.')
+    third = [*head, 'القسم الفرعي الثالث: الإيراد الممنوح للأصول']
+    spec = tmp_path / 'fixes.yaml'
+    spec.write_text('text: /ma/loi/18-12\ndocument: issues/bo_ar/BO_6328_ar.pdf\nread_on: "2026-11-30"\nfixes:\n'
+                    '  - {arts: [102], wrong: "في الإيراد. القسم الفرعي الثالث: الإيراد الممنوح للأصول", '
+                    'right: "في الإيراد."}\n'
+                    f'heading_paths:\n  - {{arts: [103, 104, 105], path: {third}}}\n', encoding='utf-8')
+    out = StringIO()
+    call_command('apply_page_reading', str(spec), stdout=out)
+    assert Article.objects.get(eid='art_102').body == 'تسقط فيه حقوقه في الإيراد.'
+    assert Article.objects.get(eid='art_102').heading_path == head
+    assert [Article.objects.get(eid=f'art_{n}').heading_path for n in (103, 104)] == [third, third]
+    assert 'not applied: heading path: art. 105' in out.getvalue()
+    # Run again: nothing changes, nothing recorded for the headings.
+    out = StringIO()
+    call_command('apply_page_reading', str(spec), stdout=out)
+    assert '0 corrections recorded, 0 articles changed' in out.getvalue()
+    assert Correction.objects.count() == 1
 
 
 def test_a_word_put_back_is_put_back_once(tmp_path):

@@ -1,8 +1,11 @@
 [Unit]
-Description=law: fetch.sh each morning at 05:00 (06:00 in Morocco), after the night's dump
+Description=law: fetch.sh at 10:00 and 16:00 UTC, the SGG's daytime: its site does not answer the server at night
 
 [Timer]
-OnCalendar=*-*-* 05:00:00
+# By day, twice: from this server the SGG's site answered every hour from 07:56 to 20:51 UTC and timed out at every
+# try from 21:51 to 06:56 (28-29 Nov 2026, one request an hour), and the run of 05:00 UTC had failed on its robots.txt
+# every night since 16 Nov 2026. A run that finds nothing new spends nothing and leaves the kept answers alone.
+OnCalendar=*-*-* 10,16:00:00 UTC
 Persistent=true
 
 [Install]

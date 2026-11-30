@@ -1,0 +1,573 @@
+{
+ "source": {
+  "decree": "/ma/decret/2-10-319",
+  "issue": 5896,
+  "published": "2010-12-02",
+  "page": 5138,
+  "applies": "to the accidents after its publication (art. 2)",
+  "basis": "PF60-64 mortality table, interest 3.5 %, charges 3 % (art. 1)"
+ },
+ "table": 1,
+ "title": {
+  "ar": "التعريفة المطبقة في حق المصابين بحوادث مترتب عنها عجز دائم عن الشغل وأصول ضحايا الحوادث المترتبة عنها وفاة",
+  "fr": "Barème applicable aux victimes d’une incapacité permanente et aux ascendants des victimes d’un accident mortel"
+ },
+ "unit": "dirhams per dirham of yearly life annuity, three decimals, as printed",
+ "read": "Every cell read twice on the Arabic page's image (BO 5896, p. 5138): once by eye, once by Tesseract on a 400 dpi scan; the two disagreed at ages 37 and 50, where the image gives 21,620 and 17,750. The French print of the decree is not on this disk.",
+ "checks": "Prices fall at every age; the second differences stay within 0.013 from 15 to 102 and grow at 103-106, the end of the mortality table (PF60-64), not a misprint: the four last cells read 0,980 0,866 0,702 0,386 on the page.",
+ "misprints": [],
+ "rows": [
+  {
+   "age": 15,
+   "price": "25.683",
+   "upTo": true,
+   "page": 5138
+  },
+  {
+   "age": 16,
+   "price": "25.548",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 17,
+   "price": "25.410",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 18,
+   "price": "25.268",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 19,
+   "price": "25.123",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 20,
+   "price": "24.974",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 21,
+   "price": "24.820",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 22,
+   "price": "24.661",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 23,
+   "price": "24.498",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 24,
+   "price": "24.329",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 25,
+   "price": "24.156",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 26,
+   "price": "23.977",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 27,
+   "price": "23.793",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 28,
+   "price": "23.603",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 29,
+   "price": "23.408",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 30,
+   "price": "23.207",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 31,
+   "price": "23.000",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 32,
+   "price": "22.787",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 33,
+   "price": "22.567",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 34,
+   "price": "22.340",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 35,
+   "price": "22.107",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 36,
+   "price": "21.867",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 37,
+   "price": "21.620",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 38,
+   "price": "21.367",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 39,
+   "price": "21.105",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 40,
+   "price": "20.837",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 41,
+   "price": "20.562",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 42,
+   "price": "20.279",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 43,
+   "price": "19.988",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 44,
+   "price": "19.691",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 45,
+   "price": "19.386",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 46,
+   "price": "19.073",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 47,
+   "price": "18.753",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 48,
+   "price": "18.426",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 49,
+   "price": "18.092",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 50,
+   "price": "17.750",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 51,
+   "price": "17.401",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 52,
+   "price": "17.046",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 53,
+   "price": "16.683",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 54,
+   "price": "16.315",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 55,
+   "price": "15.940",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 56,
+   "price": "15.559",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 57,
+   "price": "15.172",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 58,
+   "price": "14.780",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 59,
+   "price": "14.384",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 60,
+   "price": "13.983",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 61,
+   "price": "13.578",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 62,
+   "price": "13.169",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 63,
+   "price": "12.757",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 64,
+   "price": "12.344",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 65,
+   "price": "11.928",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 66,
+   "price": "11.511",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 67,
+   "price": "11.094",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 68,
+   "price": "10.677",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 69,
+   "price": "10.261",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 70,
+   "price": "9.847",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 71,
+   "price": "9.436",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 72,
+   "price": "9.027",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 73,
+   "price": "8.623",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 74,
+   "price": "8.224",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 75,
+   "price": "7.830",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 76,
+   "price": "7.442",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 77,
+   "price": "7.062",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 78,
+   "price": "6.690",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 79,
+   "price": "6.326",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 80,
+   "price": "5.971",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 81,
+   "price": "5.626",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 82,
+   "price": "5.291",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 83,
+   "price": "4.968",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 84,
+   "price": "4.655",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 85,
+   "price": "4.354",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 86,
+   "price": "4.066",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 87,
+   "price": "3.789",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 88,
+   "price": "3.525",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 89,
+   "price": "3.273",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 90,
+   "price": "3.034",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 91,
+   "price": "2.808",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 92,
+   "price": "2.594",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 93,
+   "price": "2.393",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 94,
+   "price": "2.203",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 95,
+   "price": "2.026",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 96,
+   "price": "1.860",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 97,
+   "price": "1.706",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 98,
+   "price": "1.563",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 99,
+   "price": "1.430",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 100,
+   "price": "1.306",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 101,
+   "price": "1.192",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 102,
+   "price": "1.085",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 103,
+   "price": "0.980",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 104,
+   "price": "0.866",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 105,
+   "price": "0.702",
+   "upTo": false,
+   "page": 5138
+  },
+  {
+   "age": 106,
+   "price": "0.386",
+   "upTo": false,
+   "page": 5138
+  }
+ ]
+}

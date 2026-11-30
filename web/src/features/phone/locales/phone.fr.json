@@ -1,0 +1,24 @@
+{
+  "title": "Héritage marocain",
+  "lead": "Le calcul de l’héritage selon le Code de la famille, sur votre téléphone.",
+  "icon": "L’icône de l’application : l’arc, et la succession partagée à l’intérieur",
+  "what": {
+    "count": "Elle calcule la part de chaque héritier selon le livre VI du Code de la famille, comme le <calc>calculateur d’héritage</calc> de 3adala, et chaque part vient avec son article.",
+    "offline": "Elle fonctionne sans Internet et n’envoie rien : la famille que vous saisissez reste sur votre téléphone.",
+    "share": "Ce que vous en partagez, une image pour le groupe de la famille ou une feuille pour les adouls, porte l’article de chaque part.",
+    "free": "Gratuite, sans publicité ni compte."
+  },
+  "who": "Faite par 3adala (3adala.com). Un outil indépendant : elle n’émane d’aucun ministère et ce n’est pas un document ; l’acte d’hérédité est dressé par les adouls.",
+  "privacy": "Ce qui nous parvient de l’application",
+  "get": "L’application",
+  "soon": "Bientôt",
+  "testers": {
+    "go": "Essayez l’application avant tout le monde",
+    "where": "Pour les téléphones Android, par Google Play",
+    "kept": "Le groupe des testeurs est tenu chez Google ; nous qui l’organisons voyons les adresses e-mail de ses membres, et nous le supprimons à la fin du test."
+  },
+  "store": {
+    "play": "Télécharger sur Google Play",
+    "ios": "Télécharger dans l’App Store"
+  }
+}

@@ -116,6 +116,15 @@ def test_a_days_counts(django_assert_max_num_queries):
     assert ('speed.inp.p75', 'article:phone') not in c
 
 
+def test_readers_the_phone_app_sends_are_counted_as_arrivals_from_it():
+    # AP18 of the review «Inheritance, in the pocket» (18 Nov 2026): how many readers the app sends to the law.
+    day_of(made(at(DAY, 9), props={'entry': True, 'source': 'app', 'back': 'first', 'fresh': 'dwm'}, n=3)
+           + made(at(DAY, 9), props={'entry': True, 'source': 'search', 'back': 'first', 'fresh': 'dwm'}))
+    fold.fold(DAY)
+    c = counts()
+    assert c['page.shown.source', 'app'] == 3 and c['page.shown.source', 'search'] == 1 and c['visits', ''] == 4
+
+
 def test_the_75th_percentile_is_the_nearest_rank():
     assert fold.p75([5]) == 5
     assert fold.p75([4, 1, 3, 2]) == 3

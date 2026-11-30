@@ -61,11 +61,14 @@ export function DelayLine({ delay }: { delay: Delay }) {
 /** A topic's page: the way back to the topic in its colour, the title and lead, who checked it, then the page, then
  *  «هل ساعدك هذا؟» (the reminder that this is general information is the footer's). `discreet` pages carry the quick exit (F14).
  *  A tool ends on «كيفاش حسبنا؟», the way to how the tools count and who reviewed them (15 Nov 2026). */
-export function KitPage({ slug, item, title, lead, discreet, wide, aside, story, children }: {
+export function KitPage({ slug, item, title, lead, under, discreet, wide, aside, story, children }: {
   slug: string;
   item?: Pick<Base, 'state' | 'checked' | 'for'>;
   title: string;
   lead?: string;
+  /** One line of the header's own under the lead (a tool's way to its phone app, 18 Nov 2026): there it costs the
+   *  page one line, where the tool's first part would put a gap above it and below. */
+  under?: ReactNode;
   discreet?: boolean;
   wide?: boolean;
   /** A desk's side column (G11 of the family-papers review): a journey's day and paper held beside its steps. */
@@ -109,6 +112,7 @@ export function KitPage({ slug, item, title, lead, discreet, wide, aside, story,
             </p>
           ) : null}
           {item?.for ? <NotYou slug={slug} who={item.for} /> : null}
+          {under}
         </header>
         {tool ? (
           <div className="flex flex-col gap-5 [&:not(:has(>[data-answer]))]:max-w-[45rem] lg:[&:has(>[data-answer])]:grid lg:[&:has(>[data-answer])]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:[&:has(>[data-answer])]:items-start lg:[&:has(>[data-answer])]:gap-x-10 lg:[&>*]:col-start-1 lg:[&>[data-answer]]:col-start-2 lg:[&>[data-answer]]:[grid-row:1/span_30]">

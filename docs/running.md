@@ -145,6 +145,11 @@ none with a default, from the environment or from a private `deploy/private/site
 It writes them into the units, `nginx.conf` and `tunnel.yml` (`@USER@`, `@ROOT@`, `@DOMAIN@`) on the server before
 installing them. Secrets are written on the server, in `ROOT/.env`, never in the repository.
 
+A site built with parts (`web/src/parts/README.md`) names them in `deploy/private/parts.lock`, one line «<name>
+<commit>» each, and gives `PARTS_REPO`, a checkout of the repository that holds them: the deploy copies each part at its
+commit into the slot before it builds, and stops when the server's `PARTS` (in `ROOT/.env`) does not name the same
+parts. With no lock the site is built with an empty slot.
+
 ## Publishing the public tree
 
 The public repository is an export of a private one. `tools/publish/export.sh <commit> <dir>` writes the tree of a commit

@@ -26,7 +26,8 @@ const LIMIT = Number(process.env.LIMIT ?? 0);
 const SSH = process.env.API_SSH;
 const SOCKET = process.env.API_SSH_SOCKET;
 
-const { render } = await import(join(root, 'dist-ssr/entry-server.js'));
+// The parts in the slot (src/parts/, src/topics/kit/part.ts) come with the renderer: their landings and app pages.
+const { render, parts = [] } = await import(join(root, 'dist-ssr/entry-server.js'));
 // A part of the app that loads apart is drawn as its placeholder (React's `<!--$!-->`) until this process has loaded it:
 // the first laws of a run lacked «بالفرنسية», their follow button and what cites them. Drawn again once it has come, as
 // scripts/ssr-server.mjs does (the search-engines review).
@@ -94,6 +95,10 @@ function head({ title, description, path, jsonld, card = `${SITE}/api/corpus/car
     `<meta property="og:image:height" content="630" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     ...(jsonld ? [`<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>`] : []),
+    // Safari's own banner for the phone app on the pages a part names (its `app`), once the App Store's number is set
+    // (APP_IOS_ID, in what is open); the page then keeps it on the case shown.
+    ...(flags?.app?.ios_id && parts.some((p) => p.app?.test(path))
+      ? [`<meta name="apple-itunes-app" content="app-id=${esc(flags.app.ios_id)}, app-argument=${esc(`${SITE}${path}`)}" />`] : []),
   ].join('\n    ');
 }
 
@@ -225,13 +230,16 @@ if (!ONLY && process.env.LANDING !== '0') {
       landing.push({ path: `/topics/${topic.slug}/${ref}`, title: `${named.title} — ${topic.name.ar} — قانون`,
                      description: named.lead ?? topic.lead.ar, card: `${card}?item=${ref}` });
     }
-    // The inheritance calculator's common families (IR28 of the inheritance review): each has an address that opens on
-    // its answer, with a title in the words a person types, and so a line in the sitemap.
-    if (topic.slug === 'family' && items.has('tools/inheritance')) {
-      const families = JSON.parse(readFileSync(join(root, 'src/topics/family/inheritance/landings.json'), 'utf8'));
-      for (const f of families) {
-        landing.push({ path: `/topics/family/tools/inheritance/${f.slug}`, title: `${f.title.ar} — حاسبة الإرث — قانون`,
-                       description: f.lead.ar, card: `${card}?item=tools/inheritance` });
+    // A part's addresses under its tool's page (its `landings`), each opening on its answer, with a title in the words
+    // a person types, and so a line in the sitemap: written when the server gives the tool's door.
+    for (const part of parts) {
+      for (const [tool, files] of Object.entries(part.landings?.[topic.slug] ?? {})) {
+        const named = items.get(`tools/${tool}`);
+        if (!named) continue;
+        for (const f of files.flatMap((file) => JSON.parse(readFileSync(join(root, 'src/parts', part.name, file), 'utf8')))) {
+          landing.push({ path: `/topics/${topic.slug}/tools/${tool}/${f.slug}`, title: `${f.title.ar} — ${named.title} — قانون`,
+                         description: f.lead.ar, card: `${card}?item=tools/${tool}` });
+        }
       }
     }
   }
@@ -251,6 +259,9 @@ if (!ONLY && process.env.LANDING !== '0') {
   const years = (await json('/api/budget/laws/')).filter((b) => b.kind === 'law' || b.kind === 'bill').map((b) => `/budget/${b.year}`);
   for (const path of ['/library', '/codes', '/bo', '/new', '/places', '/about', '/situations', '/corrections', '/data', '/check',
                       '/ai', '/privacy', '/rules', '/constitution/history', ...new Set(years)]) landing.push({ path, headOnly: true });
+  // The phone app's page: described by what the app is, its first paragraph being who makes it.
+  const phone = JSON.parse(readFileSync(join(root, 'src/features/phone/locales/phone.ar.json'), 'utf8'));
+  landing.push({ path: '/app', headOnly: true, description: `${phone.lead} ${phone.what.offline}` });
   // The page that asks everyone to settle a doubtful word: its description is the page's own line, not its first paragraph.
   const open = JSON.parse(readFileSync(join(root, 'src/features/opensource/locales/open.ar.json'), 'utf8'));
   landing.push({ path: '/open-source', headOnly: true, description: open.description });

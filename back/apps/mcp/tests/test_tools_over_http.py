@@ -48,7 +48,8 @@ def test_each_tool_answers_a_good_call_and_says_what_to_do_after_a_wrong_one(ser
     assert 'count' in too_many[1]                                       # at most 20, refused before any article is read
     assert checked[2]['since'] == '2026-01-01' and checked[2]['references'][0]['found'][0]['changed_since'] == []
     assert bad_since[1] == '«yesterday» is not a date: give it as YYYY-MM-DD.'
-    assert issue[2]['issues'][0]['texts'] == [{'id': '/ma/loi/65-99', 'kind': 'Law', 'page': 3969}]
-    assert 'title' not in issue[2]['issues'][0]['texts'][0]          # the title once, in the text
+    listed = issue[2]['issues'][0]['texts']
+    assert [(t['id'], t['kind'], t['page']) for t in listed] == [('/ma/loi/65-99', 'Law', 3969)]
+    assert listed[0]['title'] and listed[0]['title'] in issue[1]       # the title on both sides: a client may show one
     assert bad_issue[1] == '«the last one» is not an issue number: give it as 7533 or 7533-bis.'
     assert no_words[1].startswith('Give words to search')

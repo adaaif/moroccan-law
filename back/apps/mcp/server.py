@@ -196,7 +196,7 @@ def get_bulletin(issue: Annotated[str, Field(description='An issue number, e.g. 
     def work():
         data = law.bulletin(issue)
         return CallToolResult(content=[TextContent(type='text', text=law.bulletin_text(data))],
-                              structured_content=law.bulletin_data(data)), 0
+                              structured_content=data), 0
     return _run('get_bulletin', work, bodies=False)
 
 

@@ -41,6 +41,7 @@
       "floored": "le salaire horaire est porté au minimum légal de la date (article 56)",
       "delegate": "doublée pour un délégué des salariés (article 58)",
       "leave": "{{days}} jours de salaire",
+      "leaveNotice": "{{days}} jours de salaire, dont {{notice}} pour la durée du préavis (article 239)",
       "damages": "un mois et demi par année : {{years}} ans",
       "capped": "plafonné à 36 mois"
     },
@@ -51,13 +52,14 @@
       "noticeGiven": "Pas d’indemnité si le préavis a été respecté.",
       "retired": "Non due en cas de mise à la retraite avec droit à pension (article 60).",
       "underSix": "Due après six mois de travail.",
+      "underOne": "Due après un mois de travail (article 252).",
       "noLeave": "Aucun jour de congé restant."
     },
     "total": "Total de ce que fixe la loi",
     "example": "Exemple : 5 ans et 4 000 DH par mois. Changez les chiffres ci-dessous pour votre cas.",
     "ifCourt": "Si le tribunal juge le licenciement abusif",
     "ifCourtNote": "Fixés par le juge si le licenciement est jugé abusif, ou convenus devant l’inspecteur du travail. C’est le montant que fixe l’article 41, pas une promesse.",
-    "choices": "Un mois compte 191 heures (208 en agriculture), une fraction d’année compte par ses mois, un jour de préavis ou de congé vaut 1/26 du mois. Le simulateur du ministère de l’Emploi calcule de même.",
+    "choices": "Un mois compte 191 heures (208 en agriculture), une fraction d’année compte par ses mois, un jour de préavis ou de congé vaut 1/26 du mois. Le simulateur du ministère de l’Emploi retient les mêmes heures et les mêmes jours, mais ne compte que les années entières.",
     "compare": "Comparer avec le simulateur du ministère de l’Emploi",
     "message": "Ce que fixe la loi en fin de contrat, selon 3adala :",
     "and": " et ",

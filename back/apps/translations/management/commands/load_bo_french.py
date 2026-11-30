@@ -72,8 +72,15 @@ def tidy(line: str) -> str:
     return re.sub(r'^[l|I](?=\s*[.—–-]?\s)', '1', line)
 
 
+QUOTED = re.compile(r'^\s*[«"“]\s*(?:Article|ART)\b', re.I)
+
+
 def heading(line: str) -> str:
-    """An article heading misread by Tesseract given back as printed; any other line as it is."""
+    """An article heading misread by Tesseract given back as printed; any other line as it is. An article an amending
+    law quotes («« Article 2. – L'indemnisation …», law 70.24 in the French BO 7506) keeps its mark: it is the amended
+    text's article, words of the law's own, never one of its headings."""
+    if QUOTED.match(line):
+        return line
     m = OCR_HEAD.match(line)
     if m and (m.group('w')[0] not in 'AÂ' or SequenceMatcher(None, m.group('w').lower(), 'article').ratio() < 0.7):
         m = None

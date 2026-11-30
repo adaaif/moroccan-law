@@ -96,12 +96,6 @@ try {
   await page.getByText('22 من 30').waitFor();
   await shot(page, '07-points-tool');
 
-  // The compensation tool, kept back: 30,000 a year at 35, a 10% rate.
-  await page.goto(`${base}/topics/road/tools/compensation?a=35&e=30000&r=10&d=2026-03-01`);
-  await page.getByText('ينتظر هذا الحساب مراجعة محام', { exact: false }).waitFor();
-  await page.getByText('أين أنت في الجدول').waitFor();
-  await shot(page, '08-compensation');
-
   // A scene asks first (S1): a wrong answer shows what would happen, then the right way.
   await page.goto(`${base}/topics/road/tools/scenes?s=stop`);
   await page.getByText('علامة «قف» والطريق تبدو خالية', { exact: false }).first().waitFor();

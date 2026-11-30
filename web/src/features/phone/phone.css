@@ -1,0 +1,58 @@
+/* /app, the page of the phone app «الإرث المغربي» (18 Nov 2026). Loaded with the page, never in the first load.
+
+   Set as a store's listing is, in the site's own language: the app's icon beside its name, the four things it does on
+   one sheet in ruled lines, who makes it in a quiet line under, and where to get it in a part of its own (beside the
+   sheet on a desk, under it on a phone). The violet is the site's: links and the one way to act. The icon keeps its
+   own colours by day and night. Every other colour a token, so night is the site's own. */
+
+.ph-head { display: flex; align-items: center; gap: 1.25rem; margin-block: 0.5rem 0.25rem; }
+.ph-icon { flex: none; width: 5.5rem; height: 5.5rem; }
+.ph-name { min-width: 0; }
+.ph-name h1 { margin: 0; font-size: var(--text-h1); line-height: var(--text-h1--line-height); font-weight: 700; color: var(--color-ink);
+  text-wrap: balance; }
+.ph-name p { margin: 0.4rem 0 0; font-size: var(--text-lead); line-height: var(--text-lead--line-height); color: var(--color-ink-soft);
+  text-wrap: pretty; }
+
+/* What the app does: one sheet, a line each, a hairline between; each line led by a share's swatch in the family's
+   rose, the estate the app divides. */
+.ph-what { margin: 0; padding: 0.25rem 1.25rem; list-style: none; background: var(--color-sheet); border-radius: var(--radius-card); }
+.ph-what li { position: relative; padding-block: 1rem; padding-inline-start: 1.1rem; font-size: var(--text-lead); line-height: 1.7;
+  color: var(--color-ink); text-wrap: pretty; }
+.ph-what li + li { border-top: 1px solid var(--color-rule); }
+.ph-what li::before { content: ''; position: absolute; inset-inline-start: 0; top: 1.3rem; bottom: 1.3rem; width: 4px;
+  border-radius: 2px; background: var(--color-t-family); }
+.ph-what li:nth-child(2)::before { background: color-mix(in srgb, var(--color-t-family) 55%, var(--color-sheet)); }
+.ph-what li:nth-child(3)::before { background: color-mix(in srgb, var(--color-t-family) 75%, var(--color-ink)); }
+.ph-what li:nth-child(4)::before { background: color-mix(in srgb, var(--color-t-family) 28%, var(--color-sheet)); }
+.ph-what a, .ph-who a { color: var(--color-stamp); text-decoration: underline; text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em; text-decoration-color: var(--color-stamp-line); }
+.ph-what a:hover, .ph-who a:hover { text-decoration-color: currentColor; }
+
+/* Who makes it and what it is not: said once, quietly. */
+.ph-who { margin: 0; max-width: 40rem; font-size: var(--text-body); line-height: 1.7; color: var(--color-ink-soft); text-wrap: pretty; }
+
+/* Where to get it. */
+.ph-get { display: flex; flex-direction: column; gap: 0.75rem; min-height: 7.5rem; padding-top: 1.25rem; border-top: 2px solid var(--color-ink); }
+.ph-get h2 { margin: 0; font-size: var(--text-h3); line-height: var(--text-h3--line-height); font-weight: 700; color: var(--color-ink); }
+/* A long label wraps inside its button, which grows (the kit's buttons are one line high). */
+.ph-go { width: 100%; height: auto; min-height: 3rem; padding-block: 0.65rem; text-align: center; line-height: 1.35; white-space: normal; }
+.ph-stores { display: flex; flex-direction: column; gap: 0.75rem; }
+.ph-where { margin: -0.25rem 0 0; font-size: var(--text-meta); line-height: 1.5; color: var(--color-ink-soft); }
+.ph-kept { margin: 0.25rem 0 0; padding-top: 0.75rem; border-top: 1px solid var(--color-rule); font-size: var(--text-meta); line-height: 1.6;
+  color: var(--color-ink-soft); text-wrap: pretty; }
+/* Nothing yet, and nothing to tap: the word alone, large, in the soft ink. */
+.ph-soon { margin: 0; font-size: var(--text-h2); line-height: var(--text-h2--line-height); font-weight: 700; color: var(--color-ink-soft); }
+
+@media (min-width: 40rem) {
+  .ph-icon { width: 6.5rem; height: 6.5rem; }
+  .ph-head { gap: 1.5rem; }
+  .ph-what { padding-inline: 1.75rem; }
+  .ph-stores { flex-direction: row; flex-wrap: wrap; }
+  .ph-stores .ph-go { width: auto; flex: 1 1 14rem; }
+}
+/* A desk: where to get it beside the sheet, level with the name. */
+@media (min-width: 64rem) {
+  .ph-get { margin-top: 0.5rem; }
+  .ph-stores { flex-direction: column; }
+  .ph-stores .ph-go { width: 100%; flex: none; }
+}

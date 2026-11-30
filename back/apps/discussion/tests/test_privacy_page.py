@@ -98,3 +98,17 @@ def test_the_events_are_kept_as_long_as_the_server_says(lang):
     p = page(lang)
     assert '{{days}}' in p['rows']['measured'][1] and '{{days}}' in p['counted']['kept'], lang
     assert registry.public()['days'] == settings.ANALYTICS_DAYS
+
+
+@pytest.mark.parametrize('lang', ['ar', 'fr'])
+def test_the_phone_apps_request_is_kept_as_long_as_the_web_servers_log(lang):
+    """The phone app «الإرث المغربي» asks the site one small file (apps/seo/services/phone_app.py): the page says it is
+    a request like any page's, in the web server's log for as many days as logrotate keeps it, and as the page's own
+    line for that log says; its links carry the mark the measures read (web/src/shared/analytics/mark.ts)."""
+    kept_days = int(re.search(r'^\s*rotate (\d+)$', (DEPLOY / 'logrotate-nginx').read_text(encoding='utf-8'), re.M).group(1))
+    p = page(lang)
+    app = p['app']['items']
+    assert number(p['rows']['web'][1], kept_days) and number(app['file']['d'], kept_days), lang
+    assert '3adala.com' in app['file']['d'] and 'IP' in app['file']['d']
+    assert 'ref=irth-app' in app['links']['d']
+    assert all(app[k]['t'].strip() and app[k]['d'].strip() for k in ('file', 'kept', 'links', 'stores', 'testers'))

@@ -20,7 +20,17 @@
   title: {ar: 'الرأسمال المعتمد حسب السن والأجر', fr: 'Le capital de référence selon l’âge et le salaire'}
   unit: {ar: درهم, fr: dirhams}
   rows:
-    # BO 7478 pp. 851–858 as read here (`manage.py build_compensation_table`): 65 earnings × 46 ages, five cells
+    # For accidents before 29 January 2026 (law 70.24 art. 7): the table annexed to the dahir in BO 3753 and the orders
+    # that moved its lowest and highest rows, 669.85 (from 1 January 1985), 907.86 (1 September 1985) and 2070.98
+    # (1 January 1999), read against their page images (`manage.py build_compensation_table --before-2026`): each period
+    # a table in `periods`, the last one (from 1999) also at the file's top level. ACAPS's guide of July 2023 computes
+    # with the same figures (acaps_examples_1984.yaml).
+    - from: '1984-12-01'
+      to: '2026-01-29'
+      table: compensation_1984.json
+      cites: [/ma/dahir/1-84-177/art_5, /ma/dahir/1-84-177/annex, /ma/dahir/1-84-177/art_14, /ma/arrete/669-85/art_1,
+              /ma/decision/1986/907-86/art_1, /ma/arrete/2070-98/art_1, /ma/loi/70-24/art_7]
+    # BO 7478 pp. 851–858 as read here (`manage.py build_compensation_table`): 65 earnings × 46 ages, six cells
     # the BO misprinted kept as printed and named, and art. 5's four transitional minimum rows (2026–2029).
     - from: '2026-01-29'
       table: compensation.json

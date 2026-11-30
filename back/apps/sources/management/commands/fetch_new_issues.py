@@ -9,7 +9,8 @@ no night's ceiling could hold is said each night and passed, never the end of th
 without a file (7410: no Arabic file at all) is tried three nights, then left and said each night. Spending stops at
 --per-run dollars a night and at OCR_BUDGET_USD in all, whichever comes first. The site runs without a key: the
 nightly unit gives this command its own (deploy/fetch.sh). Without --fetch it only asks the SGG for its list and says
-what is new; without --write it reads nothing (reading is paid).
+what is new; without --write it reads nothing (reading is paid). The kept answers are emptied only by a run that began
+to read an issue: the timer runs it twice a day, by day, and most runs find nothing new.
 
     fetch_new_issues                                # what a run would fetch
     fetch_new_issues --fetch                        # the files, read nothing
@@ -29,6 +30,7 @@ from django.conf import settings
 from django.core.management import call_command
 from django.core.management.base import BaseCommand, CommandError
 
+from apps.corpus.services import generation
 from apps.sources.management.commands.fetch_bo_french import PAUSE, SITE, address, day, sgg_list
 from apps.sources.models import Edition, Issue
 from apps.sources.services import fetch as fetch_service
@@ -86,10 +88,17 @@ class Command(BaseCommand):
         parser.add_argument('--limit', type=int, default=6, help='issues at most this run')
 
     def handle(self, *args, only_list, fetch, write, per_run, limit, **opts):
+        self.began_reading = False
         try:
             self._run(only_list or not (fetch or write), fetch, write, per_run, limit)
         except fetch_service.Refused as exc:
             raise CommandError(str(exc)) from exc
+        finally:
+            # manage.py leaves the kept answers alone after this command (its READ_ONLY): the usual run finds nothing
+            # new, or cannot reach the SGG, and writes nothing an answer holds (the library's line of when the SGG was
+            # asked follows its own file). A run that began to read an issue did write, even if it failed half way.
+            if self.began_reading:
+                generation.bump()
 
     def _run(self, only_list, fetch, write, per_run, limit):
         from apps.sources.services.ocr import OverBudget, allow_spending, spent
@@ -161,6 +170,7 @@ class Command(BaseCommand):
                 continue
             state['begun'][key] = stamp
             state_path.write_text(json.dumps(state, indent=1))
+            self.began_reading = True
             try:
                 call_command('process_issue', key, date=day(row), url=url, engine='haiku',
                              stdout=self.stdout, stderr=self.stderr)

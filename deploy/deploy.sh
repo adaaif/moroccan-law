@@ -19,6 +19,15 @@
 #
 # The server's layout, ROOT: app/ (back/, deploy/, web/dist/), venv/, .env (secrets, mode 600, written on the server),
 # data/ (CORPUS_DIR), models/, uploads/, pg/ (compose.yml's Postgres), compose.yml.
+#
+# The parts (web/src/parts/README.md: folders kept outside this repository, built into the site): the web is built
+# with exactly the parts deploy/private/parts.lock names, each line «<name> <commit>», each part's src/ copied from
+# PARTS_REPO (a checkout of the repository that holds them; environment or deploy/private/site.sh) at that commit. The
+# slot's own content (a link in development) is put back afterwards. With no lock the web is built with an empty slot.
+# The server's PARTS (its .env) must name the same parts, or the deploy stops before anything moves. A part's law.json
+# (the addresses it stands on and the day it follows the law to) goes to the server's PARTS_LAW_DIR (empty:
+# CORPUS_DIR/parts) as <name>.law.json, the file of a part no longer locked leaves it, and the watch on that law
+# (manage.py watch_parts) runs once.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 [ -f deploy/private/site.sh ] && . deploy/private/site.sh
@@ -41,14 +50,75 @@ echo "== $commit to $HOST"
 # ROOT is the folder that already holds the server's .env: a deploy never makes a new one beside it (a ROOT naming the
 # wrong folder would get a fresh venv and stop at .env, with the site's units still pointing at the right one).
 ssh "$HOST" "test -f $ROOT/.env" || { echo "== $HOST has no $ROOT/.env: ROOT names no deployed folder" >&2; exit 2; }
+# The parts the lock names, each at its commit, found in PARTS_REPO before anything is sent.
+parts=()
+if [ -f deploy/private/parts.lock ]; then
+  while read -r name sha _ || [ -n "${name:-}" ]; do
+    case $name in ''|'#'*) continue ;; esac
+    [[ $name =~ ^[a-z][a-z0-9-]*$ ]] || { echo "== parts.lock: «$name» is not a part's name" >&2; exit 2; }
+    [ -n "$sha" ] || { echo "== parts.lock: the part $name names no commit" >&2; exit 2; }
+    parts+=("$name=$sha")
+  done < deploy/private/parts.lock
+fi
+# A part's law.json, when it has one (web/src/parts/README.md): a day, and the site's addresses it stands on.
+law_shape='import datetime, json, re, sys
+d = json.load(sys.stdin)
+assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", d["asOf"]) and datetime.date.fromisoformat(d["asOf"])
+assert d["addresses"] and all(isinstance(a, str) and re.fullmatch(r"/ma(/[\w.-]+){2,4}", a) for a in d["addresses"])'
+if [ ${#parts[@]} -gt 0 ]; then
+  [ -n "${PARTS_REPO:-}" ] && git -C "$PARTS_REPO" rev-parse --git-dir >/dev/null 2>&1 \
+    || { echo "== the lock names parts, but PARTS_REPO (${PARTS_REPO:-not set}) is no checkout of the repository that holds them" >&2; exit 2; }
+  for part in "${parts[@]}"; do
+    name=${part%%=*} sha=${part#*=}
+    git -C "$PARTS_REPO" cat-file -e "$sha^{commit}" 2>/dev/null \
+      || { echo "== the part $name: commit $sha is not in $PARTS_REPO (fetch it there, or change the lock)" >&2; exit 2; }
+    git -C "$PARTS_REPO" cat-file -e "$sha:$name/src" 2>/dev/null \
+      || { echo "== the part $name: commit $sha holds no $name/src/" >&2; exit 2; }
+    if git -C "$PARTS_REPO" cat-file -e "$sha:$name/src/law.json" 2>/dev/null; then
+      git -C "$PARTS_REPO" show "$sha:$name/src/law.json" | python3 -c "$law_shape" 2>/dev/null \
+        || { echo "== the part $name: its law.json at $sha is not {\"asOf\": \"YYYY-MM-DD\", \"addresses\": [\"/ma/…\", …]}" >&2; exit 2; }
+    fi
+  done
+fi
+# The server shows a part's doors only where its PARTS names the part: it must name the lock's parts, no more, no less.
+locked=$(for part in "${parts[@]}"; do echo "${part%%=*}"; done | sort -u | paste -sd, -)
+served=$(ssh "$HOST" "sed -n 's/^PARTS=//p' $ROOT/.env 2>/dev/null | tail -1" | tr -d '"'"'"' ' | tr ',' '\n' | sed '/^$/d' | sort -u | paste -sd, -)
+if [ "$locked" != "$served" ]; then
+  echo "== the server's PARTS is «$served», the lock's parts «$locked»: set PARTS=$locked in $ROOT/.env first" >&2
+  exit 2
+fi
+pack=$(mktemp -d)
+# The slot as it was (a part's link in development) goes aside while the web is built, and comes back at the end.
+slot=web/src/parts
+mkdir "$pack/slot"
+slot_moved=
+restore_slot() {
+  [ -n "$slot_moved" ] || return 0
+  for entry in "$slot"/*; do [ "$(basename "$entry")" = README.md ] || rm -rf "$entry"; done
+  for entry in "$pack/slot"/* "$pack/slot"/.[!.]*; do { [ -e "$entry" ] || [ -L "$entry" ]; } && mv "$entry" "$slot/"; done
+  return 0
+}
+trap 'restore_slot; rm -rf "$pack"' EXIT
 # back/ and deploy/ whole, as committed: archived as subtrees, so the root .gitattributes (which keeps private paths
 # out of the public tree) does not apply to the server's copy.
-pack=$(mktemp -d)
-trap 'rm -rf "$pack"' EXIT
 git archive --format=tar --prefix=back/ -o "$pack/app.tar" HEAD:back
 git archive --format=tar --prefix=deploy/ -o "$pack/deploy.tar" HEAD:deploy
 tar -A -f "$pack/app.tar" "$pack/deploy.tar"
 ssh "$HOST" "rm -rf $ROOT/app.new && mkdir -p $ROOT/app.new && tar -x -C $ROOT/app.new" < "$pack/app.tar"
+# The slot holds exactly the lock's parts, each a copy of its src/ at the locked commit; each one's law.json is kept
+# aside for the server.
+slot_moved=1
+for entry in "$slot"/* "$slot"/.[!.]*; do
+  { [ -e "$entry" ] || [ -L "$entry" ]; } && [ "$(basename "$entry")" != README.md ] && mv "$entry" "$pack/slot/"
+done
+mkdir "$pack/law"
+for part in "${parts[@]}"; do
+  name=${part%%=*} sha=${part#*=}
+  mkdir "$slot/$name"
+  git -C "$PARTS_REPO" archive --format=tar "$sha:$name/src" | tar -x -C "$slot/$name"
+  if [ -f "$slot/$name/law.json" ]; then cp "$slot/$name/law.json" "$pack/law/$name.law.json"; fi
+  echo "== the part $name at $(git -C "$PARTS_REPO" rev-parse --short "$sha")"
+done
 (cd web && npm run build >/dev/null)
 # The renderer, with its packages: the prerender below and the law-ssr service, which draws every other law's page for
 # Django, run it with node alone.
@@ -68,6 +138,8 @@ fi
 rsync -az --delete --mkpath web/dist/ "$HOST:$ROOT/app.new/web/dist/"
 rsync -az --mkpath web/dist-ssr/entry-server.js web/dist-ssr/assets "$HOST:$ROOT/app.new/web/dist-ssr/"
 rsync -az --mkpath web/scripts/ssr-server.mjs "$HOST:$ROOT/app.new/web/scripts/"
+# The locked parts' law.json files (none when no part has one), put where the server reads them below.
+rsync -az --delete --mkpath "$pack/law/" "$HOST:$ROOT/app.new/parts/"
 # The last build's files stay a week beside the new ones: a tab or the installed app opened before the deploy still
 # finds the page it asks for; a file newer than the week is never removed.
 ssh "$HOST" "[ -d $ROOT/app/web/dist/assets ] && rsync -a --ignore-existing $ROOT/app/web/dist/assets/ $ROOT/app.new/web/dist/assets/ \
@@ -110,6 +182,20 @@ set -a; . "$ROOT/.env"; set +a
 "$ROOT/venv/bin/python" manage.py recount_discussions
 # Words a stray space cut in two, proposed for a person on /corrections; never applied here.
 "$ROOT/venv/bin/python" manage.py proofread --split
+# Each locked part's law.json where the watch on its law reads it (PARTS_LAW_DIR, empty: CORPUS_DIR/parts): the lock's
+# files in, the file of a part no longer locked (or locked without one) out; the watch's own watch.json stays. Then the
+# watch once, so a part's door says from the first request what moved its law since the part's day.
+laws=${PARTS_LAW_DIR:-${CORPUS_DIR:-$ROOT/data}/parts}
+mkdir -p "$laws"
+for held in "$laws"/*.law.json; do
+  if [ -e "$held" ] && [ ! -e "../parts/$(basename "$held")" ]; then
+    rm -f "$held"; echo "== $(basename "$held") removed: its part is not locked, or has no law.json"
+  fi
+done
+for sent in ../parts/*.law.json; do
+  if [ -e "$sent" ]; then install -m 644 "$sent" "$laws/"; fi
+done
+"$ROOT/venv/bin/python" manage.py watch_parts || echo "== watch_parts did not finish: fetch.sh runs it again"
 chmod 711 "$ROOT"           # nginx passes through to app/web/dist and app/back/staticfiles; .env stays 600
 # A template from deploy/, with this server's values written in.
 render() { sed -e "s|@USER@|$RUN_USER|g" -e "s|@ROOT@|$ROOT|g" -e "s|@DOMAIN@|$DOMAIN|g" "$1"; }
@@ -163,6 +249,11 @@ if [ "$SYSTEM" = --system ]; then
   mkdir -p "$ROOT/data/open"
   chmod 711 "$ROOT/data"
   chmod 755 "$ROOT/data/open"
+  # The phone app's updates (location /app/updates/, where the app's publishing script uploads them): nginx reads the
+  # files the publisher makes readable, and lists no folder.
+  mkdir -p "$ROOT/data/app/updates"
+  chmod 711 "$ROOT/data/app"
+  chmod 755 "$ROOT/data/app/updates"
   sudo nginx -t
   mkdir "$work/units"
   for unit in ../deploy/*.service ../deploy/*.timer; do render "$unit" > "$work/units/$(basename "$unit")"; done

@@ -21,8 +21,9 @@ const Peek = lazy(() => import('@/features/corpus/reading/Peek'));
  * day it is erased, on one scale, the site's in the source's violet and the phone's in the green of «the document never
  * leaves your device»; «شنو كتدير؟» leaves lit the lines of what the reader does. Then each act in the margin as the
  * law numbers its articles, what the site counts (the analytics review, 15 Nov 2026: its measures as the server lists
- * them, GET /api/measure/, and «لا تحسبني»), who sees what, the three companies the data passes through, and the
- * rights, each with its article a tap away.
+ * them, GET /api/measure/, and «لا تحسبني»), who sees what, the three companies the data passes through, the phone app
+ * «الإرث المغربي» (18 Nov 2026: /app and the stores' listings lead to #app), and the rights, each with its article a tap
+ * away.
  */
 type Act = 'read' | 'search' | 'keep' | 'write';
 type At = 'now' | 'day' | 'week' | 'fortnight' | 'month' | 'quarter' | 'half' | 'year' | 'open';
@@ -114,6 +115,7 @@ export default function PrivacyPage() {
       <div className="pv-acts">{ACTS.map((a) => <ActPart key={a} act={a} />)}</div>
       <Counted />
       <Firms art={art} />
+      <PhoneApp />
       <Rights art={art} />
       <Suspense fallback={null}>{peek ? <Peek to={peek} onClose={() => setPeek(null)} /> : null}</Suspense>
     </Page>
@@ -369,6 +371,42 @@ function Firms({ art }: { art: (n: number) => React.ReactNode }) {
         ))}
       </div>
       <p className="pv-nobody">{t('privacy.out.nobody')}</p>
+    </section>
+  );
+}
+
+/** The phone app «الإرث المغربي» and what each of its things is: the one small file it asks of the site (a request as a
+ *  page's, in the web server's log as long as any), what stays on the phone, its links (this page then applies, and the
+ *  visit is counted as the app's), the stores' own counts, the testers' group. Each with its line's time, as an act's. */
+const APP: { id: string; row?: string }[] = [{ id: 'file', row: 'web' }, { id: 'kept', row: 'saved' }, { id: 'links' }, { id: 'stores' },
+  { id: 'testers' }];
+
+function PhoneApp() {
+  const { t } = useT();
+  const { rows } = useKept();
+  return (
+    <section id="app" className="pv-app" aria-labelledby="pv-app-h">
+      <header className="pv-part-head">
+        <h2 id="pv-app-h">{t('privacy.app.title')}</h2>
+        <p>{t('privacy.app.lead')} <Link to="/app">{t('privacy.app.page')}</Link></p>
+      </header>
+      <div className="pv-app-sheet">
+        <p className="pv-answer">{t('privacy.app.answer')}</p>
+        <ul className="pv-items">
+          {APP.map(({ id, row }) => {
+            const kept = row ? rows.find((x) => x.id === row) : undefined;
+            return (
+              <li key={id} className="pv-item">
+                <div>
+                  <h3>{t(`privacy.app.items.${id}.t`)}</h3>
+                  <p>{t(`privacy.app.items.${id}.d`)}</p>
+                </div>
+                {kept ? <When kept={kept} /> : null}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </section>
   );
 }

@@ -56,6 +56,7 @@
         fr: 'L’action relative au licenciement est portée devant le tribunal de première instance dans les 90 jours de la réception de la décision, sous peine de déchéance. Vous bénéficiez de plein droit de l’assistance judiciaire à tous les degrés, et un avocat n’est pas obligatoire. L’audience s’ouvre par une tentative de conciliation, et le jugement sur les sommes dues au titre du contrat est exécutoire malgré l’appel. L’appel est formé dans les 30 jours de la notification.'
       cites: [/ma/loi/65-99/art_65, /ma/loi/58-25/art_311, /ma/loi/58-25/art_314, /ma/loi/58-25/art_315, /ma/loi/58-25/art_322, /ma/loi/58-25/art_323]
       delay: {on_day: true, days: 90, from: {ar: من توصلك بمقرر الفصل, fr: après la réception de la décision}}
+      tool: tools/dismissal    # shown only where its part is installed; the next step keeps the open tool
     - title: {ar: ما قد يكون لك, fr: Ce qui peut vous être dû}
       answer: {ar: 'الإخطار، والتعويض عن الفصل، والعطلة التي لم تستفد منها؛ والتعويض عن الضرر إن حكمت المحكمة بأن الفصل تعسفي.', fr: 'Le préavis, l’indemnité de licenciement et les congés non pris ; des dommages-intérêts si le tribunal juge le licenciement abusif.'}
       body:
@@ -198,6 +199,7 @@
         ar: 'يتحمل المشغل أو مؤمنه مصاريف التشخيص والعلاج والاستشفاء والأدوية، سواء انقطع المصاب عن العمل أم لا. وعند الخلاف، تختص المحكمة الابتدائية، وتبدأ بمحاولة صلح، وتنفذ أحكامها في حوادث الشغل رغم الاستئناف.'
         fr: 'L’employeur ou son assureur prend en charge diagnostic, soins, hospitalisation et médicaments, que la victime arrête ou non de travailler. En cas de désaccord, le tribunal de première instance est compétent ; il tente d’abord de concilier, et ses jugements en matière d’accidents du travail sont exécutoires malgré l’appel.'
       cites: [/ma/loi/18-12/art_37, /ma/loi/58-25/art_33, /ma/loi/58-25/art_316, /ma/loi/58-25/art_322]
+      tool: tools/accident
   ends: {icon: list, paper: {ar: 'شهادة المشغل بالحادثة، ونظير من الشهادة الطبية الأولية', fr: 'L’attestation d’accident de l’employeur, et un exemplaire du certificat médical initial'}, cites: [/ma/loi/18-12/art_14, /ma/loi/18-12/art_19]}
   next: [pages/where]
 

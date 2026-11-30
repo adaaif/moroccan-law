@@ -99,6 +99,10 @@ def test_an_assistant_lists_the_tools_and_reads_an_article(server_url, token, mo
     assert not fetched.is_error and item['id'] == '/ma/loi/65-99/art_51' and item['metadata']['status'] == 'in force'
     assert not run.is_error and run.structured_content['range'] == [2, 3]
     assert 'المادة 50' in run.content[0].text
+    # The articles' words on both sides: a client that shows the model the data alone still reads the law.
+    read = run.structured_content['articles']
+    assert [a['label'] for a in read] == ['المادة 50', 'المادة 51']
+    assert all(a['text'] and a['text'] in run.content[0].text for a in read)
     day = Day.objects.get()
     assert day.calls == 2 and day.articles == 3 and day.tools == {'fetch': 1, 'read_articles': 1}
     assert Tally.objects.get().origin == 'accounts'

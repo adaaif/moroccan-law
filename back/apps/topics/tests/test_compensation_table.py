@@ -135,3 +135,95 @@ def test_art_5_must_give_four_rows_at_every_age_of_the_table(out, body, read):
     with pytest.raises(CommandError, match=rf'^law 70\.24 art\. 5: {read} transitional rows read, each needs ages 18–25$'):
         call_command('build_compensation_table')
     assert not out.exists()
+
+
+def test_a_cell_off_its_column_where_every_row_changes_its_step_is_named():
+    """Law 70.24's 240,000 at 35: at that age every row changes its step, so a row tells nothing; the column does, and the
+    cells above and below fall back on their steps once it is put where its column says."""
+    ages = range(30, 40)
+    grid = {e: {a: 100_000 + 3 * e - (1_000 if a <= 35 else 3_000) * a + (2_000 * 35 if a > 35 else 0) for a in ages}
+            for e in range(10_000, 17_000, 1_000)}
+    grid[13_000][35] += 1_000
+    assert command.off_steps(grid) == [{'earnings': 13_000, 'age': 35, 'printed': grid[13_000][35],
+                                        'steps': grid[13_000][35] - 1_000}]
+
+
+def test_a_kink_down_a_run_of_rows_is_the_tables_own_and_never_a_misprint():
+    """Law 70.24's age 37 from 670,000 up sits above its row's neighbours in every row from there: not one cell off."""
+    ages = range(30, 40)
+    grid = {e: {a: 100_000 + 3 * e - 1_000 * a + (7_000 if a == 37 and e >= 14_000 else 0) for a in ages}
+            for e in range(10_000, 19_000, 1_000)}
+    assert command.off_steps(grid) == []
+
+
+def test_a_round_figure_standing_alone_in_its_row_is_named_where_the_column_says_nothing():
+    """1984's 12,000 at 37 (158,920 for 148,920): the low rows do not follow the column's steps, the row does."""
+    ages = range(30, 40)
+    grid = {e: {a: 100_000 + 3 * e - 1_000 * a for a in ages} for e in (7_000, 9_000, 12_000, 15_000)}
+    grid[9_000] = {a: v + 37 * (a - 30) for a, v in grid[9_000].items()}       # a row the column does not interpolate
+    grid[12_000][37] += 10_000
+    found = command.off_steps(grid)
+    assert [(m['earnings'], m['age'], m['printed'] - m['steps']) for m in found] == [(12_000, 37, 10_000)]
+
+
+def table_md(head, rows, ages, label=lambda a: str(a)):
+    lines = ['| ' + ' | '.join([head, *map(label, ages)]) + ' |', '|' + '---|' * (len(ages) + 1)]
+    for e, cells in rows:
+        lines.append('| (الباقي لا تغيير فيه) |' + ' |' * len(ages) if cells is None else
+                     '| ' + ' | '.join([e, *cells]) + ' |')
+    return '\n'.join(lines)
+
+
+def test_the_table_before_2026_is_each_period_from_the_texts_that_made_it(monkeypatch):
+    """A printed-whole table, then one printed whole again, then orders that move only its lowest and highest rows: the
+    lowest an order prints drops the rows below it; the highest is added; each period is checked by its steps."""
+    ages = (21, 22, 55)
+    label = lambda a: 'الى غاية 21 سنة' if a == 21 else ('55 أو أكثر' if a == 55 else str(a))
+    cap = lambda e, a: f'{(100_000 + 3 * e - 1_000 * a) // 1000}.{(100_000 + 3 * e - 1_000 * a) % 1000:03d}'
+    row = lambda e, dotted=True: (f'{e // 1000}.{e % 1000:03d}' if dotted else str(e),
+                                  [cap(e, a) if dotted else cap(e, a).replace('.', '') for a in ages])
+    bodies = {
+        '/akn/ma/act/dahir/1-84-177': table_md('الأجرة أو الأرباح المهنية', [row(7_238), row(9_000), row(12_000)], ages, label),
+        '/akn/ma/act/arrete/669-85': 'يغير ابتداء من فاتح يناير 1985 :\n' + table_md(
+            'الاجر أو الكسب المهني', [row(7_600), row(9_000), row(12_000), row(15_000)], ages, label),
+        '/akn/ma/act/decision/1986/907-86': table_md('الاجرة أو الكسب المهني', [row(7_980), (None, None), row(16_000)], ages, label),
+        '/akn/ma/act/arrete/2070-98': table_md('الأجرة أو الكسب المهني', [row(9_270, False), (None, None), row(17_000, False)],
+                                               ages, label),
+    }
+    periods = command.periods_before(bodies)
+    assert [(p['from'], p['to'], p['earnings']) for p in periods] == [
+        ('1984-12-01', '1984-12-31', [7_238, 9_000, 12_000]),
+        ('1985-01-01', '1985-08-31', [7_600, 9_000, 12_000, 15_000]),
+        ('1985-09-01', '1998-12-31', [7_980, 9_000, 12_000, 15_000, 16_000]),
+        ('1999-01-01', '2026-01-28', [9_270, 12_000, 15_000, 16_000, 17_000]),
+    ]
+    last = periods[-1]
+    assert last['ages'] == [21, 22, 55]
+    assert last['capital']['9270'] == [100_000 + 3 * 9_270 - 1_000 * a for a in ages]
+    assert last['issue'] == {'9270': [4648], '12000': [3794], '15000': [3794], '16000': [3851], '17000': [4648]}
+    assert last['page']['12000'] == [907, 907, 909] and last['page']['16000'] == [922, 922, 922]
+    assert [t['text'] for t in last['texts']] == ['/ma/arrete/669-85', '/ma/decision/1986/907-86', '/ma/arrete/2070-98']
+    assert all(p['misprints'] == [] for p in periods)
+
+
+ROAD = command.OUT.parent
+
+
+def test_the_shipped_tables_hold_their_misprints_and_acaps_figures():
+    """compensation.json names law 70.24's six misprints; compensation_1984.json gives the capitals ACAPS's 2023 guide
+    computes with (346,500 at 40 and 54,000; 116,046 at 40 and the lowest earnings), and each of its periods names what
+    its own steps find."""
+    now = json.loads((ROAD / 'compensation.json').read_text(encoding='utf-8'))
+    assert [(m['earnings'], m['age'], m['printed'], m['steps'], m['page']) for m in now['misprints']] == [
+        (66_000, 41, 369_145, 359_145, 853), (114_000, 44, 396_710, 395_710, 855), (240_000, 35, 546_625, 545_625, 854),
+        (330_000, 33, 632_860, 622_860, 854), (480_000, 30, 759_630, 753_630, 854), (640_000, 55, 593_878, 592_388, 858)]
+    before = json.loads((ROAD / 'compensation_1984.json').read_text(encoding='utf-8'))
+    at40 = before['ages'].index(40)
+    assert before['capital']['54000'][at40] == 346_500
+    assert before['earnings'][0] == 9_270 and before['capital']['9270'][at40] == 116_046
+    assert [m['earnings'] for m in before['minimum']] == [7_238, 7_600, 7_980, 9_270]
+    for p in before['periods']:
+        grid = {int(e): dict(zip(p['ages'], v)) for e, v in p['capital'].items()}
+        assert [{k: m[k] for k in ('earnings', 'age', 'printed', 'steps')} for m in p['misprints']] == command.off_steps(grid)
+    assert {k: before[k] for k in ('earnings', 'capital', 'misprints')} == \
+        {k: before['periods'][-1][k] for k in ('earnings', 'capital', 'misprints')}

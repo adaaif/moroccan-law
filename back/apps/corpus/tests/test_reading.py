@@ -84,6 +84,26 @@ def test_an_assembled_text_cites_the_bulletin_never_a_compilers_page(api, db):
                                                       '(نص بعد التعديلات، بوابة عدالة، 16 يوليوز 2026)')
 
 
+def test_a_text_a_person_consolidated_cites_its_own_day_not_its_copys_cover(db):
+    # The court-fee tariff: Adala's copy says «30 December 2004» on its cover and holds the 2008 changes; the version
+    # read against the Bulletin stands from 1 January 2008.
+    from django.utils import timezone
+
+    from apps.corpus.services.citing import citation_ar
+    from apps.sources.models import Document
+    issue = Issue.objects.create(edition=Edition.GENERAL_AR, number=3730, suffix='bis', date=date(1984, 4, 27))
+    doc = Document.objects.create(source='adala', kind='text', path='sources/adala/court_fees.pdf', sha256='d' * 64, bytes=1,
+                                  fetched_at=timezone.now(), mime='application/pdf', language='ar', page_count=49,
+                                  meta={'as_of': '2004-12-30'})
+    text = Text.objects.create(akn_uri='/akn/ma/act/code/court-fees', type='decree', title_ar='الملحق I بالمرسوم رقم 2.58.1151',
+                               first_published_in=issue, first_published_page=520)
+    v = Version.objects.create(text=text, language='ar', valid_from=date(2008, 1, 1), consolidation=Consolidation.CHECKED,
+                               source_document=doc)
+    a = Article.objects.create(version=v, order=1, label='الفصل 24', number='24', eid='art_24', printed_page=20, body='نص.')
+    assert citation_ar(text, a, v) == ('الفصل 24 من الملحق I بالمرسوم رقم 2.58.1151، الجريدة الرسمية عدد 3730 مكرر '
+                                       'بتاريخ 27 أبريل 1984، ص. 520 (نص بعد التعديلات، «قانون»، 1 يناير 2008)')
+
+
 def test_preview(api, law):
     d = api.get('/api/corpus/preview/', {'path': '/ma/loi/12-26/art_2'}).json()
     assert d['label'] == 'المادة 2' and d['excerpt'].startswith('يلتزم الناشر')

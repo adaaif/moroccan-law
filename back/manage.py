@@ -14,6 +14,8 @@ READ_ONLY = {'runserver', 'check', 'help', 'version', 'showmigrations', 'sqlmigr
              'merge_search_index',
              # The assistants' sign-in rows and platform ranges: neither is read by an answer.
              'prune_oauth', 'refresh_platforms',
+             # DB-IP's databases, files under GEOIP_DIR read from the disk: no kept answer holds them.
+             'fetch_geoip',
              # Two readings set side by side: nothing is written.
              'witness_pages',
              # A data file to commit and reports: no row an answer reads is changed.
@@ -39,7 +41,15 @@ READ_ONLY = {'runserver', 'check', 'help', 'version', 'showmigrations', 'sqlmigr
              'export_open_data',
              # Where the doubtful words stand on their pages (Suspect.place) and the word boxes beside the renders: the
              # words' answers are never kept (/api/quality/words/ is counted at each request), nor is the law made of them.
-             'place_words'}
+             'place_words',
+             # A note's log printed (apps.notes): nothing is written.
+             'note_visits',
+             # The Bulletin's new issues, asked of the SGG twice a day, by day: most runs find none, and each had
+             # emptied every kept answer as it ended. The command empties them itself once it began to read an issue.
+             'fetch_new_issues',
+             # The watch on the parts' law, after each fetch: it writes only its own file beside the parts' files,
+             # which a topic's kept answer names in its key (apps/topics/services/parts.py, `stamp`).
+             'watch_parts'}
 
 
 def main():

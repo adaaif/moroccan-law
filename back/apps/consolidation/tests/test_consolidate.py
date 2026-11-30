@@ -83,3 +83,23 @@ def test_consolidate_addresses_every_text_reads_the_whole_corpus_and_prunes_what
     said = out.getvalue().splitlines()
     assert said[0] == 'read 6 texts: 1 changes, 2 mentions'
     assert f"{'waiting_pruned':>22}  1" in said and f"{'coverage_issues':>22}  1" in said
+
+
+def test_consolidate_one_text_reads_it_and_the_texts_it_changes_only(settings, tmp_path):
+    """`--text`: one amending text read again (law 70.24 once the reader knew ordinals past ten), its old readings
+    replaced; another text's readings and the whole corpus's addresses untouched, no report written."""
+    settings.CORPUS_DIR = tmp_path
+    amender = text('/akn/ma/act/loi/70-24', 'law', '70-24', 'قانون رقم 70.24 بتغيير الظهير الشريف رقم 1.84.177', DAY,
+                   [('المادة الثانية', 'تنسخ أحكام المواد السابعة عشرة والعشرون من الظهير الشريف رقم 1.84.177 وتعوض كما يلي :\n'
+                                       '«المادة السابعة عشرة.- يزاد في مجموع الإيرادات.\n«المادة العشرون.- يجوز للمصاب.»')])
+    Change.objects.bulk_create([
+        Change(text_uri='/akn/ma/act/dahir/1-84-177', number='17', verb='repealed', source='reading', by_kind='law',
+               by_number='70-24', by_uri=amender.akn_uri, state='conflict'),
+        stale('/akn/ma/act/loi/9-89')])
+    with pytest.raises(CommandError, match=r'^/ma/loi/1-1: no such text$'):
+        call_command('consolidate', '--yes-on', database_name(), '--text', '/ma/loi/1-1', stdout=StringIO())
+    call_command('consolidate', '--yes-on', database_name(), '--text', '/ma/loi/70-24', stdout=StringIO())
+    assert sorted(Change.objects.filter(by_uri=amender.akn_uri).values_list('number', 'verb')) == [
+        ('17', 'replaced'), ('20', 'replaced')]
+    assert Change.objects.filter(by_uri='/akn/ma/act/loi/9-89').count() == 1
+    assert not (tmp_path / 'reports').exists()

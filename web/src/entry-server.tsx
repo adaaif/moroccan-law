@@ -6,6 +6,9 @@ import App from '@/app/App';
 import { drawn } from '@/shared/services/title';
 import '@/shared/locales/i18n';
 
+/** The parts in the slot (topics/slot.ts): the prerender writes the addresses they name. */
+export { PARTS as parts } from '@/topics/slot';
+
 /** The prerender's renderer (scripts/prerender.mjs): a page of the app at `url`, its queries answered from
  *  `seed` ([query key, data] pairs), as HTML. The browser then mounts the app afresh over it (main.tsx uses
  *  createRoot, not hydrate): the HTML is for the first paint, search engines and link previews. */

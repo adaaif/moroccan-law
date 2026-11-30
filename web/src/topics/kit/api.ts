@@ -195,7 +195,13 @@ export type Door = {
   plot?: string;
   /** Why the door fades for an answer it does not concern, in the law's words (the land review, M4). */
   not?: Named;
+  /** The part its tool is built from (web/src/parts/README.md), and what the server knows of that part's law: the day it
+   *  follows the law through, and the first change since (its day and the address of the text that made it, when the
+   *  site holds that text), or null. `law` is null when the server holds no law.json for the part. */
+  part?: string;
+  law?: PartLaw | null;
 };
+export type PartLaw = { asOf: string; changed: { on: string; by: string | null } | null };
 export type Mark = { value: string; unit: Named; by?: Record<string, { value: string; unit: Named }> };
 /** A figure that is the reader's once they answered the topic's question, with the articles that set it (A4). */
 export type ProfileFact = { value: string | Named; label: Named; cites: string[] };

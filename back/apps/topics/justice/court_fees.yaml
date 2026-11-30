@@ -1,0 +1,540 @@
+# The court-fee tariff as data: what a registry charges in a civil, commercial or administrative case, rule by rule, each
+# with the article that fixes it today (/ma/code/court-fees: Annex I to decree 2.58.1151 as article 11 of the 1984
+# finance law replaced it, and as finance laws changed it since), the Bulletin's issue and page of its present wording
+# and the day that wording took effect. Read on the page images on 30 November 2026 (`read: true`); a row whose page was
+# not read says `read: false`. Nothing on the site reads this file yet: the tools that compute on this text read it,
+# and its test keeps every row whole. The criminal side has its own law (23.86) and is not here.
+#
+# A row:
+#   key       stable, never reused
+#   act       what is asked or done, in plain words
+#   court     first_instance, appeal, cassation, president (a president's order), registry (an act of the registry),
+#             any (the court where the act is done)
+#   count     fixed (an amount), scale (bands on an amount), rate (a rate on an amount), share (a part of another row's
+#             fee), per (an amount a unit), exempt (no fee), deferred (not paid in advance), surcharge, deposit, rule
+#   amount    in dirhams (fixed, per); rate in percent; per_mille in per mille
+#   base      what amount it is counted on, when one is
+#   cites     the site's addresses of the articles that fix it
+#   page      the issue and page of the wording in force; since: the day it took effect
+#   doubt     where the text allows two computations or the print is unclear (COURTFEES-style readings are named in
+#             `readings` below)
+text: /ma/code/court-fees
+read_on: '2026-11-30'
+tariff_in_force_from: '1984-05-01'     # art. 18 of the 1984 finance law: art. 11 applies from 1 May 1984
+last_issue_searched: 7551              # BO of 12 Oct 2026, the last issue the database held when this was read
+
+# Every text that changed the annex since 27 April 1984, in the order they took effect.
+chain:
+  - {by: /ma/loi/1-84-54, article: 11, issue: 3730 bis, page: 520, from: '1984-05-01', touches: whole,
+     what: {ar: 'نسخ الملحق I وتعويضه بأكمله', fr: 'abroge et remplace toute l’annexe I'}}
+  - {by: /ma/loi/30-89, article: 211, issue: '4023', page: null, from: '1990-01-01', touches: [48],
+     what: {ar: 'نسخ الفصل 48 (رسوم الحالة المدنية)', fr: 'abroge l’article 48 (état civil)'}, read: false}
+  - {by: /ma/loi/21-89, article: 11 bis, issue: '4027', page: 9, from: '1990-01-01', touches: [64],
+     what: {ar: 'لا رسم على تقييد رهن لفائدة صناديق القرض الفلاحي', fr: 'aucun droit pour les nantissements au profit du Crédit agricole'}}
+  - {by: /ma/loi/38-91, article: 10, issue: '4131', page: 13, from: '1992-01-01', touches: [2],
+     what: {ar: 'صيغة جديدة لمطلع الفصل 2 وللبند (ك): الطلبات المتعلقة بالنفقة، دون سقف', fr: 'nouveau chapeau de l’article 2 et point (k) : les demandes de pension alimentaire, sans plafond'}}
+  - {by: /ma/loi/1-92-280, article: 12, issue: '4183', page: 1843, from: '1993-01-01', touches: [9, 70, 76, 80],
+     what: {ar: 'نسخ وتعويض الفصلين 9 و70 ونسخ الفصلين 76 و80', fr: 'remplace les articles 9 et 70, abroge 76 et 80'}}
+  - {by: /ma/loi/32-93, article: 18, issue: 4243 bis, page: 306, from: '1994-01-01', touches: [10],
+     what: {ar: 'البندان 9 و10 من الفصل 10 (لا يؤدى مقدما: الصندوق الوطني للضمان الاجتماعي وصندوق الضمان المركزي)', fr: 'points 9 et 10 de l’article 10 (non exigible d’avance : CNSS, Caisse centrale de garantie)'}}
+  - {by: /ma/loi/14-97, article: 16, issue: '4495', page: 1725, from: '1997-07-01', touches: [33],
+     what: {ar: 'رسم النقض 1.500 درهم (كان 300)', fr: 'droit de pourvoi en cassation : 1 500 DH (au lieu de 300)'}}
+  - {by: /ma/loi/12-98, article: 19, issue: '4627', page: 2816, from: '1998-10-05', touches: [33],
+     what: {ar: 'رسم النقض 750 درهما', fr: 'droit de pourvoi en cassation : 750 DH'}}
+  - {by: /ma/loi/12-98, article: 22, issue: '4627', page: 2816, from: '1998-10-05', touches: [2],
+     what: {ar: 'البند (م): جميع دعاوى الأحوال الشخصية التي تقدمها النساء المطلقات أو المهجورات', fr: 'point (m) : toutes les actions de statut personnel des femmes divorcées ou délaissées'},
+     doubt: 'It prints the article''s opening words as in 1984 («استثناء من القاعدة المبينة أعلاه تتمتع بالمجانية بحكم القانون»), not as 38.91 art. 10 had rewritten them in 1992: the text carries this later page''s words.'}
+  - {by: /ma/loi/15-97, article: 158, issue: '4800', page: 1275, from: '2000-06-01', touches: [9],
+     what: {ar: 'نسخ وتعويض الفصل 9 (التحصيل وفق مدونة تحصيل الديون العمومية)', fr: 'remplace l’article 9 (recouvrement selon le code des créances publiques)'}, read: false}
+  - {by: /ma/loi/44-01, article: 10, issue: '4965', page: 4348, from: '2002-01-01', touches: [74],
+     what: {ar: 'نسخ الفصل 74', fr: 'abroge l’article 74'}, read: false}
+  - {by: /ma/loi/45-02, article: 10, issue: 5069 bis, page: 14, from: '2003-01-01', touches: [9],
+     what: {ar: 'الفقرة الثانية من الفصل 9 (الزيادة عن التأخير)', fr: 'alinéa 2 de l’article 9 (majoration de retard)'}, read: false}
+  - {by: /ma/loi/48-03, article: 13, issue: '5174', page: null, from: '2004-01-01', touches: [69, 82, 83, 84],
+     what: {ar: 'نسخ الفصول 69 و82 و83 والفقرة الأولى من الفصل 84', fr: 'abroge les articles 69, 82, 83 et l’alinéa 1 de l’article 84'}, read: false}
+  - {by: /ma/loi/26-04, article: 17, issue: '5278', page: 4158, from: '2005-01-01', touches: [9, 75],
+     what: {ar: 'غرامة 10 % وزيادة 5 % ثم 0,50 % عن كل شهر (الفصلان 9 و75)', fr: 'amende de 10 % et majoration de 5 % puis 0,50 % par mois (articles 9 et 75)'}}
+  - {by: /ma/loi/38-07, article: 9, issue: '5591', page: 4625, from: '2008-01-01', touches: [7, 8, 9, 30, 66, 67, 70, 71, 78, 77, 79, 84],
+     what: {ar: 'كتابة الضبط وإدارة الضرائب مكان مصلحة التسجيل في الفصول 7 و8 و9 و30 و66 و67 و70 و71 و78، ونسخ الفصول 77 و79 و84', fr: 'le greffe et l’administration fiscale au lieu de l’enregistrement (articles 7, 8, 9, 30, 66, 67, 70, 71, 78) ; abroge 77, 79 et 84'}}
+  - {by: /ma/loi/58-11, article: single, issue: 5989 bis, page: 5228, from: '2011-10-26', touches: [2, 33],
+     what: {ar: '«محكمة النقض» محل «المجلس الأعلى» في جميع النصوص', fr: '« Cour de cassation » au lieu de « Cour suprême » dans tous les textes'}, read: false}
+
+# Texts found by the search that name court fees and do not amend the tariff (said so the search can be checked).
+not_amending:
+  - {by: /ma/loi/33-85, why: budget table (line «الرسوم القضائية والتوثيقية»)}
+  - {by: /ma/loi/1986-12-31/bo3870-1, why: budget table}
+  - {by: /ma/dahir/1-88-289, why: budget table}
+  - {by: /ma/loi/44-90, article: 5, why: 'a 1990 amnesty of small unpaid duties, court fees among them; no tariff'}
+  - {by: /ma/loi/14-97, article: 16, why: 'amended art. 33 to 1,500 DH from 1 Jul 1997; replaced by 12.98 art. 19 (in the chain)'}
+  - {by: /ma/loi/35-05, articles: [6, 8, 26], why: 'annex II (insurance tax), the stamp duties of book II, a special account'}
+  - {by: /ma/loi/43-06, article: 24, why: annex II}
+  - {by: /ma/loi/38-07, article: 10, why: annex II}
+  - {by: /ma/loi/40-08, article: 7, why: 'stamp duties moved into the tax code; book II of decree 2.58.1151 repealed from 1 Jan 2009; annex I untouched'}
+  - {by: /ma/loi/48-09, article: 9, why: 'recovery of court costs (15.97 arts 16, 25 bis): not the tariff'}
+  - {by: /ma/loi/43-10, why: 'the 2011 finance law (BO 5904; read in its French translation edition, BO 5904 bis pp. 2157-2186): touches annex II only'}
+  - {by: /ma/loi/115-12, article: 11, why: annex II}
+  - {by: /ma/loi/70-15, article: 11, why: annex II}
+  - {by: /ma/loi/68-17, article: 12 bis, why: annex II}
+  - {by: /ma/loi/80-18, article: 7, why: 'repeals annex II (from 1 Jan 2019); annex I untouched'}
+  - {by: /ma/loi/50-22, article: 6, why: 'a lawyer’s advance on income tax paid at the registry (tax code art. 173): not a court fee'}
+  - {by: /ma/loi/55-23, article: 17, why: '20 % of court fees’ yield to a special account'}
+  - {by: /ma/loi/4-84, why: 'the 1985 finance law (BO 3766): no article on annex I (pages 1-14 read by Tesseract on the scan)'}
+  - {by: 1988 finance law 38.87 (BO 3922 pp. 1290-1321; not held as a text), why: 'no article on annex I (pages read by Tesseract on the scan)'}
+
+rules:
+  # ── Part I, chapter I: general rules ──
+  - {key: basis_whole_dirhams, act: {ar: 'يستحق الرسم مقدما ويحسب تبعا للمبالغ والقيم درهما فدرهما بإدخال الغاية ومن غير كسور', fr: 'La taxe est exigible d’avance et suit les sommes et valeurs de dirham en dirham, inclusivement et sans fraction'},
+     court: any, count: rule, cites: [/ma/code/court-fees/art_5], page: {issue: 3730 bis, page: 521}, since: '1984-05-01', read: true,
+     doubt: 'Whether a fraction of a dirham in the amount counts as a whole dirham (the French «inclusivement»; art. 71 rounds the base of Part II up) and whether the fee itself is rounded: reading R3.'}
+  - {key: exempt_deaths_pensions, act: {ar: 'المستندات الواجب الإدلاء بها في حالة وفاة إلى الصندوق المغربي للتقاعد وصناديق الادخار والتأمين وفي حالة حادثة إلى شركات التعاون المتبادل', fr: 'Pièces à produire en cas de décès aux caisses de retraite, d’épargne, d’assurance et, en cas d’accident, aux mutuelles'},
+     court: any, count: exempt, cites: [/ma/code/court-fees/art_2], page: {issue: 3730 bis, page: 520}, since: '1984-05-01', read: true}
+  - {key: exempt_work_accident_documents, act: {ar: 'المستندات الواجب الإدلاء بها من لدن المصابين في حادثة قصد تنفيذ التشريع المتعلق بإصابات العمل', fr: 'Pièces à produire par les victimes d’accidents du travail'},
+     court: any, count: exempt, cites: [/ma/code/court-fees/art_2], page: {issue: 3730 bis, page: 520}, since: '1984-05-01', read: true}
+  - {key: exempt_conventions, act: {ar: 'المستندات والإجراءات المنصوص على مجانيتها في الأوفاق الدولية', fr: 'Actes et procédures gratuits selon les conventions internationales'},
+     court: any, count: exempt, cites: [/ma/code/court-fees/art_2], page: {issue: 3730 bis, page: 520}, since: '1984-05-01', read: true}
+  - {key: exempt_life_certificates, act: {ar: 'شهادات الحياة للحصول على معاشات ومرتبات عسكرية وتصديق إمضائها', fr: 'Certificats de vie pour les pensions militaires et leur légalisation'},
+     court: any, count: exempt, cites: [/ma/code/court-fees/art_2], page: {issue: 3730 bis, page: 520}, since: '1984-05-01', read: true}
+  - {key: exempt_public_prosecutor, act: {ar: 'العقود والإجراءات في القضايا المدنية بطلب من النيابة العامة', fr: 'Actes et procédures civiles à la requête du ministère public'},
+     court: any, count: exempt, cites: [/ma/code/court-fees/art_2], page: {issue: 3730 bis, page: 520}, since: '1984-05-01', read: true}
+  - {key: exempt_resume_after_appeal, act: {ar: 'استئناف سير الدعوى بعد حكم استئنافي يلغي حكما بعدم الاختصاص أو عدم القبول', fr: 'Reprise d’instance après un arrêt annulant un jugement d’incompétence ou d’irrecevabilité'},
+     court: first_instance, count: exempt, cites: [/ma/code/court-fees/art_2], page: {issue: 3730 bis, page: 520}, since: '1984-05-01', read: true}
+  - {key: exempt_resume_after_cassation, act: {ar: 'استئناف سير الدعوى بعد نقض الحكم وإحالة القضية', fr: 'Reprise d’instance après cassation et renvoi'},
+     court: any, count: exempt, cites: [/ma/code/court-fees/art_2], page: {issue: 3730 bis, page: 520}, since: '1984-05-01', read: true}
+  - {key: exempt_garnishment_with_title, act: {ar: 'طلبات تصحيح الحجز لدى الغير إذا كان للدائن سند تنفيذي', fr: 'Validation de saisie-arrêt quand le créancier a un titre exécutoire'},
+     court: first_instance, count: exempt, cites: [/ma/code/court-fees/art_2], page: {issue: 3730 bis, page: 520}, since: '1984-05-01', read: true}
+  - {key: exempt_oaths, act: {ar: 'تلقي يمين المحامين والمترجمين والخبراء والموظفين العامين', fr: 'Prestation de serment des avocats, interprètes, experts et fonctionnaires'},
+     court: any, count: exempt, cites: [/ma/code/court-fees/art_2], page: {issue: 3730 bis, page: 521}, since: '1984-05-01', read: true}
+  - {key: exempt_physical_constraint, act: {ar: 'طلبات الإكراه البدني في القضايا المدنية (ظهير 1.60.305)', fr: 'Demandes de contrainte par corps en matière civile'},
+     court: any, count: exempt, cites: [/ma/code/court-fees/art_2], page: {issue: 3730 bis, page: 521}, since: '1984-05-01', read: true}
+  - {key: exempt_maintenance, act: {ar: 'الطلبات المتعلقة بالنفقة', fr: 'Demandes de pension alimentaire'},
+     court: any, count: exempt, cites: [/ma/code/court-fees/art_2], page: {issue: '4131', page: 13}, since: '1992-01-01', read: true,
+     doubt: 'From 1 May 1984 to 31 December 1991 only a maintenance whose yearly amount was at most 2,000 DH was exempt (BO 3730 bis p. 521); Adala''s copy still prints that ceiling. The 1992 finance law dropped it. Whether a claim joining maintenance to other heads (a divorce with its gifts) is exempt as a whole: reading R7.'}
+  - {key: exempt_special_texts, act: {ar: 'العقود والمستندات والإجراءات المتمتعة بالمجانية بناء على نصوص خاصة', fr: 'Actes et procédures gratuits en vertu de textes spéciaux'},
+     court: any, count: exempt, cites: [/ma/code/court-fees/art_2], page: {issue: 3730 bis, page: 521}, since: '1984-05-01', read: true}
+  - {key: exempt_divorced_or_abandoned_women, act: {ar: 'جميع الدعاوى المرتبطة بقضايا الأحوال الشخصية التي تقدمها النساء المطلقات أو المهجورات', fr: 'Toutes les actions de statut personnel introduites par les femmes divorcées ou délaissées'},
+     court: any, count: exempt, cites: [/ma/code/court-fees/art_2], page: {issue: '4627', page: 2816}, since: '1998-10-05', read: true,
+     doubt: 'Missing from Adala''s copy. The article has no day of its own: it took effect with the 1998-1999 finance law, published on 5 October 1998. «مهجورات» is not defined: reading R7.'}
+  - {key: exempt_official_copies, act: {ar: 'النسخ الرسمية للمستندات المشار إليها في الفقرات (أ) (ب) (ج) (د) (هـ) (ط) (ي) (ك) (ل)', fr: 'Expéditions des pièces des points a, b, c, d, e, i, j, k, l'},
+     court: any, count: exempt, cites: [/ma/code/court-fees/art_2], page: {issue: 3730 bis, page: 521}, since: '1984-05-01', read: true,
+     doubt: 'The list was not extended when (م) was added in 1998: copies for item (م) are not named.'}
+  - {key: late_supplement_surcharge, act: {ar: 'غرامة وزيادة عن التأخير في أداء تكملة الرسم القضائي', fr: 'Amende et majoration pour retard de paiement du complément de taxe'},
+     court: registry, count: surcharge, rate: 10, monthly: {first: 5, each_next: 0.5}, base: {ar: 'تكملة الرسم', fr: 'le complément de taxe'},
+     cites: [/ma/code/court-fees/art_9], page: {issue: '5278', page: 4158}, since: '2005-01-01', read: true,
+     doubt: '«شهر أو جزء شهر إضافي»: a month begun counts whole.'}
+  - {key: deferred_legal_aid, act: {ar: 'الرسم على الإجراءات المخولة بشأنها المساعدة القضائية', fr: 'Taxe des procédures admises à l’assistance judiciaire'},
+     court: any, count: deferred, cites: [/ma/code/court-fees/art_10, /ma/decret-loi/514-65/art_12], page: {issue: 3730 bis, page: 522}, since: '1984-05-01', read: true}
+  - {key: deferred_uncertain_amount, act: {ar: 'الرسم الذي يتعذر تحديد مبلغه مقدما (النسخ والترجمة)', fr: 'Taxe impossible à fixer d’avance (copies, traductions)'},
+     court: registry, count: deferred, cites: [/ma/code/court-fees/art_10], page: {issue: 3730 bis, page: 522}, since: '1984-05-01', read: true}
+  - {key: deferred_sales_and_receiverships, act: {ar: 'الرسوم النسبية للبيوع العامة والحراسات والإدارات القضائية (تقتطع من الحصيلة)', fr: 'Taxes proportionnelles des ventes publiques, séquestres et administrations (prélevées sur le produit)'},
+     court: registry, count: deferred, cites: [/ma/code/court-fees/art_10], page: {issue: 3730 bis, page: 522}, since: '1984-05-01', read: true}
+  - {key: deferred_insolvency_agents, act: {ar: 'الرسم على أعمال ودعاوى وكيل التفليسة أو المصفي أو الوكيل القضائي', fr: 'Taxe des actes et instances du syndic, liquidateur ou mandataire de justice'},
+     court: any, count: deferred, cites: [/ma/code/court-fees/art_10], page: {issue: 3730 bis, page: 522}, since: '1984-05-01', read: true}
+  - {key: deferred_foreign_letters_rogatory, act: {ar: 'الإنابات القضائية الأجنبية المضمون أداؤها', fr: 'Commissions rogatoires étrangères dont le paiement est garanti'},
+     court: any, count: deferred, cites: [/ma/code/court-fees/art_10], page: {issue: 3730 bis, page: 522}, since: '1984-05-01', read: true}
+  - {key: deferred_tax_disputes, act: {ar: 'الرسم على الإدارات العامة في النزاعات المتعلقة بتطبيق قوانين الضرائب', fr: 'Taxe due par les administrations dans le contentieux fiscal'},
+     court: any, count: deferred, cites: [/ma/code/court-fees/art_10], page: {issue: 3730 bis, page: 522}, since: '1984-05-01', read: true}
+  - {key: deferred_state_work_accidents, act: {ar: 'الرسم على المصالح العامة في دعاوى حوادث العمل حين تؤمن الدولة نفسها', fr: 'Taxe due par les services publics dans les accidents du travail quand l’État est son propre assureur'},
+     court: any, count: deferred, cites: [/ma/code/court-fees/art_10], page: {issue: 3730 bis, page: 522}, since: '1984-05-01', read: true}
+  - {key: deferred_expropriation, act: {ar: 'الرسم في دعاوى نزع الملكية: يقدر على التعويض الممنوح نهائيا، وفي الاستئناف على الفرق', fr: 'Expropriation : taxe sur l’indemnité définitive, en appel sur la différence'},
+     court: any, count: deferred, base: {ar: 'التعويض الممنوح نهائيا؛ في الاستئناف الفرق بين التعويض المحدد ابتدائيا والمطلوب', fr: 'l’indemnité définitive ; en appel, l’écart entre l’indemnité de première instance et celle demandée'},
+     cites: [/ma/code/court-fees/art_10], page: {issue: 3730 bis, page: 522}, since: '1984-05-01', read: true}
+  - {key: deferred_cnss, act: {ar: 'الرسم على الصندوق الوطني للضمان الاجتماعي في نزاعات الضمان الاجتماعي', fr: 'Taxe due par la CNSS dans le contentieux de la sécurité sociale'},
+     court: any, count: deferred, cites: [/ma/code/court-fees/art_10], page: {issue: 4243 bis, page: 306}, since: '1994-01-01', read: true}
+  - {key: deferred_central_guarantee_fund, act: {ar: 'الرسم على صندوق الضمان المركزي في نزاعاته', fr: 'Taxe due par la Caisse centrale de garantie'},
+     court: any, count: deferred, cites: [/ma/code/court-fees/art_10], page: {issue: 4243 bis, page: 306}, since: '1994-01-01', read: true}
+  - {key: no_refund, act: {ar: 'لا يسترد رسم استوفي بوجه صحيح', fr: 'Une taxe régulièrement perçue n’est pas restituée'},
+     court: any, count: rule, cites: [/ma/code/court-fees/art_11], page: {issue: 3730 bis, page: 522}, since: '1984-05-01', read: true}
+  - {key: copies_per_sheet, act: {ar: 'تسليم النسخ والصور الشمسية', fr: 'Délivrance de copies et photocopies'},
+     court: registry, count: per, amount: 10, unit: {ar: ورقة, fr: rôle}, half: 5,
+     cites: [/ma/code/court-fees/art_14, /ma/code/court-fees/art_15], page: {issue: 3730 bis, page: 523}, since: '1984-05-01', read: true,
+     doubt: 'A sheet is two pages; a page partly written counts whole; half a sheet when the second page is blank (art. 14). Stamp duty is added where due.'}
+  - {key: experts_estimate, act: {ar: 'مكافأة الخبير عن وضع مقايسة مفصلة', fr: 'Rémunération de l’expert pour un devis détaillé'},
+     court: president, count: rate, rate: 1.5, cites: [/ma/code/court-fees/art_18], page: {issue: 3730 bis, page: 523}, since: '1984-05-01', read: true}
+  - {key: experts_works_direction, act: {ar: 'مكافأة الخبير عن إدارة الأشغال', fr: 'Rémunération de l’expert pour la direction des travaux'},
+     court: president, count: rate, rate: 1.5, cites: [/ma/code/court-fees/art_18], page: {issue: 3730 bis, page: 523}, since: '1984-05-01', read: true}
+  - {key: experts_accounts_check, act: {ar: 'مكافأة الخبير عن فحص الحسابات وتسديدها', fr: 'Rémunération de l’expert pour la vérification et le règlement des mémoires'},
+     court: president, count: rate, rate: 2, cites: [/ma/code/court-fees/art_18], page: {issue: 3730 bis, page: 523}, since: '1984-05-01', read: true}
+  - {key: translation_by_clerk_sheet, act: {ar: 'ترجمة عقد أو حكم أو وثيقة ينجزها منتدب قضائي، عن كل ورقة', fr: 'Traduction par un commis-greffier, par rôle'},
+     court: registry, count: per, amount: 10, unit: {ar: ورقة, fr: rôle}, cites: [/ma/code/court-fees/art_20], page: {issue: 3730 bis, page: 523}, since: '1984-05-01', read: true}
+  - {key: translation_by_clerk_bill, act: {ar: 'ترجمة سند أذني أو ورقة تجارية أو شيك أو كمبيالة', fr: 'Traduction d’un effet de commerce ou chèque'},
+     court: registry, count: fixed, amount: 10, cites: [/ma/code/court-fees/art_20], page: {issue: 3730 bis, page: 523}, since: '1984-05-01', read: true}
+  - {key: translation_by_clerk_signature, act: {ar: 'ترجمة توقيع', fr: 'Traduction d’une signature'},
+     court: registry, count: per, amount: 10, unit: {ar: توقيع, fr: signature}, cites: [/ma/code/court-fees/art_20], page: {issue: 3730 bis, page: 523}, since: '1984-05-01', read: true}
+  - {key: sworn_translator_fees, act: {ar: 'أجور المترجم المحلف: 10 دراهم للورقة أو للتوقيع أو للساعة، ربع رسم التوثيق بين 10 و50 درهما، 3 دراهم لنصف ورقة من نسخة غير موقعة', fr: 'Honoraires de l’interprète assermenté : 10 DH par rôle, signature ou heure ; le quart de la taxe notariale entre 10 et 50 DH ; 3 DH la demi-feuille d’une copie non signée'},
+     court: registry, count: per, amount: 10, cites: [/ma/code/court-fees/art_20], page: {issue: 3730 bis, page: 524}, since: '1984-05-01', read: true}
+
+  # ── Part I, chapter II, section 1: the costs of a lawsuit ──
+  - {key: pre_conciliation, act: {ar: 'الإنذارات والإجراءات السابقة لمحاولة التوفيق', fr: 'Avertissements et formalités préalables à la conciliation'},
+     court: first_instance, count: fixed, amount: 10, cites: [/ma/code/court-fees/art_21], page: {issue: 3730 bis, page: 524}, since: '1984-05-01', read: true,
+     doubt: 'Not due when the conciliation is dispensed with. The new civil procedure (58.25) no longer opens every case with a conciliation: whether the 10 DH is still charged anywhere is reading R9.'}
+  - {key: conciliation_record, act: {ar: 'تحرير المحضر أو الأمر بالتوفيق (لا يستحق إلا حين التوفيق)', fr: 'Procès-verbal ou ordonnance de conciliation (dû seulement en cas de conciliation)'},
+     court: first_instance, count: fixed, amount: 10, cites: [/ma/code/court-fees/art_21], page: {issue: 3730 bis, page: 524}, since: '1984-05-01', read: true}
+  - {key: claim_drafted_by_clerk, act: {ar: 'تحرير كاتب الضبط عريضة الدعوى (يتحمله المدعي مهما كان مآل الدعوى)', fr: 'Rédaction de la requête par le greffier (à la charge du demandeur)'},
+     court: first_instance, count: fixed, amount: 10, cites: [/ma/code/court-fees/art_21], page: {issue: 3730 bis, page: 524}, since: '1984-05-01', read: true,
+     doubt: 'Art. 21 cites art. 31 of the 1974 civil procedure (a declaration taken down by the clerk); 58.25 replaced that code.'}
+  - {key: what_one_fee_covers, act: {ar: 'رسم العريضة يغطي الحكم البات وتبليغه وجميع الاستدعاءات والتبليغات والأحكام العارضة والاطلاع والتعليق', fr: 'La taxe de la requête couvre le jugement définitif, sa notification, les convocations, les jugements avant dire droit, communications et affichages'},
+     court: first_instance, count: rule, cites: [/ma/code/court-fees/art_22], page: {issue: 3730 bis, page: 525}, since: '1984-05-01', read: true}
+  - {key: several_claims, act: {ar: 'دعوى واحدة بعدة طلبات: الرسم الأعلى وحده، أو رسم فريد على المجموع إذا كانت كلها خاضعة للرسم النسبي', fr: 'Plusieurs chefs dans une demande : le droit le plus élevé, ou une taxe unique sur le total si tous relèvent de la taxe proportionnelle'},
+     court: any, count: rule, cites: [/ma/code/court-fees/art_23], page: {issue: 3730 bis, page: 525}, since: '1984-05-01', read: true,
+     doubt: 'A claim mixing a sum (scale) with a head of no fixed value (150 DH): the highest of the two, or the scale on the sum plus 150? Reading R4. Several plaintiffs in one claim with one subject: one fee (circular 14 س 2/4 of 7 Jul 2025); reading R5.'}
+  - {key: claim_fixed_amount, act: {ar: 'المطالبة بمبلغ معين أمام المحكمة الابتدائية', fr: 'Demande d’un montant déterminé'},
+     court: first_instance, count: scale, base: {ar: 'مجموع مبلغ الطلب دون الفوائد بالسعر القانوني', fr: 'le total de la demande, sans les intérêts au taux légal'},
+     bands: [{from: 1000, to: 5000, rate: 4, least: 50}, {over: 5000, to: 20000, rate: 2.5, least: 200},
+             {over: 20000, rate: 1, plus: 300}],
+     cites: [/ma/code/court-fees/art_24], page: {issue: 3730 bis, page: 525}, since: '1984-05-01', read: true,
+     doubt: 'The first band starts at 1,000 DH in both editions (Arabic p. 525, French p. 207): a claim under 1,000 has no band of its own (reading R1). Each band is a rate on the whole claim, not on the part within the band, and the least amounts make the scale continuous: 50 DH up to 1,250 DH, 4 % to 5,000 (200 DH), 200 DH from 5,000 to 8,000, 2.5 % to 20,000 (500 DH), then 1 % plus 300 (500.01 DH at 20,001). Centimes: reading R2.'}
+  - {key: claim_periodic, act: {ar: 'طلب تحديد راتب أو دخل أو مبلغ دوري محدد القدر السنوي', fr: 'Demande portant sur une rente, un revenu ou une somme périodique'},
+     court: first_instance, count: scale, scale_of: claim_fixed_amount,
+     base: {ar: 'القدر السنوي؛ وفي الراتب (الإيراد) رأس مال يعادل عشر مرات المبلغ السنوي', fr: 'le montant annuel ; pour une rente, un capital égal à dix fois l’annuité'},
+     cites: [/ma/code/court-fees/art_24], page: {issue: 3730 bis, page: 525}, since: '1984-05-01', read: true,
+     doubt: '«راتب» against «دخل»: which periodic sums take ten years and which one year is not said beyond these words (reading R6).'}
+  - {key: claim_no_value, act: {ar: 'طلب لا يمكن تحديد قيمته بطبيعته (القيام بعمل أو الامتناع، تنفيذ حكم أجنبي، الأحوال الشخصية...)', fr: 'Demande non chiffrable par nature (obligation de faire, exequatur, état des personnes...)'},
+     court: first_instance, count: fixed, amount: 150, cites: [/ma/code/court-fees/art_25], page: {issue: 3730 bis, page: 525}, since: '1984-05-01', read: true,
+     doubt: 'The article names the court of first instance only; the same act before another first-degree court (commercial, administrative) is charged the same in practice: reading R8.'}
+  - {key: claim_determinable_value, act: {ar: 'طلب ذو قيمة غير محددة قابلة للتحديد: 150 درهما ثم يصفى بحسب الفصل 24 مع طرح الثابت', fr: 'Demande d’une valeur indéterminée mais déterminable : 150 DH, puis liquidée selon l’article 24 sous déduction du fixe'},
+     court: first_instance, count: fixed, amount: 150, then: {scale_of: claim_fixed_amount, minus: 150},
+     cites: [/ma/code/court-fees/art_25], page: {issue: 3730 bis, page: 525}, since: '1984-05-01', read: true,
+     doubt: 'When the scale gives less than 150, nothing is refunded (art. 11): reading R10.'}
+  - {key: annulment_of_contract, act: {ar: 'إلغاء أو إبطال أو نسخ عقد يكون فيه المدعي طرفا، لإلغاء تعهدات غير منفذة', fr: 'Annulation, nullité ou résolution d’une convention à laquelle le demandeur est partie, pour des engagements non exécutés'},
+     court: first_instance, count: share, share_of: claim_fixed_amount, part: 0.25, most: 250,
+     base: {ar: 'قيمة محتويات العقد', fr: 'la valeur du contenu du contrat'},
+     cites: [/ma/code/court-fees/art_25], page: {issue: 3730 bis, page: 525}, since: '1984-05-01', read: true,
+     doubt: '«يخفض بنسبة ثلاثة أرباع»: the scale less three quarters, at most 250 DH; restitution and accessory damages are charged on the ordinary scale. Whether the least amounts (50, 200) apply before the reduction: reading R11.'}
+  - {key: accounts_partition_dissolution, act: {ar: 'تقديم حسابات أو حصرها أو بيع بالمزاد أو قسمة أو حل شركات وتصفيتها', fr: 'Reddition de comptes, licitation, partage, dissolution ou liquidation de sociétés'},
+     court: first_instance, count: fixed, amount: 150, then: {scale_of: claim_fixed_amount, when: {ar: 'إذا أحيلت القضية من أجل تصديق تدابير صدر بها الأمر', fr: 'si le tribunal est ressaisi pour homologuer'}},
+     cites: [/ma/code/court-fees/art_25], page: {issue: 3730 bis, page: 525}, since: '1984-05-01', read: true}
+  - {key: ex_parte_president, act: {ar: 'إجراء منجز بناء على طلب أمام رئيس المحكمة الابتدائية', fr: 'Ordonnance sur requête du président du tribunal de première instance'},
+     court: president, count: fixed, amount: 50, cites: [/ma/code/court-fees/art_26], page: {issue: 3730 bis, page: 525}, since: '1984-05-01', read: true}
+  - {key: ex_parte_council_chamber, act: {ar: 'إجراء منجز بناء على طلب أمام غرفة المشورة بمحكمة الاستئناف', fr: 'Requête devant la chambre du conseil de la cour d’appel'},
+     court: appeal, count: fixed, amount: 100, cites: [/ma/code/court-fees/art_26], page: {issue: 3730 bis, page: 525}, since: '1984-05-01', read: true}
+  - {key: civil_status_correction, act: {ar: 'تصحيح وثائق الحالة المدنية أو تصديق وثيقة تتضمن إشهادا: رسوم بعدد الوثائق', fr: 'Rectification d’actes d’état civil ou homologation : autant de taxes que d’actes'},
+     court: president, count: per, amount: 50, unit: {ar: وثيقة, fr: acte}, cites: [/ma/code/court-fees/art_26], page: {issue: 3730 bis, page: 525}, since: '1984-05-01', read: true}
+  - {key: urgent, act: {ar: 'طلب مستعجل أو دعوى حيازة أو تعيين حدود', fr: 'Référé, action possessoire ou bornage'},
+     court: first_instance, count: fixed, amount: 100, cites: [/ma/code/court-fees/art_27], page: {issue: 3730 bis, page: 525}, since: '1984-05-01', read: true}
+  - {key: rent_revision, act: {ar: 'مراجعة مبلغ الإيجار أو تجديد عقود إيجار السكنى أو التجارة', fr: 'Révision ou renouvellement d’un bail d’habitation ou commercial'},
+     court: first_instance, count: scale, scale_of: claim_fixed_amount, base: {ar: 'مبلغ الإيجار السنوي المطلوب؛ وفي طلب الزيادة القدر التكميلي وحده', fr: 'le loyer annuel demandé ; pour une augmentation, le seul complément'},
+     cites: [/ma/code/court-fees/art_28], page: {issue: 3730 bis, page: 525}, since: '1984-05-01', read: true}
+  - {key: rent_charges_split, act: {ar: 'توزيع التكاليف بين مستأجري عقار واحد: الرسم على مبلغ التكاليف و20 درهما عن كل مستأجر', fr: 'Répartition des charges entre locataires : taxe sur les charges et 20 DH par locataire'},
+     court: first_instance, count: per, amount: 20, unit: {ar: مستأجر, fr: locataire}, plus_scale_on: {ar: مبلغ التكاليف, fr: montant des charges},
+     cites: [/ma/code/court-fees/art_28], page: {issue: 3730 bis, page: 526}, since: '1984-05-01', read: true}
+  - {key: commercial_lease_conciliation, act: {ar: 'طلب محاولة التوفيق في الكراء التجاري (ظهير 24 ماي 1955)', fr: 'Tentative de conciliation en bail commercial (dahir du 24 mai 1955)'},
+     court: president, count: fixed, amount: 20, cites: [/ma/code/court-fees/art_28], page: {issue: 3730 bis, page: 526}, since: '1984-05-01', read: true,
+     doubt: 'The 1955 dahir was replaced by law 49.16 (2016), which has no conciliation of this kind: reading R9.'}
+  - {key: payment_order_small, act: {ar: 'طلب الأمر بالأداء: دين لا يتجاوز 5.000 درهم', fr: 'Injonction de payer : créance jusqu’à 5 000 DH'},
+     court: president, count: fixed, amount: 50, cites: [/ma/code/court-fees/art_29], page: {issue: 3730 bis, page: 526}, since: '1984-05-01', read: true}
+  - {key: payment_order_large, act: {ar: 'طلب الأمر بالأداء: دين يتجاوز 5.000 درهم', fr: 'Injonction de payer : créance de plus de 5 000 DH'},
+     court: president, count: fixed, amount: 100, cites: [/ma/code/court-fees/art_29], page: {issue: 3730 bis, page: 526}, since: '1984-05-01', read: true}
+  - {key: land_registration_opposition, act: {ar: 'إيداع تعرض على مطلب تحفيظ (علاوة على رسم المرافعة)', fr: 'Opposition à une réquisition d’immatriculation (outre le droit de plaidoirie)'},
+     court: first_instance, count: fixed, amount: 150, cites: [/ma/code/court-fees/art_30, /ma/code/court-fees/art_65], page: {issue: 3730 bis, page: 526}, since: '1984-05-01', read: true,
+     doubt: 'Its second paragraph is in the 2008 wording (BO 5591 p. 4625): the conservator pays the fees to the registry of the court of first instance.'}
+  - {key: default_opposition_first_instance, act: {ar: 'التعرض على حكم غيابي أمام المحكمة الابتدائية', fr: 'Opposition à un jugement par défaut (première instance)'},
+     court: first_instance, count: fixed, amount: 50, cites: [/ma/code/court-fees/art_31], page: {issue: 3730 bis, page: 526}, since: '1984-05-01', read: true}
+  - {key: default_opposition_appeal, act: {ar: 'التعرض على قرار غيابي أمام محكمة الاستئناف', fr: 'Opposition à un arrêt par défaut'},
+     court: appeal, count: fixed, amount: 100, cites: [/ma/code/court-fees/art_31], page: {issue: 3730 bis, page: 526}, since: '1984-05-01', read: true}
+  - {key: appeal_interlocutory, act: {ar: 'استئناف حكم تحضيري أو أمر استعجالي أو أمر على عريضة أو طلب إيقاف التنفيذ المؤقت أو استئناف بشأن الاختصاص', fr: 'Appel d’un jugement avant dire droit, d’une ordonnance de référé ou sur requête, d’une demande de défense à exécution provisoire, ou sur la compétence'},
+     court: appeal, count: fixed, amount: 150, cites: [/ma/code/court-fees/art_32], page: {issue: 3730 bis, page: 526}, since: '1984-05-01', read: true}
+  - {key: appeal_final, act: {ar: 'استئناف حكم نهائي (أو حكم في اعتراض على أمر بالأداء أو في ميدان الإيجار)', fr: 'Appel d’un jugement sur le fond (ou sur opposition en matière de bail ou d’injonction de payer)'},
+     court: appeal, count: share, of: [claim_fixed_amount, claim_no_value], increase: 10,
+     base: {ar: 'مبلغ أو موضوع الطلب', fr: 'le montant ou l’objet de la demande'},
+     cites: [/ma/code/court-fees/art_32], page: {issue: 3730 bis, page: 526}, since: '1984-05-01', read: true,
+     doubt: 'Which amount: the claim at first instance, what was awarded, or what the appeal asks (reading R12); the 10 % on the fee of arts 24-25 (150 → 165). Circular 09/354 of 19 Nov 2009 restates the rule and no figure.'}
+  - {key: appeal_annulment_only, act: {ar: 'استئناف يرمي إلى مجرد إلغاء الحكم دون طلبات أخرى', fr: 'Appel tendant à la seule infirmation'},
+     court: appeal, count: share, of: [claim_fixed_amount], increase: 10, base: {ar: 'مبلغ العقوبات المحكوم بها ابتدائيا', fr: 'le montant des condamnations prononcées en première instance'},
+     cites: [/ma/code/court-fees/art_32], page: {issue: 3730 bis, page: 526}, since: '1984-05-01', read: true}
+  - {key: appeal_land_registration, act: {ar: 'استئناف حكم صادر في ميدان التحفيظ', fr: 'Appel en matière d’immatriculation'},
+     court: appeal, count: fixed, amount: 150, cites: [/ma/code/court-fees/art_32], page: {issue: 3730 bis, page: 526}, since: '1984-05-01', read: true}
+  - {key: cassation, act: {ar: 'طلب النقض أمام محكمة النقض', fr: 'Pourvoi en cassation'},
+     court: cassation, count: fixed, amount: 750, cites: [/ma/code/court-fees/art_33, /ma/loi/58-25/art_379], page: {issue: '4627', page: 2816}, since: '1998-10-05', read: true,
+     history: [{from: '1984-05-01', amount: 300, page: {issue: 3730 bis, page: 526}}, {from: '1997-07-01', amount: 1500, page: {issue: '4495', page: 1725}}],
+     doubt: 'Adala''s list of amending texts omits 14.97 (the 1,500 DH of 1 Jul 1997); its footnote names 12.98 only. 12.98''s art. 19 has no day of its own: the law was published on 5 October 1998 (its fiscal year began on 1 July 1998).'}
+  - {key: communal_judgment_referral, act: {ar: 'طلب إحالة حكم حاكم جماعة أو مقاطعة إلى المحكمة الابتدائية', fr: 'Renvoi au tribunal d’un jugement de juge communal'},
+     court: first_instance, count: fixed, amount: 50, cites: [/ma/code/court-fees/art_34], page: {issue: 3730 bis, page: 526}, since: '1984-05-01', read: true,
+     doubt: 'Without object since law 07.11 (BO 5923, 2011) abolished those courts.'}
+  - {key: counterclaim, act: {ar: 'دعاوى المدعى عليه (الطلبات المقابلة) والاستئنافات العارضة', fr: 'Demandes reconventionnelles et appels incidents'},
+     court: any, count: share, of: [claim_fixed_amount, claim_no_value, appeal_final], increase: 0,
+     cites: [/ma/code/court-fees/art_35], page: {issue: 3730 bis, page: 526}, since: '1984-05-01', read: true,
+     doubt: 'Charged as an original claim or appeal, without the appeal''s 10 %. On a cross-appeal, circular 09/354 (19 Nov 2009): the fee is on the difference between what was awarded and what the cross-appeal asks; failing a deduction stated in it, on the whole amount asked (reading R13).'}
+  - {key: intervention_first_instance, act: {ar: 'إدخال الضامن أو الغير أو التدخل الاختياري أمام المحكمة الابتدائية', fr: 'Appel en garantie, mise en cause, intervention (première instance)'},
+     court: first_instance, count: fixed, amount: 100, cites: [/ma/code/court-fees/art_36], page: {issue: 3730 bis, page: 526}, since: '1984-05-01', read: true}
+  - {key: intervention_appeal, act: {ar: 'إدخال الضامن أو الغير أو التدخل الاختياري أمام محكمة الاستئناف', fr: 'Appel en garantie, mise en cause, intervention (appel)'},
+     court: appeal, count: fixed, amount: 150, cites: [/ma/code/court-fees/art_36], page: {issue: 3730 bis, page: 526}, since: '1984-05-01', read: true}
+  - {key: third_party_opposition_or_review, act: {ar: 'تعرض الغير الخارج عن الخصومة أو التماس إعادة النظر: الرسم المستوفى عن الحكم المطعون فيه', fr: 'Tierce opposition ou requête civile : la taxe perçue sur la décision attaquée'},
+     court: any, count: share, share_of: the attacked decision, part: 1,
+     cites: [/ma/code/court-fees/art_37, /ma/loi/58-25/art_430], page: {issue: 3730 bis, page: 526}, since: '1984-05-01', read: true,
+     doubt: 'Besides the deposit the civil procedure asks (row review_deposit). «الرسم المستوفى عن الحكم»: the fee once paid on the claim, or the fee the decision''s amounts would give (reading R14).'}
+  - {key: interpretation_correction, act: {ar: 'طلب تفسير أو تصحيح حكم أو قرار', fr: 'Interprétation ou rectification d’une décision'},
+     court: any, count: fixed, amount: 100, cites: [/ma/code/court-fees/art_38], page: {issue: 3730 bis, page: 526}, since: '1984-05-01', read: true}
+  - {key: second_executory_copy_first_instance, act: {ar: 'تسليم نسخة تنفيذية ثانية (المحكمة الابتدائية)', fr: 'Seconde grosse (première instance)'},
+     court: first_instance, count: fixed, amount: 30, cites: [/ma/code/court-fees/art_39], page: {issue: 3730 bis, page: 526}, since: '1984-05-01', read: true}
+  - {key: second_executory_copy_appeal, act: {ar: 'تسليم نسخة تنفيذية ثانية (محكمة الاستئناف)', fr: 'Seconde grosse (appel)'},
+     court: appeal, count: fixed, amount: 50, cites: [/ma/code/court-fees/art_39], page: {issue: 3730 bis, page: 526}, since: '1984-05-01', read: true}
+  - {key: lawyer_fee_contest, act: {ar: 'المعارضة في تقدير نقيب المحامين لأتعاب محام أو استئناف مقرر مجلس الهيئة', fr: 'Contestation de la taxation des honoraires par le bâtonnier'},
+     court: any, count: fixed, amount: 50, cites: [/ma/code/court-fees/art_40], page: {issue: 3730 bis, page: 526}, since: '1984-05-01', read: true}
+  - {key: recusal_first_instance, act: {ar: 'التجريح أو الفصل في تنازع الاختصاص (المحكمة الابتدائية)', fr: 'Récusation ou règlement de juges (première instance)'},
+     court: first_instance, count: fixed, amount: 50, cites: [/ma/code/court-fees/art_41], page: {issue: 3730 bis, page: 527}, since: '1984-05-01', read: true}
+  - {key: recusal_appeal, act: {ar: 'التجريح أو الفصل في تنازع الاختصاص (محكمة الاستئناف)', fr: 'Récusation ou règlement de juges (appel)'},
+     court: appeal, count: fixed, amount: 100, cites: [/ma/code/court-fees/art_41], page: {issue: 3730 bis, page: 527}, since: '1984-05-01', read: true}
+  - {key: seals, act: {ar: 'وضع الأختام ومعاينتها ورفعها بعد الوفاة، عن كل عملية', fr: 'Scellés après décès, par opération'},
+     court: registry, count: per, amount: 50, unit: {ar: عملية, fr: opération}, cites: [/ma/code/court-fees/art_42], page: {issue: 3730 bis, page: 527}, since: '1984-05-01', read: true}
+  - {key: registry_act_other, act: {ar: 'كل إجراء لكتابة الضبط غير منصوص عليه في التعريفة يترتب عليه تحرير محضر', fr: 'Tout acte du greffe non tarifé donnant lieu à procès-verbal'},
+     court: registry, count: fixed, amount: 50, cites: [/ma/code/court-fees/art_43], page: {issue: 3730 bis, page: 527}, since: '1984-05-01', read: true}
+  - {key: work_accident_procedure, act: {ar: 'إجراءات حوادث العمل: البحث وإيداع النسخ الأصلية وتسليم نسخة', fr: 'Accidents du travail : enquête, dépôt des minutes, copie aux parties'},
+     court: first_instance, count: fixed, amount: 20, cites: [/ma/code/court-fees/art_44, /ma/loi/18-12/art_193], page: {issue: 3730 bis, page: 527}, since: '1984-05-01', read: true,
+     doubt: 'Recovered from the employer on conciliation; dropped if the victim''s claim is dismissed; 18.12 art. 193 puts the costs on the employer or insurer.'}
+  - {key: official_attestations, act: {ar: 'الإشهادات الرسمية وغيرها المحررة أمام المحكمة الابتدائية', fr: 'Actes de notoriété et autres attestations'},
+     court: first_instance, count: fixed, amount: 50, cites: [/ma/code/court-fees/art_45], page: {issue: 3730 bis, page: 527}, since: '1984-05-01', read: true}
+  - {key: wills_opening, act: {ar: 'فتح ووصف وصية بخط الموصي أو سرية', fr: 'Ouverture et description d’un testament olographe ou mystique'},
+     court: first_instance, count: fixed, amount: 100, cites: [/ma/code/court-fees/art_46], page: {issue: 3730 bis, page: 527}, since: '1984-05-01', read: true}
+  - {key: maritime_report, act: {ar: 'إيداع وقيد تقرير بحري', fr: 'Dépôt d’un rapport de mer'},
+     court: first_instance, count: fixed, amount: 100, cites: [/ma/code/court-fees/art_47], page: {issue: 3730 bis, page: 527}, since: '1984-05-01', read: true}
+  - {key: signature_legalisation, act: {ar: 'تصديق الإمضاء في جميع القضايا', fr: 'Légalisation de signature'},
+     court: registry, count: fixed, amount: 1, cites: [/ma/code/court-fees/art_49], page: {issue: 3730 bis, page: 527}, since: '1984-05-01', read: true}
+  - {key: criminal_record_card_3, act: {ar: 'البطاقة رقم 3 من سجل السوابق القضائية', fr: 'Bulletin n° 3 du casier judiciaire'},
+     court: registry, count: fixed, amount: 10, cites: [/ma/code/court-fees/art_49], page: {issue: 3730 bis, page: 527}, since: '1984-05-01', read: true,
+     doubt: 'A stamp duty is charged on the card besides (tax code; the 2006 finance law set 30 DH on the anthropometric record extract): not a court fee.'}
+  - {key: consult_documents, act: {ar: 'الاطلاع على المستندات غير الواردة في الفصل 22 خلال التحقيق', fr: 'Communication de pièces hors article 22'},
+     court: registry, count: fixed, amount: 10, cites: [/ma/code/court-fees/art_50], page: {issue: 3730 bis, page: 527}, since: '1984-05-01', read: true}
+  - {key: commercial_books, act: {ar: 'ترقيم وتوقيع دفتر تجاري، عن كل مائة ورقة أو ما دونها', fr: 'Cote et paraphe d’un livre de commerce, par cent feuillets ou moins'},
+     court: registry, count: per, amount: 20, unit: {ar: مائة ورقة, fr: cent feuillets}, cites: [/ma/code/court-fees/art_51], page: {issue: 3730 bis, page: 527}, since: '1984-05-01', read: true}
+  - {key: notices_posting, act: {ar: 'تحرير الإعلانات وتعليقها في المحكمة', fr: 'Rédaction et affichage d’annonces au tribunal'},
+     court: registry, count: fixed, amount: 20, cites: [/ma/code/court-fees/art_52], page: {issue: 3730 bis, page: 527}, since: '1984-05-01', read: true}
+  - {key: deposit_of_sums, act: {ar: 'إيداع مبلغ بصندوق كتابة الضبط', fr: 'Consignation d’une somme au greffe'},
+     court: registry, count: rate, rate: 1, least: 50, base: {ar: 'المبلغ المودع (إلا ما له طابع رسم قضائي أو دفعة على الحساب أو تركة شاغرة أو مال قاصرين)', fr: 'la somme consignée (sauf taxe, provision, succession vacante, biens de mineurs)'},
+     cites: [/ma/code/court-fees/art_53], page: {issue: 3730 bis, page: 527}, since: '1984-05-01', read: true}
+  - {key: payment_during_enforcement, act: {ar: 'مبلغ يدفع إلى كاتب الضبط لحساب طرف أثناء التنفيذ', fr: 'Somme versée au greffier pour le compte d’une partie pendant l’exécution'},
+     court: registry, count: rate, rate: 0.5, least: 50, cites: [/ma/code/court-fees/art_53], page: {issue: 3730 bis, page: 527}, since: '1984-05-01', read: true}
+
+  # ── Part I, chapter II, section 2: notifications, enforcement, insolvency, distribution ──
+  - {key: treasury_summons, act: {ar: 'التنبيه بطلب من الخزينة', fr: 'Commandement à la requête du Trésor'},
+     court: registry, count: fixed, amount: 20, cites: [/ma/code/court-fees/art_54], page: {issue: 3730 bis, page: 527}, since: '1984-05-01', read: true}
+  - {key: notification, act: {ar: 'الإنذار أو التبليغ (غير ما يتعلق بالتحقيق والفصل في الدعوى)', fr: 'Sommation ou notification (hors instruction et jugement)'},
+     court: registry, count: fixed, amount: 20, cites: [/ma/code/court-fees/art_54], page: {issue: 3730 bis, page: 528}, since: '1984-05-01', read: true,
+     doubt: 'Circular 479 of 1985 applies it to each request to notify a final judgment to the losing party.'}
+  - {key: report_of_findings, act: {ar: 'إثبات حال أو إنذار استجوابي، عن كل ثلاث ساعات', fr: 'Constat ou sommation interpellative, par trois heures'},
+     court: registry, count: per, amount: 20, unit: {ar: ثلاث ساعات, fr: trois heures}, cites: [/ma/code/court-fees/art_54], page: {issue: 3730 bis, page: 528}, since: '1984-05-01', read: true}
+  - {key: real_offers, act: {ar: 'محاضر العروض العينية الحقيقية', fr: 'Procès-verbaux d’offres réelles'},
+     court: registry, count: rate, rate: 1, least: 50, most: 150, base: {ar: مبلغ العروض, fr: montant des offres},
+     cites: [/ma/code/court-fees/art_54], page: {issue: 3730 bis, page: 528}, since: '1984-05-01', read: true}
+  - {key: protest, act: {ar: 'الاحتجاج (البروتستو)', fr: 'Protêt'},
+     court: registry, count: fixed, amount: 50, plus_rate: 0.5, base: {ar: مبلغ الورقة أو الشيك, fr: montant de l’effet ou du chèque},
+     cites: [/ma/code/court-fees/art_54], page: {issue: 3730 bis, page: 528}, since: '1984-05-01', read: true}
+  - {key: foreign_letter_rogatory, act: {ar: 'الإنابة القضائية الواردة من الخارج', fr: 'Commission rogatoire venue de l’étranger'},
+     court: registry, count: fixed, amount: 100, cites: [/ma/code/court-fees/art_54], page: {issue: 3730 bis, page: 528}, since: '1984-05-01', read: true}
+  - {key: eviction, act: {ar: 'الإفراغ أو تسليم العقار، عن كل يوم', fr: 'Expulsion ou remise d’immeuble, par jour'},
+     court: registry, count: per, amount: 50, unit: {ar: يوم, fr: jour}, cites: [/ma/code/court-fees/art_54], page: {issue: 3730 bis, page: 528}, since: '1984-05-01', read: true}
+  - {key: garnishment, act: {ar: 'إجراءات الحجز لدى الغير مع سند تنفيذي', fr: 'Saisie-arrêt avec titre exécutoire'},
+     court: first_instance, count: fixed, amount: 50, cites: [/ma/code/court-fees/art_55], page: {issue: 3730 bis, page: 528}, since: '1984-05-01', read: true,
+     doubt: 'Without an enforceable title the validation claim pays the scale of art. 24 (row claim_fixed_amount).'}
+  - {key: movable_seizure, act: {ar: 'حجز المنقولات إلى البيع', fr: 'Saisie mobilière jusqu’à la vente'},
+     court: registry, count: fixed, amount: 50, doubled_over: 10000, per_day: true, cites: [/ma/code/court-fees/art_55], page: {issue: 3730 bis, page: 528}, since: '1984-05-01', read: true}
+  - {key: real_estate_seizure, act: {ar: 'الحجز العقاري ولو تحفظيا إلى البيع وتحرير دفتر التحملات؛ وكل تنبيه وفق المرسوم الملكي 552.67', fr: 'Saisie immobilière, même conservatoire, jusqu’à la vente ; chaque commandement du décret royal 552-67'},
+     court: registry, count: fixed, amount: 150, doubled_over: 10000, per_day: true, cites: [/ma/code/court-fees/art_55], page: {issue: 3730 bis, page: 528}, since: '1984-05-01', read: true}
+  - {key: seizure_conversion, act: {ar: 'تحويل حجز تحفظي إلى حجز تنفيذي أو عقاري', fr: 'Conversion d’une saisie conservatoire'},
+     court: registry, count: fixed, amount: 50, doubled_over: 10000, cites: [/ma/code/court-fees/art_55], page: {issue: 3730 bis, page: 528}, since: '1984-05-01', read: true,
+     doubt: '«يضاعف ... إذا تجاوز مبلغ الدين 10.000 درهم»: the debt as claimed in the seizure or as left to pay (reading R15).'}
+  - {key: seizure_resumption, act: {ar: 'استئناف إجراء حجز بعد انقطاعه: 50 درهما للمنقولات و150 للعقارات', fr: 'Reprise de poursuites interrompues : 50 DH (meubles), 150 DH (immeubles)'},
+     court: registry, count: fixed, amount: 50, amount_real_estate: 150, cites: [/ma/code/court-fees/art_55], page: {issue: 3730 bis, page: 528}, since: '1984-05-01', read: true}
+  - {key: insolvency, act: {ar: 'طلب التفليس 150، إيداع الحساب الختامي أو الحكم بالافتتاح 50، زيادة 150 عن الإفلاس أو التصفية أو التحويل، 50 عن كل تصريح دائن، نصف رسم الفصلين 24 و32 عن القبول المتأخر والاعتراض', fr: 'Faillite : 150 DH ; dépôt du bilan ou jugement d’ouverture 50 DH ; 150 DH de plus ; 50 DH par production ; demi-taxe des articles 24 et 32'},
+     court: first_instance, count: fixed, amount: 150, cites: [/ma/code/court-fees/art_56], page: {issue: 3730 bis, page: 528}, since: '1984-05-01', read: true,
+     doubt: 'Written for the 1913 commerce code''s bankruptcy; book V of the 1996 code (law 73.17 since 2018) has other procedures: how each maps to these lines is reading R16.'}
+  - {key: insolvency_composition, act: {ar: 'صلح المفلس أو استمرار الاستغلال: 150 درهما يرفعها القاضي إلى 2.000، و10 % من الديون المسددة', fr: 'Concordat ou continuation : 150 DH, jusqu’à 2 000 DH ; 10 % des dettes réglées'},
+     court: first_instance, count: fixed, amount: 150, most: 2000, cites: [/ma/code/court-fees/art_56], page: {issue: 3730 bis, page: 529}, since: '1984-05-01', read: true}
+  - {key: judicial_administration, act: {ar: 'تصفية شركة بحكم والحراسات والتركات الشاغرة: 150 درهما ترفع إلى 2.000؛ 10 % من المداخيل أو 10 % من الأصول المبيعة', fr: 'Liquidation judiciaire de société, séquestre, succession vacante : 150 DH jusqu’à 2 000 DH ; 10 % des revenus ou des actifs vendus'},
+     court: first_instance, count: fixed, amount: 150, most: 2000, cites: [/ma/code/court-fees/art_57], page: {issue: 3730 bis, page: 529}, since: '1984-05-01', read: true}
+  - {key: public_sale_movables, act: {ar: 'البيوع العامة للمنقولات: 10 % يدفعها الراسي عليه المزاد', fr: 'Ventes publiques de meubles : 10 % à la charge de l’adjudicataire'},
+     court: registry, count: rate, rate: 10, base: {ar: ثمن المزاد, fr: prix d’adjudication}, cites: [/ma/code/court-fees/art_58], page: {issue: 3730 bis, page: 529}, since: '1984-05-01', read: true}
+  - {key: voluntary_sale_deposit, act: {ar: 'بيع عام اختياري لمنقولات: إيداع 1 % من التقدير ولا يقل عن 150 درهما', fr: 'Vente publique volontaire de meubles : consignation de 1 % de l’estimation, au moins 150 DH'},
+     court: registry, count: deposit, rate: 1, least: 150, cites: [/ma/code/court-fees/art_58], page: {issue: 3730 bis, page: 529}, since: '1984-05-01', read: true}
+  - {key: judicial_sale_real_estate, act: {ar: 'البيوع القضائية للعقارات والمحلات التجارية', fr: 'Ventes judiciaires d’immeubles et de fonds de commerce'},
+     court: registry, count: rate, rate: 3, base: {ar: 'المبلغ الأصلي لرسو المزاد (النهائي في الإعلاء أو إعادة البيع)', fr: 'le prix principal d’adjudication (définitif en cas de surenchère ou de folle enchère)'},
+     cites: [/ma/code/court-fees/art_59], page: {issue: 3730 bis, page: 529}, since: '1984-05-01', read: true}
+  - {key: distribution, act: {ar: 'التوزيع بالتراضي أو بالمحاصة: 50 درهما عن كل إدلاء و5 % من المبالغ الموزعة؛ نصف رسم الفصلين 24 و32 عن دعاوى الاعتراض', fr: 'Distribution : 50 DH par production, 5 % des sommes distribuées ; demi-taxe pour les contredits'},
+     court: registry, count: rate, rate: 5, per_filing: 50, cites: [/ma/code/court-fees/art_60], page: {issue: 3730 bis, page: 530}, since: '1984-05-01', read: true}
+
+  # ── Part I, chapter II, sections 3 and 4: the commercial register, pledges ──
+  - {key: commercial_register, act: {ar: 'السجل التجاري: التقييد 150، كل نسخة أو شهادة 20، تقييد تعديلي 50، طلبات القيد 100، محضر حجز على أصل تجاري 50، إيداع عقد شركة تضامن أو توصية بسيطة 200، إيداع أنظمة شركة مساهمة أو ذات مسؤولية محدودة 200، الإيداعات اللاحقة 50، التشطيب 50', fr: 'Registre du commerce : immatriculation 150, copie ou certificat 20, inscription modificative 50, demandes 100, saisie de fonds 50, dépôts de sociétés 200, dépôts ultérieurs 50, radiation 50'},
+     court: registry, count: fixed, amount: 150, cites: [/ma/code/court-fees/art_61], page: {issue: 3730 bis, page: 530}, since: '1984-05-01', read: true,
+     doubt: 'Written for the 1913 commerce code (arts 55-66); fees for the register are also set by the 1996 code and its decrees and paid electronically (decree 2.20.956 art. 15): which applies to a given filing is reading R17.'}
+  - {key: pledge_business, act: {ar: 'رهن الأصل التجاري: إيداع 150 درهما، قيد الدين أو تجديده 0,50 %، قيد تكميلي 50', fr: 'Nantissement de fonds de commerce : dépôt 150 DH, inscription 0,50 %, inscription complémentaire 50 DH'},
+     court: registry, count: rate, rate: 0.5, plus: 150, base: {ar: مبلغ الدين, fr: montant de la créance}, cites: [/ma/code/court-fees/art_62], page: {issue: 3730 bis, page: 530}, since: '1984-05-01', read: true}
+  - {key: pledge_products, act: {ar: 'رهن بعض المنتجات والمواد: القيد أو تجديده 0,5 في الألف؛ 50 درهما لدى محكمة موطن الغير الحائز؛ 50 درهما للافتكاك', fr: 'Nantissement de produits : inscription 0,50 ‰ ; 50 DH au lieu du tiers détenteur ; mainlevée 50 DH'},
+     court: registry, count: rate, per_mille: 0.5, base: {ar: مبلغ الدين, fr: montant de la créance}, cites: [/ma/code/court-fees/art_63], page: {issue: 3730 bis, page: 530}, since: '1984-05-01', read: true,
+     doubt: 'Per mille (‰) on the Arabic and French pages; Adala''s copy prints «%», ten times as much.'}
+  - {key: pledge_other, act: {ar: 'الرهون الأخرى: تسجيل العقد أو تجديده 0,50 في الألف، مستخرج 20، بيان الأوراق التجارية 20، الشطب 0,50 في الألف بحد أدنى 50', fr: 'Autres nantissements : transcription 0,50 ‰, extrait 20 DH, mention 20 DH, radiation 0,50 ‰ au moins 50 DH'},
+     court: registry, count: rate, per_mille: 0.5, least_on_cancellation: 50, base: {ar: مبلغ الدين, fr: montant de la créance},
+     cites: [/ma/code/court-fees/art_64], page: {issue: 3730 bis, page: 530}, since: '1984-05-01', read: true,
+     doubt: 'Per mille on the pages; Adala numbers the four items 1, 3, 4, 5 and prints «%» for the first.'}
+  - {key: pledge_agricultural_credit, act: {ar: 'لا رسم على تقييد رهن لفائدة صناديق القرض الفلاحي أو تجديده أو التشطيب عليه', fr: 'Aucun droit pour les nantissements au profit du Crédit agricole'},
+     court: registry, count: exempt, cites: [/ma/code/court-fees/art_64], page: {issue: '4027', page: 9}, since: '1990-01-01', read: false}
+
+  # ── Part I, chapter III: the pleading fee ──
+  - {key: pleading_fee, act: {ar: 'رسم المرافعة عن كل دعوى أصلية في المادة المدنية أو التجارية أو الإدارية (مرة واحدة عند القيد)', fr: 'Droit de plaidoirie pour chaque instance principale (une fois, à l’enrôlement)'},
+     court: any, count: fixed, amount: 10, cites: [/ma/code/court-fees/art_65, /ma/code/court-fees/art_66], page: {issue: 3730 bis, page: 531}, since: '1984-05-01', read: true,
+     doubt: 'Not charged on ex parte requests, urgent matters (even on appeal), oppositions to provisional enforcement, or a default opposition. Paid to the bar''s fund (art. 66). Whether «مرة واحدة عند قيد الدعوى» means once for the case through appeal: reading R18.'}
+
+  # ── Other texts that fix or remove a fee at the registry today (point C) ──
+  - {key: proximity_justice, act: {ar: 'المسطرة أمام قضاء القرب: مجانية ومعفاة من الرسوم القضائية للطلبات المقدمة من الأشخاص الذاتيين', fr: 'Justice de proximité : gratuite et exonérée de taxe pour les personnes physiques'},
+     court: first_instance, count: exempt, cites: [/ma/loi/58-25/art_329, /ma/loi/38-15/art_52, /ma/loi/42-10/art_6],
+     page: {issue: '7485', page: 1266}, since: '2026-08-23', read: true,
+     doubt: 'Since 10.15 (BO 6344 p. 1751, 19 March 2015, read) only natural persons; 42.10''s first wording (BO 5975, 2011) exempted every claim. 58.25 art. 329 restates it.'}
+  - {key: excess_of_power, act: {ar: 'الطعن بالإلغاء للتجاوز في استعمال السلطة وطلب إيقاف تنفيذه؛ طلبات البطلان في المراقبة الإدارية على الجماعات الترابية', fr: 'Recours pour excès de pouvoir et sursis ; nullités dans le contrôle des collectivités'},
+     court: first_instance, count: exempt, cites: [/ma/loi/58-25/art_46, /ma/loi/41-90/art_22], page: {issue: '7485', page: 1227}, since: '2026-08-23', read: true}
+  - {key: electoral_disputes, act: {ar: 'الطعون في المنازعات الانتخابية وحل مجالس الجماعات الترابية وعزل أعضائها', fr: 'Contentieux électoral, dissolution et révocation dans les collectivités'},
+     court: any, count: exempt, cites: [/ma/loi/58-25/art_51], page: {issue: '7485', page: 1228}, since: '2026-08-23', read: false}
+  - {key: administrative_appeal, act: {ar: 'الاستئناف ضد مقررات المحاكم الابتدائية الإدارية والأقسام المتخصصة في القضاء الإداري', fr: 'Appel des décisions des juridictions administratives de premier degré'},
+     court: appeal, count: exempt, cites: [/ma/loi/58-25/art_215, /ma/loi/41-90/art_48], page: {issue: '7485', page: 1251}, since: '2026-08-23', read: false}
+  - {key: worker_legal_aid, act: {ar: 'الأجير أو ذوو حقوقه يستفيدون بحكم القانون من المساعدة القضائية في جميع الدرجات وفي التبليغ والتنفيذ', fr: 'Le salarié ou ses ayants droit bénéficient de plein droit de l’assistance judiciaire'},
+     court: any, count: deferred, cites: [/ma/loi/58-25/art_311, /ma/code/court-fees/art_10], page: {issue: '7485', page: 1264}, since: '2026-08-23', read: false}
+  - {key: legal_aid, act: {ar: 'المستفيد من المساعدة القضائية معفى مؤقتا من إيداع أي مبلغ ومن أي أداء', fr: 'Le bénéficiaire de l’assistance judiciaire est dispensé provisoirement de toute consignation et de tout paiement'},
+     court: any, count: deferred, cites: [/ma/decret-loi/514-65/art_12, /ma/decret-loi/514-65/art_13], page: {issue: null, page: null}, since: '1966-11-16', read: false,
+     doubt: 'Held as Adala''s 2011 copy; the 1966 Bulletin page was not read. The fees are recovered from the losing opponent for the Treasury (art. 13).'}
+  - {key: work_accident_costs, act: {ar: 'يتحمل المشغل أو مؤمنه بحكم القانون الصوائر القضائية ومصاريف المساعدة القضائية الممنوحة للمصابين', fr: 'L’employeur ou son assureur supporte les frais de justice et d’assistance judiciaire des victimes'},
+     court: any, count: rule, cites: [/ma/loi/18-12/art_193], page: {issue: '6328', page: 511}, since: '2015-01-22', read: false}
+  - {key: bar_appeals, act: {ar: 'طعن الوكيل العام للملك والنقيب في قرارات غرفة المشورة في شؤون المحامين', fr: 'Recours du procureur général et du bâtonnier en matière disciplinaire des avocats'},
+     court: cassation, count: exempt, cites: [/ma/loi/66-23/art_141], page: {issue: '7536', page: 5407}, since: '2026-08-20', read: false}
+  - {key: pension_fund, act: {ar: 'لا يطالب مسبقا بالرسم القضائي على الصندوق المغربي للتقاعد في منازعات المعاشات', fr: 'La taxe due par la CMR dans le contentieux des pensions n’est pas exigée d’avance'},
+     court: any, count: deferred, cites: [/ma/loi/43-95/art_17], page: {issue: '4432', page: 2564}, since: '1996-11-21', read: false}
+  - {key: review_deposit, act: {ar: 'إيداع مبلغ لقبول طلب إعادة النظر: 3.000 درهم أمام الدرجة الأولى، 4.000 أمام الدرجة الثانية، 5.000 أمام محكمة النقض (يصير غرامة إذا خسر الطالب)', fr: 'Consignation pour la requête civile : 3 000, 4 000 ou 5 000 DH (amende si la requête est rejetée)'},
+     court: any, count: deposit, amount: 3000, amount_appeal: 4000, amount_cassation: 5000, cites: [/ma/loi/58-25/art_430, /ma/loi/58-25/art_434],
+     page: {issue: '7485', page: 1280}, since: '2026-08-23', read: true}
+  - {key: cassation_forgery_deposit, act: {ar: 'إيداع 4.000 درهم لطلب الإذن بتقييد دعوى الزور أمام محكمة النقض', fr: 'Consignation de 4 000 DH pour l’inscription de faux devant la Cour de cassation'},
+     court: cassation, count: deposit, amount: 4000, cites: [/ma/loi/58-25/art_413], page: {issue: '7485', page: 1278}, since: '2026-08-23', read: false}
+  - {key: fee_completion_notice, act: {ar: 'تنذر المحكمة الطرف باستكمال الرسم أو إيداع المبلغ داخل أجل، تحت طائلة عدم القبول', fr: 'Le tribunal met la partie en demeure de compléter la taxe ou la consignation, à peine d’irrecevabilité'},
+     court: any, count: rule, cites: [/ma/loi/58-25/art_619, /ma/code/court-fees/art_9], page: {issue: '7485', page: 1304}, since: '2026-08-23', read: false}
+  - {key: cassation_fee_kept, act: {ar: 'يبقى الرسم القضائي المؤدى ملكا للخزينة إذا شطبت محكمة النقض القضية لعدم تقديم مقال وفق الشروط', fr: 'La taxe versée reste acquise au Trésor si la Cour de cassation raye l’affaire'},
+     court: cassation, count: rule, cites: [/ma/loi/58-25/art_376], page: {issue: '7485', page: 1273}, since: '2026-08-23', read: false}
+  - {key: constitutional_exception, act: {ar: 'الدفع بعدم دستورية قانون: رسم قضائي وفق التشريع الجاري به العمل ما لم يكن المثير مستفيدا من المساعدة القضائية أو الطلب معفى', fr: 'Exception d’inconstitutionnalité : une taxe judiciaire selon la législation en vigueur, sauf assistance judiciaire ou exonération'},
+     court: any, count: rule, cites: [/ma/loi-organique/35-24/art_4], page: {issue: '7523', page: 4181}, since: '2026-07-06', read: false,
+     doubt: 'The organic law names no amount and no article of the tariff: which row applies (art. 43''s 50 DH, art. 25''s 150 DH, none) is reading R19.'}
+
+# The places where the text allows two computations or two courts could count differently. COURTFEES-LAW.md has each
+# one with both computations; the default is the one the account recommends to a counting machine.
+readings:
+  - key: R1
+    rows: [claim_fixed_amount]
+    question: A claim under 1,000 DH (the first band starts at 1,000 in both editions)
+    options:
+      - {key: least_amount, says: 'the first band''s 4 % and its least amount of 50 from the first dirham: 50 DH'}
+      - {key: no_band, says: 'no proportional fee under 1,000 DH: only what another article gives (art. 43''s 50 DH for a registry act; or nothing)'}
+    default: least_amount
+  - key: R2
+    rows: [claim_fixed_amount, appeal_final, deposit_of_sums]
+    question: A proportional fee with centimes
+    options:
+      - {key: centimes, says: 'kept to the centime (2.5 % of 7,777 = 194.43; least 200)'}
+      - {key: dirham_up, says: 'rounded up to the dirham, reading «درهما فدرهما … ومن غير كسور» as said of the fee'}
+    default: centimes
+  - key: R3
+    rows: [basis_whole_dirhams]
+    question: A claim with a fraction of a dirham
+    options:
+      - {key: whole_dirham_up, says: 'the fraction counts as a dirham («inclusivement et sans fraction»; art. 71 rounds Part II''s base up)'}
+      - {key: dropped, says: 'the fraction is dropped'}
+    default: whole_dirham_up
+  - key: R4
+    rows: [several_claims]
+    question: A sum and a head of no fixed value in one claim
+    options:
+      - {key: highest, says: 'the highest of the two fees (art. 23, first paragraph)'}
+      - {key: both, says: 'the scale on the sum plus 150 DH'}
+    default: highest
+  - key: R5
+    rows: [several_claims]
+    question: Several plaintiffs in one claim with one subject
+    options:
+      - {key: one_fee_on_total, says: 'one fee, as if one person filed (circular 14 س 2/4 of 7 Jul 2025, on art. 5)'}
+      - {key: one_fee_each, says: 'a fee for each plaintiff''s own claim'}
+    default: one_fee_on_total
+  - key: R6
+    rows: [claim_periodic]
+    question: A periodic sum
+    options:
+      - {key: as_written, says: 'one year''s amount for an income or periodic sum; ten years'' amount for a «راتب» (rente)'}
+      - {key: one_year, says: 'one year''s amount in every case'}
+    default: as_written
+  - key: R7
+    rows: [exempt_maintenance, exempt_divorced_or_abandoned_women]
+    question: A claim joining maintenance to other heads
+    options:
+      - {key: heads, says: 'the maintenance heads are free; the others pay their fee (art. 23 on what is left)'}
+      - {key: whole, says: 'the whole claim is free when it is about maintenance or brought by a divorced or abandoned woman in personal status'}
+    default: heads
+  - key: R8
+    rows: [claim_no_value, ex_parte_president]
+    question: First-degree courts other than the court of first instance (commercial, administrative)
+    options:
+      - {key: same_fee, says: 'the same fee as before the court of first instance'}
+      - {key: no_row, says: 'no row names them: art. 43''s 50 DH'}
+    default: same_fee
+  - key: R9
+    rows: [pre_conciliation, commercial_lease_conciliation, claim_drafted_by_clerk]
+    question: Fees for procedures the present texts no longer have
+    options:
+      - {key: not_charged, says: 'not charged: the procedure does not exist'}
+      - {key: charged_when_done, says: 'charged whenever the registry does the like act'}
+    default: not_charged
+  - key: R10
+    rows: [claim_determinable_value]
+    question: When the scale later gives less than the 150 DH paid
+    options:
+      - {key: no_refund, says: 'nothing is refunded (art. 11)'}
+      - {key: refund, says: 'the difference is refunded'}
+    default: no_refund
+  - key: R11
+    rows: [annulment_of_contract]
+    question: The three-quarter reduction and the least amounts
+    options:
+      - {key: reduce_then_cap, says: 'the scale''s fee (least amounts included) less three quarters, at most 250 DH'}
+      - {key: rates_only, says: 'a quarter of the rate, without the least amounts, at most 250 DH'}
+    default: reduce_then_cap
+  - key: R12
+    rows: [appeal_final]
+    question: The amount an appeal is counted on
+    options:
+      - {key: asked_on_appeal, says: 'what the appeal asks'}
+      - {key: claim, says: 'the claim at first instance'}
+      - {key: award, says: 'what the judgment awarded'}
+    default: asked_on_appeal
+  - key: R13
+    rows: [counterclaim]
+    question: A cross-appeal
+    options:
+      - {key: difference, says: 'on the difference between what was awarded and what the cross-appeal asks (circular 09/354 of 19 Nov 2009)'}
+      - {key: all_asked, says: 'on all it asks (the circular''s rule when no deduction is stated)'}
+    default: difference
+  - key: R14
+    rows: [third_party_opposition_or_review]
+    question: The fee «المستوفى عن الحكم» a third party or a review pays
+    options:
+      - {key: as_paid, says: 'the fee paid on the claim that led to the decision'}
+      - {key: on_decision, says: 'the scale on the amounts of the decision'}
+    default: as_paid
+  - key: R15
+    rows: [seizure_conversion, movable_seizure, real_estate_seizure]
+    question: The 10,000 DH that doubles a seizure fee
+    options:
+      - {key: claimed, says: 'the debt the seizure is for'}
+      - {key: left, says: 'what is left to pay'}
+    default: claimed
+  - key: R16
+    rows: [insolvency]
+    question: Book V of the commerce code and the 1913 bankruptcy lines
+    options: [{key: open, says: 'to be ruled by a person; the simulator does not count insolvency fees'}]
+    default: open
+  - key: R17
+    rows: [commercial_register]
+    question: Register fees under the 1996 code
+    options: [{key: open, says: 'to be ruled by a person; the simulator does not count register fees'}]
+    default: open
+  - key: R18
+    rows: [pleading_fee]
+    question: The pleading fee on appeal
+    options:
+      - {key: once, says: 'once for the case, at its first registration'}
+      - {key: each_court, says: 'again at each court where a principal case is registered (an appeal is registered anew)'}
+    default: each_court
+  - key: R19
+    rows: [constitutional_exception]
+    question: The fee on an exception of unconstitutionality
+    options: [{key: open, says: 'the organic law names no amount; to be ruled by a person'}]
+    default: open

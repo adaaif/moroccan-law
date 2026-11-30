@@ -4,6 +4,7 @@ account that made it, and everything the reviewer's desk reads."""
 from collections import Counter, defaultdict
 from datetime import date
 
+from django.conf import settings
 from django.db import transaction
 
 from apps.analytics.services.report import shown_under
@@ -146,6 +147,8 @@ def review(slug: str) -> dict | None:
                           'checked': _resolve({'checked': item.get('checked')}, arts)['checked'], 'wave': waves.get(ref),
                           'item': _resolve(item, arts)})
     for t in content['hub'].get('tools') or []:
+        if t.get('part') and t['part'] not in settings.PARTS:
+            continue                    # a part's tool not installed here: its page answers «not found»
         ref = f'tools/{t["key"]}'
         items.append({'ref': ref, 'kind': 'tools', 'key': t['key'], 'title': t.get('title'),
                       'state': 'checked' if t.get('checked') else 'draft', 'open': bool(t.get('open')),

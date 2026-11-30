@@ -1,0 +1,83 @@
+# The ministry of employment's own simulator of what a worker is owed at the end of a contract, kept as an official
+# witness beside the tools that compute on the Labour Code (the open tool `end`, rules/end.ts). Read on 29 November
+# 2026 from the pages below, as they compute: the formulas are written in the page itself (Gravity Forms' GFCalc lists),
+# evaluated by the plugin's two scripts kept beside them. Nothing on the site reads this file; it says what the
+# ministry's page does, so a reader of our figures can see where the two differ and why. Kept with their SHA-256 under
+# data/sources/work/ (MANIFEST.tsv). Every figure the page uses is quoted as it stands, stale ones included.
+address: https://miepeec.gov.ma/simulation/?lang=ar     # answers 301 to https://www.emploi.gov.ma/simulation/?lang=ar
+read_on: '2026-11-29'
+files:
+  - {file: emploi_simulation_ar.html, url: 'https://www.emploi.gov.ma/simulation/?lang=ar',
+     sha256: 054f504ddd6fab7bbc183e2cd839cb1f8ae973034ca22ff971dd2b7741b3c330}
+  - {file: emploi_simulation_fr.html, url: 'https://www.emploi.gov.ma/fr/simulation/',
+     sha256: b4b4c43f64694205ae4adb5eeb0268ed7e666fb0b357eab51a00f8e169e9ce5a}
+  - {file: emploi_gravityforms_3.2.3.1.min.js, url: 'https://www.emploi.gov.ma/wp-content/plugins/gravityforms/js/gravityforms.min.js?ver=3.2.3.1',
+     sha256: 3ee96816b2b35bb294b8d06b992d93e7eaffaf9831973fbd8775e91214d4544f}
+  - {file: emploi_gravityforms_conditional_logic_3.2.3.1.min.js, url: 'https://www.emploi.gov.ma/wp-content/plugins/gravityforms/js/conditional_logic.min.js?ver=3.2.3.1',
+     sha256: 71d0149105f9afffae69c295d40747594956576f820fa6b2baad078345a930a5}
+scope: >-
+  Three forms, one per way a contract ends by the employer: during the trial period, a contract of indefinite duration,
+  a fixed-term contract. Workers under the Labour Code, except part-time workers and trainees (the page's words).
+  The Arabic page (forms 11, 22, 13) and the French page (forms 7, 17, 8) are separate forms and do not compute
+  alike: where they differ it is said below.
+how_it_computes: >-
+  A field hidden by its rule counts 0 in every formula that names it (GFCalc.replaceFieldTags). An amount is shown to
+  the centime (the forms' currency has 2 decimals; it is drawn with a «$»). The hidden price fields hold fixed numbers:
+  nothing on the page changes them.
+indefinite:    # Arabic form 22, French form 17
+  asks: [category (cadre or salarié), age, days worked and not paid, gross monthly wage «without the seniority premium»,
+         months of work whose leave was not taken, seniority as years, months and days]
+  hour: The monthly wage ÷ 191, rounded to the centime, and that rounded hour is what the severance multiplies.
+  farm: Not distinguished (its factor «NAT» is fixed at 1); 208 hours never appears.
+  years: >-
+    The years box only. The months and days of seniority are asked and named in no formula: a part of a year is
+    not counted (unless a reader types a fraction of a year in the years box, which the box accepts).
+  severance: >-
+    96 × years × hour up to 5 years; (96 × 5 + 144 × (years − 5)) × hour for 6 to 10; (96 × 5 + 144 × 5 + 192 ×
+    (years − 10)) × hour for 11 to 15; (96 × 5 + 144 × 5 + 192 × 5 + 240 × (years − 15)) × hour beyond. On the wage as
+    typed: the minimum is not applied to it. The first line shows only when the years «end with 5» (its rule says
+    `ends_with 5`): as published, no severance shows for 1 to 4 years, and at 15 and 25 years two lines show
+    (96 × years beside the right band).
+  damages: 1.5 × the month × years, and 36 × the month from 25 years (its rules switch at «more than 24»).
+  notice: >-
+    The month × 1 for everyone (the factor «Préavis calc» is fixed at 1): decree 2.04.469's table is not applied.
+    The line meant for a salaried worker under a year, the month × 1 ÷ 26 (one day's wage where the decree gives eight
+    days), shows on the French page only: the Arabic form's choice is «salarie» and its rule asks for «Salarié» (the
+    rules compare lower-cased text, accents kept), so the Arabic page gives that worker a month.
+  leave: 'Months not covered × 1.5 × the month ÷ 26 (the age is asked and not used: no 2 days under 18, no seniority days).'
+  unpaid_days: The month ÷ 26 × the days worked and not paid.
+  minimum: >-
+    The month used for notice, leave, damages and the unpaid days is 3,111.39 (16.29 × 191, the minimum from 1 September
+    2023) when the wage typed is under 2,970.05 (15.55 × 191, from 1 September 2022), the wage typed when it is above,
+    and 0 when it is exactly 2,970.05. The Arabic notice above the form says «SMIG = 2570.86» (13.46 × 191, from 1 July
+    2015); the French one «SMIG = 2 970.05». The minimum on 29 November 2026 is 17.92 × 191 = 3,422.72 (decree 2.25.983).
+  seniority_premium: Left out of the wage asked («sans la prime d'ancienneté»); the premium itself is not computed.
+trial_period:    # Arabic form 11, French form 7
+  asks: [age, days worked and not paid, dismissed just after the trial period (yes or no), monthly wage, months of
+         work whose leave was not taken, how the wage is paid (month, fortnight, week, day)]
+  notice: 8 × the month ÷ 26 whatever the way of pay (art. 13's two days for pay by the day, week or fortnight is not applied).
+  leave: Months × 1.5 × the month ÷ 26.
+  unpaid_days: The month ÷ 26 × the days.
+  minimum: >-
+    Arabic: none, the wage as typed. French: 3,111.39 under 2,970.05, the wage typed above 3,111.39, and 0 between the
+    two (neither field shows).
+  unused: The yes-or-no question, the way of pay and the age name no formula. A field «SMIG / hour» holds 15.55, unused.
+fixed_term:    # Arabic form 13, French form 8
+  asks: [age, monthly wage, days worked and not paid, months of work whose leave was not taken, the months and days
+         (29 at most) left to the contract's term]
+  breach: >-
+    French: the days left × the month ÷ 26 + the months left × the month (a day is 1/26 of a month, not 1/30).
+    Arabic: the formula names the days worked and not paid and the months whose leave was not taken in place of the
+    months and days left to the term: as published, the Arabic form does not count the time left.
+  leave: Months × 1.5 × the month ÷ 26.
+  minimum: Arabic, none. French, 3,111.39 under 2,970.05, the wage typed above.
+against_the_open_tool: >-
+  What the open tool (web/src/topics/work/rules/end.ts) shares with this page: the hour as the month ÷ 191, the four
+  bands of 96, 144, 192 and 240 hours, damages of a month and a half a year up to 36 months, a day of leave or notice
+  as the month ÷ 26. What it does not share, the page as found on 29 November 2026: whole years only (a part of a year
+  is not counted); the hour rounded to the centime before it is multiplied; one month of notice for all, whatever the
+  seniority and the category; a minimum two raises old (3,111.39 under 2,970.05), never applied to the severance; no
+  severance line from one to four years; the wage asked without the seniority premium; no leave added for the notice
+  owed (art. 239), which the open tool adds. On whole years the open tool's severance differs
+  from the page's by the hour's rounding only (7 years at 6,000 a month: 768 hours × 31.41 = 24,122.88 on the page,
+  24,125.65 exactly); web/tests/work.rules.test.ts holds the shared formulas, not the page's departures.

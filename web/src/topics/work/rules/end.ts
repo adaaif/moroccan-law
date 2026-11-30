@@ -3,8 +3,12 @@
  *  if a court finds the dismissal abusive. Three choices are the site's, said on the page until a professional checks them:
  *  a month counts 191 hours (as the CNSS turns the hourly minimum into a monthly one; art. 184's 2,288 a year give
  *  190.67), 208 on a farm (2,496 ÷ 12); a fraction of a year counts by its months; a day of notice or of leave is paid
- *  as a working day (a month ÷ 26). The ministry's own simulator (miepeec.gov.ma/simulation) does the same: 191 hours,
- *  ÷ 26; the tests hold its published formulas beside these. */
+ *  as a working day (a month ÷ 26). The ministry of employment's own simulator (emploi.gov.ma/simulation, read on
+ *  29 Nov 2026: back/apps/topics/work/ministry_end.yaml) shares the 191 hours, the four bands of 96, 144, 192 and 240
+ *  hours, the month and a half a year up to 36 months, and the month ÷ 26. It does not share the rest: it counts whole
+ *  years only, rounds the hour to the centime before multiplying, gives one month of notice whatever the seniority,
+ *  applies a minimum two raises old (and never to the severance), shows no severance from one to four years, and does
+ *  not add the notice's leave (art. 239). The tests hold the shared formulas beside these, on whole years. */
 export const HOURS_MONTH = 191;
 export const FARM_HOURS_MONTH = 208;
 export const LEAVE_DAYS_MONTH = 26;
@@ -93,6 +97,13 @@ export function endOfContract(i: EndInput, r: EndRates): Line[] {
   const hours = severanceHours(service) * (i.delegate ? 2 : 1);
   const years = service / 12;
   const damages = Math.min(1.5 * i.monthly * years, 36 * i.monthly);
+  // Art. 239: the notice owed counts as work for the leave. Its period adds the month's rate of leave days: art. 232's
+  // days spread over the year (18 a year, 1.5 more for each five years, 30 at most); the tool asks no «18 or under»,
+  // so 1.5 a month is its base.
+  const rate = Math.min(30, 18 + 1.5 * Math.floor(service / 60)) / 12;
+  const noticeLeave = dismissed && !i.noticeGiven && service >= 1
+    ? rate * ((notice.months ?? 0) + (notice.days ?? 0) / LEAVE_DAYS_MONTH) : 0;
+  const leaveDays = i.leaveDays + noticeLeave;
   return [
     { key: 'notice', amount: round2(noticeAmount), applies: dismissed && !i.noticeGiven,
       why: i.ending === 'seriousFault' ? 'seriousFault' : i.ending === 'resigned' ? 'resignedOwes' : i.noticeGiven ? 'noticeGiven' : i.ending === 'retired' ? 'retired' : undefined,
@@ -101,8 +112,12 @@ export function endOfContract(i: EndInput, r: EndRates): Line[] {
       why: i.ending === 'seriousFault' ? 'seriousFault' : i.ending === 'resigned' ? 'resigned' : i.ending === 'retired' ? 'retired' : service < 6 ? 'underSix' : undefined,
       detail: { hours, hourly: round2(hourly), floored: hourly > own ? 1 : 0, delegate: i.delegate ? 1 : 0 },
       cites: [code(52), code(53), code(55), code(56), ...(i.delegate ? [code(58)] : [])] },
-    { key: 'leave', amount: round2((i.leaveDays * i.monthly) / LEAVE_DAYS_MONTH), applies: service >= 6 && i.leaveDays > 0,
-      why: service < 6 ? 'underSix' : i.leaveDays <= 0 ? 'noLeave' : undefined, detail: { days: i.leaveDays }, cites: [code(251)] },
+    // Art. 252: the leave not taken is owed at the end from one whole month of work with the same employer (art. 251's
+    // six months are its own case: a part of a month counts whole there).
+    { key: 'leave', amount: round2((leaveDays * i.monthly) / LEAVE_DAYS_MONTH), applies: service >= 1 && leaveDays > 0,
+      why: service < 1 ? 'underOne' : leaveDays <= 0 ? 'noLeave' : undefined,
+      detail: { days: round2(leaveDays), notice: round2(noticeLeave) },
+      cites: [code(252), code(251), ...(noticeLeave > 0 ? [code(239)] : [])] },
     { key: 'damages', amount: round2(damages), applies: dismissed, conditional: true,
       why: i.ending === 'seriousFault' ? 'seriousFault' : i.ending === 'resigned' ? 'resigned' : i.ending === 'retired' ? 'retired' : undefined,
       detail: { years: round2(years), capped: damages >= 36 * i.monthly ? 1 : 0 }, cites: [code(41), code(59), code(61)] },

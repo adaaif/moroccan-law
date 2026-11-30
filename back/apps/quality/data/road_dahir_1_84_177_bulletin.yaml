@@ -1,0 +1,35 @@
+# /ma/dahir/1-84-177 as Adala's consolidation (to 29 Jan 2026) prints it, read whole against the Bulletin on 29 Nov 2026:
+# every article law 70.24 rewrote or added against BO 7478 (folios 842-850), the words its «……» keep and the articles it
+# left alone (12, 28) against BO 3753 (folios 930-933), each on its page image. Arts 1, 1 bis, 1 ter, 2, 5 to 9, 13 to 16,
+# 18 to 25, 27 and 27 bis read word for word as the Bulletin prints them (art. 5's «الأجر 1» spaced where the Bulletin
+# prints «الأجر1», a spacing only). Art. 11's c) prints «السنة السادسة عشرة» where BO 3753 has the misprint «البينة».
+text: /ma/dahir/1-84-177
+document: issues/bo_ar/BO_7478_ar.pdf
+read_on: '2026-11-29'
+fixes:
+  - {arts: [3], wrong: 'أ) في حالة عجز مؤقت عن فقد الأجر', right: 'أ) في حالة عجز مؤقت عن العمل: التعويض عن فقد الأجر'}      # BO 7478 p. 843 prints «في حالة عجز ............... عن فقد الأجر»: the dots keep the 1984 words «موقت عن العمل : التعويض» (BO 3753 p. 930); the copy kept only the first
+  - {arts: [4], wrong: 'وفروعهمن الدرجة', right: 'وفروعه من الدرجة'}      # BO 7478 p. 843: «وفروعه من الدرجة الأولى», a space lost
+  - {arts: [4], wrong: 'ثالثة أنصاف', right: 'ثلاثة أنصاف'}      # BO 7478 p. 843: «ثلاثة أنصاف» (one and a half), the lam-alif turned
+  - {arts: ['4-bis'], wrong: 'تحد نماذج', right: 'تحدد نماذج'}      # BO 7478 p. 848: «تحدد نماذج الشواهد الطبية», a letter lost
+  - {arts: [10], wrong: '- إذا لم تكن آثار سيئة', right: '- إذا لم تكن له آثار سيئة'}      # art. 10 c) is dotted in BO 7478 p. 844; the words are 1984's (BO 3753 p. 931): «اذا لم تكن له آثار سيئة»
+  - {arts: [10], wrong: 'الدائم 10 ،%', right: 'الدائم 10 %،'}      # BO 7478 p. 844: «10 %،», the comma turned before the sign
+  - {arts: [10], wrong: 'انقطاعا شبه نهائي: 15 % من رأس المال بالنسبة', right: 'انقطاعا شبه نهائي: 15 % من رأس المال المعتمد بالنسبة'}      # kept unchanged by «(الباقي بدون تغيير.)» (BO 7478 p. 844): BO 3753 p. 931 prints «15 % من رأس المال المعتمد بالنسبة الى المصاب»
+  - {arts: [11], wrong: '-1 الزوج', right: '1 - الزوج'}      # BO 7478 p. 844: the item's number before its dash, «1 - ا»
+  - {arts: [11], wrong: '-2 الفروع', right: '2 - الفروع'}      # BO 7478 p. 844: the item's number before its dash, «2 - ا»
+  - {arts: [11], wrong: '-3 الأصول', right: '3 - الأصول'}      # BO 7478 p. 844: the item's number before its dash, «3 - ا»
+  - {arts: [11], wrong: '-4 المستحقون', right: '4 - المستحقون'}      # BO 7478 p. 844: the item's number before its dash, «4 - ا»
+  - {arts: [11], wrong: '-5 الأشخاص', right: '5 - الأشخاص'}      # BO 7478 p. 844: the item's number before its dash, «5 - ا»
+  - {arts: [11], wrong: '25 ،%', right: '25 %،'}      # BO 7478 p. 844: «25 %،»
+  - {arts: [11], wrong: '30 ،%', right: '30 %،'}      # BO 7478 p. 844: «30 %،»
+  - {arts: [11], wrong: 'العمر25..................................................... %', right: 'العمر ..................................................... 25 %'}      # BO 7478 p. 844 and BO 3753 p. 931: the rate after the dots, «...... 25 %»; the copy put it before them
+  - {arts: [11], wrong: 'عشرة15.......................... %', right: 'عشرة .......................... 15 %'}      # BO 7478 p. 844 and BO 3753 p. 931: the rate after the dots, «...... 15 %»; the copy put it before them
+  - {arts: [11], wrong: 'فأكثر10......................................................... %', right: 'فأكثر ......................................................... 10 %'}      # BO 7478 p. 844 and BO 3753 p. 931: the rate after the dots, «...... 10 %»; the copy put it before them
+  - {arts: [11], wrong: 'السن 30...................................... %', right: 'السن ...................................... 30 %'}      # BO 7478 p. 844 and BO 3753 p. 931: the rate after the dots, «...... 30 %»; the copy put it before them
+  - {arts: [11], wrong: 'لكل واحد: 10.................................................... %', right: 'لكل واحد: .................................................... 10 %'}      # BO 7478 p. 844 and BO 3753 p. 931: the rate after the dots, «...... 10 %»; the copy put it before them
+  - {arts: [12], wrong: 'البنود I و2', right: 'البنود 1 و2'}      # BO 3753 p. 932: «البنود 1 و 2 و 3 و 4», a figure read as a Latin letter
+  - {arts: [17], wrong: 'عمال بما', right: 'عملا بما'}      # BO 7478 p. 846: «عملا بما هو منصوص عليه», the lam-alif turned
+  - {arts: [26], wrong: '-3 على إثر', right: '3 - على إثر'}      # BO 7478 p. 846: «3 - على ...»
+  - {arts: [28], wrong: 'ديسمبر ،1984', right: 'ديسمبر 1984،'}      # BO 3753 p. 933: «فاتح ديسمبر 1984 ،»
+  - {arts: [28], wrong: ' ملحق جدول ملحق بالظهير الشريف رقم 1.84.177 الصادر في 6 محرم 1405 (2 أكتوبر 1984) المعتبر بمثابة قانون يتعلق بتعويض المصابين في حوادث 25 تسببت فيها مركبات برية ذات محرك الحد الأدنى للأجر أو الكسب المهني السنوي والرساميل المعتمدة المطابقة له ولسن المصاب بالنسبة للسنوات الأربع السارية ابتداء من تاريخ دخول هذا القانون حيز التنفيذ، تحدد كالآتي:', right: ''}      # not art. 28's words: the heading of law 70.24's annex (BO 7478 p. 851) and its page number «25» from the copy's page, read into the article
+  - {arts: [28], wrong: "الذكر.\nوحرر بفاس في 6 محرم 1405 (2 أكتوبر 1984).\nوقعه بالعطف:\nالوزير الأول، الإمضاء: محمد كريم العمراني", right: 'الذكر.'}      # the dahir's place, date and signature (BO 3753 p. 933), its closing, not art. 28's words: the 1984 version holds them as its closing
+checked: [1, 1-bis, 1-ter, 2, 3, 4, 4-bis, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 20-bis, 21, 22, 23, 24, 25, 26, 27, 27-bis, 28]

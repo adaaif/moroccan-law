@@ -15,7 +15,7 @@ from rest_framework.views import APIView
 from apps.corpus.services import generation
 from apps.opendata.throttles import ByNetwork, PublicRate
 from apps.topics.models import Helped, ToolUse
-from apps.topics.services import kit, topics
+from apps.topics.services import kit, parts, topics
 
 
 class PublicView(APIView):
@@ -40,7 +40,7 @@ class Calendar(PublicView):
 
         today = timezone.localdate().isoformat()
         files = tuple(kit.stamp(t['slug']) for t in topics.load())
-        return Response(generation.kept(['topics-calendar', today, settings.SHOW_DRAFTS, files], lambda: kit.calendar(today)))
+        return Response(generation.kept(['topics-calendar', today, settings.SHOW_DRAFTS, settings.PARTS, files], lambda: kit.calendar(today)))
 
 
 class Moments(PublicView):
@@ -52,7 +52,7 @@ class Moments(PublicView):
 
         today = timezone.localdate().isoformat()
         files = tuple(kit.stamp(t['slug']) for t in topics.load())
-        return Response(generation.kept(['topics-moments', today, settings.SHOW_DRAFTS, files], lambda: kit.moments(today)))
+        return Response(generation.kept(['topics-moments', today, settings.SHOW_DRAFTS, settings.PARTS, files], lambda: kit.moments(today)))
 
 
 class Cites(PublicView):
@@ -65,7 +65,7 @@ class Cites(PublicView):
         if not re.fullmatch(r'/ma(?:/[\w.-]+){2,3}', text):
             return Response({'errors': [{'field': 'text', 'code': 'invalid'}]}, status=400)
         files = tuple(kit.stamp(t['slug']) for t in topics.load())
-        return Response(generation.kept(['topic-cites', text, settings.SHOW_DRAFTS, files], lambda: kit.cites_of(text)))
+        return Response(generation.kept(['topic-cites', text, settings.SHOW_DRAFTS, settings.PARTS, files], lambda: kit.cites_of(text)))
 
 
 class Topic(PublicView):
@@ -80,10 +80,12 @@ class Topic(PublicView):
         # performance audit). The hub was read in each worker's memory alone: each worker read the folder's YAML
         # once, about a second, and a reader opening a topic met a worker that had not yet.
         files = (kit.stamp(slug), generation.files(topics.DATA))
-        page = generation.kept(['topic', slug, settings.SHOW_DRAFTS, files], lambda: topics.detail(topic, talk=False))
+        page = generation.kept(['topic', slug, settings.SHOW_DRAFTS, settings.PARTS, files], lambda: topics.detail(topic, talk=False))
         talk = generation.kept(['topic-talk', slug, files], lambda: topics.talk_of(slug), scopes=('corpus', 'talk'),
                                timeout=60)
-        module = generation.kept(['topic-hub', slug, settings.SHOW_DRAFTS, files[0]], lambda: kit.hub(slug))
+        # A door that needs a part says what the watch on that part's law found (its two files, by their times).
+        module = generation.kept(['topic-hub', slug, settings.SHOW_DRAFTS, settings.PARTS, files[0], parts.stamp()],
+                                 lambda: kit.hub(slug))
         return Response({**{k: v for k, v in page.items() if k != 'recent'}, 'talk': talk, 'recent': page['recent'],
                          'module': module})
 
@@ -125,7 +127,7 @@ class TopicPage(PublicView):
             if found is None:
                 raise Http404
             return found
-        return generation.answer(['topic-item', slug, kind, key, settings.SHOW_DRAFTS, kit.stamp(slug)], build)
+        return generation.answer(['topic-item', slug, kind, key, settings.SHOW_DRAFTS, settings.PARTS, kit.stamp(slug)], build)
 
 
 class HelpedRate(ByNetwork, AnonRateThrottle):

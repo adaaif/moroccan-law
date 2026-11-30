@@ -167,11 +167,11 @@ def citing() -> dict[str, dict[str, list[dict]]]:
     (`shown`), its topic, title, address and whether a person checked it. Built once a process for the folders' files and
     the drafts' setting (`warm` builds it before a worker's first request), then a lookup: no query."""
     from apps.topics.services import topics as every
-    return _citing(tuple((t['slug'], stamp(t['slug'])) for t in every.load()), bool(settings.SHOW_DRAFTS))
+    return _citing(tuple((t['slug'], stamp(t['slug'])) for t in every.load()), bool(settings.SHOW_DRAFTS), settings.PARTS)
 
 
 @lru_cache(maxsize=4)
-def _citing(stamps: tuple, drafts: bool) -> dict[str, dict[str, list[dict]]]:
+def _citing(stamps: tuple, drafts: bool, parts: tuple = ()) -> dict[str, dict[str, list[dict]]]:
     from apps.topics.services import topics as every
 
     out: dict[str, dict[str, list[dict]]] = {}
@@ -198,7 +198,8 @@ def _citing(stamps: tuple, drafts: bool) -> dict[str, dict[str, list[dict]]]:
                      '_digests': (checked or {}).get('digests') if kind != 'tools' else None}
             for at, path in enumerate(paths):
                 uri, _, eid = path.rpartition('/')
-                if uri and eid.startswith('art_'):
+                # An article, or a text's annex, which its page shows as one (law 70.24's table).
+                if uri and (eid.startswith('art_') or eid == 'annex'):
                     out.setdefault(uri, {}).setdefault(eid, []).append({**entry, '_at': at})
     for arts in out.values():
         for _eid, entries in arts.items():

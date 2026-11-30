@@ -82,7 +82,7 @@ def test_the_sitemaps_name_every_address_and_open_in_waves(corpus, settings, tmp
     site = 'https://3adala.com'
     assert {f'{site}/ma/loi/65-99', f'{site}/ma/loi/65-99/art_1', f'{site}/ma/decret/2-73-176/art_2',
             f'{site}/ma/arrete/1455-26', f'{site}/ma/dahir/1-58-250', f'{site}/', f'{site}/topics/work',
-            f'{site}/words/nafaqa', f'{site}/open-source'} <= every
+            f'{site}/words/nafaqa', f'{site}/open-source', f'{site}/app'} <= every
     # One article is its text's page; a text the site does not hold has no page to give.
     assert f'{site}/ma/arrete/1455-26/art_1' not in every and f'{site}/ma/loi/1-01' not in every
     assert all('/pages/' not in u and '/search' not in u for u in every)

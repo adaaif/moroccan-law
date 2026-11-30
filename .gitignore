@@ -12,6 +12,9 @@ back/.reports/
 
 # Web
 web/node_modules
+# The slot's parts (web/src/parts/README.md): kept outside this repository, a link or a copy, never committed here.
+web/src/parts/*
+!web/src/parts/README.md
 web/dist/
 web/dist-ssr/
 web/*.tsbuildinfo

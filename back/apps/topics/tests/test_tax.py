@@ -227,7 +227,7 @@ def test_what_a_person_said_is_reported_never_put_in_their_mouth():
     # «Name: sentence» they read as the person's words. Each is reported speech, «X، كيقول بلي …», «X, estime que …».
     kit.load.cache_clear()
     quotes = [q for i in kit.load('tax')['pages']['bill-press']['items'] for q in i.get('quotes') or []]
-    assert len(quotes) == 28    # ten more on 15 Nov 2026, the week the Chamber voted
+    assert len(quotes) == 37    # ten more on 15 Nov 2026, the week the Chamber voted; nine on 28 Nov, before the Councillors
     for q in quotes:
         assert 'said' not in q and q['says']['ar'].startswith(REPORTING), q['says']['ar']
         assert q['says']['fr'][0].islower(), q['says']['fr']

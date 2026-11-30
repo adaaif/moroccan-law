@@ -1,0 +1,94 @@
+# /ma/loi/70-03 (the Family Code) in French as the BO, édition de traduction officielle n° 5358 (6 Oct 2005, pp. 667-702)
+# prints it: what Tesseract got wrong in the 86 articles the inheritance app shows (49, 277, 280, 302, 303, 315-395),
+# read word by word against the page images of pp. 675 and 692-701 on 18 Nov 2026 by an AI reader. Not yet read whole.
+# The Bulletin's own slips are kept as printed: «teile personne» (316), «l'hériter» for «l'héritier» (361), «Fardh .du
+# huitième» (368), no full stop after «ce qui précède» (371), «soeur» beside «sœur» (365).
+language: fr
+text: /ma/loi/70-03
+document: issues/bo_fr/BO_5358_fr.pdf
+read_on: '2026-11-18'
+fixes:
+  - {arts: [49], wrong: "propre.\nToutefois", right: "propre. Toutefois"}      # p. 675: one paragraph
+  - {arts: [49], wrong: "\nDu mariage valide er de ses effets", right: ""}      # p. 675: the next chapter's title («Du mariage valide et de ses effets») glued at the end
+  - {arts: [303], wrong: "äutorisation", right: "autorisation"}      # p. 694: a speck
+  - {arts: [316], wrong: "telle personne de\n-mes biens", right: "telle personne de mes biens"}      # p. 694: one paragraph; a speck before «mes»
+  - {arts: [316], wrong: "le testateur à un", right: "le testateur a un"}      # p. 694
+  - {arts: [316], wrong: "mon petitenfant", right: "mon petit-enfant"}      # p. 694: «petit-» at a line's end
+  - {arts: [318], wrong: "(Fardk)", right: "(Fardh)"}      # p. 695
+  - {arts: [322], wrong: "2)les frais", right: "2) les frais"}      # p. 695
+  - {arts: [322], wrong: "Code.\n695", right: "Code."}      # p. 695: the folio
+  - {arts: [323], wrong: "- L'héritage", right: "L'héritage"}      # p. 695: a speck
+  - {arts: [327], wrong: "déiai", right: "délai"}      # p. 695
+  - {arts: [331], wrong: "analogues.\n696 BULLE]", right: "analogues."}      # p. 695: the next page's running head
+  - {arts: [334], wrong: "— à Fardh seulement", right: "– à Fardh seulement"}      # p. 696: the page's short dashes
+  - {arts: [334], wrong: "— par Taâsib", right: "– par Taâsib"}
+  - {arts: [334], wrong: "— à Fardh et par Taäsib", right: "– à Fardh et par Taâsib"}
+  - {arts: [334], wrong: "— à Fardh ou par", right: "– à Fardh ou par"}
+  - {arts: [336], wrong: "Tes parts", right: "les parts"}      # p. 696: a speck on «l»
+  - {arts: [338], wrong: "Taäsib", right: "Taâsib"}      # p. 696
+  - {arts: [338], wrong: "huit :\nle fils", right: "huit : le fils"}      # p. 696: one paragraph
+  - {arts: [339], wrong: "Taäsib", right: "Taâsib"}      # p. 696
+  - {arts: [342], wrong: ". Les héritiers", right: "Les héritiers"}      # p. 696: a speck
+  - {arts: [342], wrong: "4)la sœur", right: "4) la sœur"}      # p. 696
+  - {arts: [343], wrong: "l'époùx", right: "l'époux"}      # p. 696: a speck over «u»
+  - {arts: [346], wrong: "(Haÿjb)", right: "(Hajb)"}      # p. 696
+  - {arts: [347], wrong: "qu'elle {s) ;", right: "qu'elle (s) ;"}      # p. 697
+  - {arts: [347], wrong: "qu'elle (s} soit", right: "qu'elle (s) soit"}      # p. 697
+  - {arts: [347], wrong: "l'ateule maternelle", right: "l'aïeule maternelle"}      # p. 697
+  - {arts: [347], wrong: "enfant de fils.\net en", right: "enfant de fils, et en"}      # p. 697: a comma; one paragraph
+  - {arts: [348], wrong: "d'héritiers &saba :", right: "d'héritiers âsaba :"}      # p. 697
+  - {arts: [348], wrong: "ésaba par eux-mêmes :", right: "âsaba par eux-mêmes ;"}      # p. 697: «;»
+  - {arts: [348], wrong: "&saba par autrui", right: "âsaba par autrui"}
+  - {arts: [348], wrong: "&saba avec autrui", right: "âsaba avec autrui"}
+  - {arts: [349], wrong: "êsaba par", right: "âsaba par"}      # p. 697
+  - {arts: [349], wrong: "en fils: à", right: "en fils à"}      # p. 697: a speck
+  - {arts: [349], wrong: "succession.\n697", right: "succession."}      # p. 697: the folio
+  - {arts: [350], wrong: "2} Lorsque", right: "2) Lorsque"}      # p. 697
+  - {arts: [350], wrong: "parenté :\nle parent", right: "parenté : le parent"}      # p. 697: one paragraph
+  - {arts: [351], wrong: "4saba", right: "âsaba"}      # p. 697
+  - {arts: [351], wrong: "fille de fits", right: "fille de fils"}      # p. 697
+  - {arts: [352], wrong: "*onction", right: "fonction"}      # p. 697: the «f» damaged in print
+  - {arts: [353], wrong: "fille ‘ou la", right: "fille ou la"}      # p. 697: a speck
+  - {arts: [353], wrong: "héritier ésib.", right: "héritier âsib."}      # p. 697
+  - {arts: [354], wrong: "l'afeul paternel", right: "l'aïeul paternel"}      # p. 697
+  - {arts: [354], wrong: "il à droit", right: "il a droit"}      # p. 697
+  - {arts: [354], wrong: "mouâdda.\n698 BULLE]", right: "mouâdda."}      # p. 697: the next page's running head
+  - {arts: [357], wrong: "suivants :\nle fils", right: "suivants : le fils"}      # p. 698: one paragraph
+  - {arts: [358], wrong: "6)la sœur", right: "6) la sœur"}      # p. 698
+  - {arts: [358], wrong: "13) ie frère", right: "13) le frère"}      # p. 698
+  - {arts: [358], wrong: "l'aïteule", right: "l'aïeule"}      # p. 698
+  - {arts: [359], wrong: "ou évincés :", right: "ou évincés ;"}      # p. 698
+  - {arts: [359], wrong: "paternel] :", right: "paternel :"}      # p. 698
+  - {arts: [360], wrong: "Le cas mouâdda Lorsqu", right: "Le cas mouâdda\nLorsqu"}      # p. 698: the article's own title, on its line as in 361 and 362
+  - {arts: [361], wrong: "l'héritière.\nLe dénominateur", right: "l'héritière. Le dénominateur"}      # p. 698: one paragraph. «l'hériter» (for «l'héritier») is the Bulletin's own, kept
+  - {arts: [363], wrong: "chibhou-el-malikiva (quasi el-malikiya) Lorsque l'areul", right: "chibhou-el-malikiya (quasi el-malikiya)\nLorsque l'aïeul"}      # p. 699: the article's own title on its line
+  - {arts: [364], wrong: "el-kharqä.", right: "el-kharqâ."}      # p. 699
+  - {arts: [364], wrong: "l'héritier Le double", right: "l'héritier le double"}      # p. 699
+  - {arts: [365], wrong: "germain où plus", right: "germain ou plus"}      # p. 699
+  - {arts: [365], wrong: "$e partagent", right: "se partagent"}      # p. 699
+  - {arts: [366], wrong: "el-gharäwyn.", right: "el-gharâwyn."}      # p. 699
+  - {arts: [366], wrong: "l'épouse à droit", right: "l'épouse a droit"}      # p. 699
+  - {arts: [366], wrong: "succession. c'est-à-dire", right: "succession, c'est-à-dire"}      # p. 699: a comma, its tail faint
+  - {arts: [366], wrong: "reste.\nLorsque l'époux cest en", right: "reste. Lorsque l'époux est en"}      # p. 699: one paragraph
+  - {arts: [366], wrong: "défunte. il", right: "défunte, il"}      # p. 699: a comma
+  - {arts: [367], wrong: "el-moubähala Lorsque", right: "el-moubâhala\nLorsque"}      # p. 699: the article's own title on its line
+  - {arts: [367], wrong: "germaine où consanguine", right: "germaine ou consanguine"}      # p. 699
+  - {arts: [367], wrong: "3/8. la sœur", right: "3/8, la sœur"}      # p. 699: a comma
+  - {arts: [368], wrong: "el-minbariya Lorsque", right: "el-minbariya\nLorsque"}      # p. 699: the article's own title on its line. «Fardh .du» is printed so, kept
+  - {arts: [368], wrong: "neuvième.\n699", right: "neuvième."}      # p. 699: the folio
+  - {arts: [370], wrong: "père où mère", right: "père ou mère"}      # p. 699
+  - {arts: [371], wrong: "père où mère", right: "père ou mère"}      # p. 699
+  - {arts: [371], wrong: "de ;on vivant", right: "de son vivant"}      # p. 699
+  - {arts: [371], wrong: "legs obligataire", right: "legs obligatoire"}      # p. 699
+  - {arts: [371], wrong: "supérieur. l'excédent", right: "supérieur, l'excédent"}      # p. 699: a comma
+  - {arts: [371], wrong: "leur part. déterminée", right: "leur part, déterminée"}      # p. 699: a comma. No full stop after «précède»: the Bulletin's own, kept
+  - {arts: [372], wrong: "l'héritière.\nEn l'occurrence", right: "l'héritière. En l'occurrence"}      # p. 699: one paragraph
+  - {arts: [373], wrong: "convenances. et jes procédures", right: "convenances, et les procédures"}      # p. 699
+  - {arts: [374], wrong: "ordonne. d'office", right: "ordonne, d'office"}      # p. 699
+  - {arts: [374], wrong: "absent.\n700 BULLE Toute personne", right: "absent.\nToute personne"}      # p. 700: the running head before the article's end at the top of p. 700
+  - {arts: [377], wrong: "en vigueur.\nDe même", right: "en vigueur. De même"}      # p. 700: one paragraph
+  - {arts: [377], wrong: "de éréances", right: "de créances"}      # p. 700
+  - {arts: [383], wrong: "1 appartient", right: "Il appartient"}      # p. 700
+  - {arts: [390], wrong: "insoivabilité", right: "insolvabilité"}      # p. 701
+  - {arts: [394], wrong: "(/ratha)", right: "(Iratha)"}      # p. 701
+  - {arts: [395], wrong: "loi.\n701", right: "loi."}      # p. 701: the folio

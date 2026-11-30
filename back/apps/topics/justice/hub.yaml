@@ -430,6 +430,57 @@ events:
     to: work:journeys/dismissed
 
 tools:
+  # What a lawsuit costs at the registry: the act (a claim of a sum or of no fixed value, an urgent or ex parte request, a
+  # payment order, an appeal, a cassation, a counterclaim, an intervention...), its amount, who files → the court fee of
+  # the tariff (/ma/code/court-fees: arts 21 to 53, the pleading fee of art. 65), the exemptions (art. 2, proximity
+  # justice, excess of power) and the deposits of the civil procedure, each line with its article. Kept outside this
+  # repository and built into the site where PARTS names `courtfees`.
+  - key: fees-count
+    part: courtfees
+    icon: scales
+    words: [حساب الرسوم القضائية, شحال الرسم القضائي, شحال كتخلص فالمحكمة, شحال تصاير الدعوى, الرسم القضائي ديال الاستئناف,
+            رسم النقض, رسم المرافعة, الرسوم القضائية على المقال, calcul frais de justice, taxe judiciaire maroc, droit de plaidoirie,
+            frais d'appel, coût d'un procès maroc]
+    means: يستوفى في حالة المطالبة بمبلغ معين
+    # The articles it computes with that carry a figure: each one's page leads here where the part is installed.
+    cites: [/ma/code/court-fees/art_2, /ma/code/court-fees/art_5, /ma/code/court-fees/art_23, /ma/code/court-fees/art_24,
+            /ma/code/court-fees/art_25, /ma/code/court-fees/art_26, /ma/code/court-fees/art_27, /ma/code/court-fees/art_28,
+            /ma/code/court-fees/art_29, /ma/code/court-fees/art_31, /ma/code/court-fees/art_32, /ma/code/court-fees/art_33,
+            /ma/code/court-fees/art_35, /ma/code/court-fees/art_36, /ma/code/court-fees/art_37, /ma/code/court-fees/art_38,
+            /ma/code/court-fees/art_39, /ma/code/court-fees/art_65, /ma/loi/58-25/art_46, /ma/loi/58-25/art_329,
+            /ma/loi/58-25/art_430]
+    tool: true            # no `open`: shown once a lawyer and a judge have read its cases and a reviewer checked it
+    listed: false         # reached from the civil lawsuit's request, the appeal's request and the cassation
+    title: {ar: 'شحال غادي نخلص فالمحكمة؟', fr: 'Combien coûte l’action au greffe ?'}
+    lead: {ar: 'المقال، الاستئناف ولا النقض: الرسم القضائي ورسم المرافعة والإعفاءات، كل سطر بفصله', fr: 'Requête, appel ou cassation : la taxe judiciaire, le droit de plaidoirie et les exonérations, chaque ligne avec son article'}
+  # What a judgment is worth on the day it is paid or enforced: the sum ordered, the legal interest from the day the
+  # judgment says (6 % a year since the dahir of 16 June 1950), the part payments, the costs and the bailiff's fee, and,
+  # when the debtor lives on a private-sector wage or pension, the share that can be seized each month (Labour Code arts
+  # 387 to 390) and the months it takes to clear the debt, each line with its article; a civil servant's pay and a public
+  # pension are named with their texts and not counted; the places where the texts allow two computations are named
+  # (justice/judgment.yaml). Kept outside this repository and built into the site where PARTS names `judgment`.
+  - key: judgment-count
+    part: judgment
+    icon: coins
+    words: [حساب الفوائد القانونية, شحال ولا الحكم, شحال خاصني نخلص من بعد الحكم, الفوائد القانونية من تاريخ الطلب, السعر القانوني للفوائد,
+            حجز الأجرة, شحال يقدر يحجزو من الأجرة, الحجز على الراتب, الحجز على المعاش, أتعاب المفوض القضائي على التحصيل,
+            calcul intérêts légaux maroc, taux légal maroc, saisie sur salaire maroc, quotité saisissable, frais d'huissier recouvrement]
+    means:
+      السعر القانوني للفوائد: [حساب الفوائد القانونية, شحال ولا الحكم, شحال خاصني نخلص من بعد الحكم, الفوائد القانونية من تاريخ الطلب,
+                               السعر القانوني للفوائد, calcul intérêts légaux maroc, taux légal maroc]
+      يمكن إجراء الحجز على الأجور: [حجز الأجرة, شحال يقدر يحجزو من الأجرة, الحجز على الراتب, الحجز على المعاش, saisie sur salaire maroc,
+                                   quotité saisissable]
+      أجور المفوضين القضائيين: [أتعاب المفوض القضائي على التحصيل, frais d'huissier recouvrement]
+    # The articles it computes with that carry a figure: each one's page leads here where the part is installed.
+    cites: [/ma/dahir/1950-07-14/bo1968-4/art_1, /ma/code/doc/art_875, /ma/code/doc/art_873, /ma/code/doc/art_874,
+            /ma/code/doc/art_323, /ma/code/doc/art_283, /ma/code/doc/art_131, /ma/code/doc/art_132, /ma/code/doc/art_391,
+            /ma/loi/65-99/art_387, /ma/loi/65-99/art_388, /ma/loi/65-99/art_389, /ma/loi/65-99/art_390,
+            /ma/loi/58-25/art_254, /ma/loi/58-25/art_449, /ma/loi/58-25/art_477, /ma/loi/58-25/art_572,
+            /ma/arrete/4306-14/art_1]
+    tool: true            # no `open`: shown once a lawyer and a judge have read its cases and a reviewer checked it
+    listed: false         # reached from the enforcement journey's notice to pay and its seizure
+    title: {ar: 'شحال ولا الحكم اليوم؟', fr: 'Que vaut le jugement aujourd’hui ?'}
+    lead: {ar: 'المبلغ المحكوم به والفوائد القانونية والأداءات والمصاريف، وشحال يتحجز من الأجرة كل شهر، كل سطر بفصله', fr: 'La somme jugée, les intérêts légaux, les acomptes et les frais, et la part du salaire saisissable chaque mois, chaque ligne avec son article'}
   # «شحال باقي ليا؟»: what was decided (a civil, urgent or payment order, a correctional judgment, a cassation, a judgment
   # by default, or the facts for a complaint) and the day it started → the last day, as both codes count a full delay
   # (58.25 art. 602, 22.01 art. 750), a holiday or weekend end moved to the next working day. It waits for a person's check.

@@ -72,8 +72,13 @@ def test_numbers_are_kept_in_their_bands_and_a_host_lowercased(api):
     ({'entry': True, 'ref': 'l.facebook.com'}, 'social'),
     ({'entry': True, 'ref': 'hespress.com'}, 'site'),
     ({'entry': True, 'ref': 'www.google.com', 'source': 'social'}, 'social'),   # the browser's own word is kept
+    # A link from the phone app «الإرث المغربي»: the browser says so from its mark (ref=irth-app), or the door reads the
+    # package Android gives as the referrer (18 Nov 2026).
+    ({'entry': True, 'source': 'app'}, 'app'),
+    ({'entry': True, 'ref': 'org.example.inheritance'}, 'app'),
 ])
-def test_a_first_pages_source_is_the_browsers_else_read_from_its_host(api, props, source):
+def test_a_first_pages_source_is_the_browsers_else_read_from_its_host(api, settings, props, source):
+    settings.APP_PACKAGE = 'org.example.inheritance'
     assert post(api, batch(event(props=props))).status_code == 204
     assert rows()[0]['props']['source'] == source
 

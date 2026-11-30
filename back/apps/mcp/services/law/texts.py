@@ -211,7 +211,7 @@ def _data(run: dict, articles: list[dict]) -> dict:
 
 
 def read_articles(raw_id: str, start: str = '', count: int = 10, on: str = '', french: bool = False) -> tuple[str, dict, int]:
-    """(text, data, article bodies served)."""
+    """(text, data, article bodies served): the run as text for the model and as data, the articles' words in both."""
     run = _read(raw_id, start, count, on, french)
     law, version, day, early, items, eids, end = (run[k] for k in ('law', 'version', 'day', 'early', 'items', 'eids',
                                                                    'end'))
@@ -238,9 +238,8 @@ def read_articles(raw_id: str, start: str = '', count: int = 10, on: str = '', f
         lines.append('')
     if run['next']:
         lines.append(f'Next: read_articles from {eids[end].removeprefix("art_")} ({len(eids) - end} more articles).')
-    data = _data(run, [{'id': it['id'], 'label': it['label'], 'url': it['url'], 'status': it['status'],
-                        'changes': it['changes']} for it in items])
-    return '\n'.join(line for line in lines if line is not None).strip(), data, len(items)
+    # Each article whole on both sides: a client may show the model the text or the data, never surely both.
+    return '\n'.join(line for line in lines if line is not None).strip(), _data(run, items), len(items)
 
 
 def articles(raw_id: str, start: str = '', count: int = 10, on: str = '', french: bool = False) -> tuple[dict, int]:

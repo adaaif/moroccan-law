@@ -22,13 +22,19 @@ from apps.translations.models import FrenchArticle, FrenchText
 from apps.translations.services import divisions
 
 
-def fr_article(a: FrenchArticle | None, changes: list[dict] | None = None, standing=None) -> dict | None:
+def fr_article(a: FrenchArticle | None, changes: list[dict] | None = None, standing=None, shown=None) -> dict | None:
     """An article's French. From a consolidation (Adala's French labour code stands at 26 Oct 2011), or from the
     French BO that first printed it (52.05 on 16 Sep 2010, the road plan), `older` says the Arabic changed since: the
-    French is the article before that change (T1 of the work plan)."""
+    French is the article before that change (T1 of the work plan). Only a change the Arabic shown already holds counts,
+    one that took effect after the French and no later than the version's first day (`shown`): the accident dahir's 1984
+    French stands beside its 1984 version as it is, and is older beside the version law 70.24 made in 2026."""
     if a is None:
         return None
-    older = bool(standing and any(c.get('on') and c['on'] > standing for c in changes or []))
+
+    def counts(c: dict) -> bool:
+        day = c.get('effective_on') or c.get('on')
+        return bool(day and day > standing and (shown is None or day <= shown))
+    older = bool(standing and any(counts(c) for c in changes or []))
     return {'label': a.label, 'body': divisions.trim(a.body), 'page': a.printed_page, 'older': older}
 
 
@@ -173,7 +179,8 @@ def text_payload(text: Text, focus: str = '', on: date | None = None, window: in
          'known_as': known.get(a.number),
          'french': fr_article(in_french.get(history.label_key(a.label) or a.number),
                               history.changes_for(changes, a.label, a.number),
-                              french and (french.consolidated_to or french.issue_date))}
+                              french and (french.consolidated_to or french.issue_date),
+                              version.valid_from if version else None)}
         for a in rows]
     if span:
         return {'articles': articles, 'range': [start, end], 'total_articles': len(every)}

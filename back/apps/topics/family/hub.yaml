@@ -175,8 +175,11 @@ private: [عنف, العنف, تعنيف, ضرب, يضربني, كيضربني, 
 # The tools run on the reader's phone; `tool: true` ones wait for a person's check (checked.yaml: tools/<key>), unless
 # `open: true` shows one before, with a note that no professional has reviewed it yet. The three the page draws as
 # instruments (G4: registry INSTRUMENTS) are not listed again; «الأسرة بالأرقام» sits among the texts (`place: whole`).
+# `part: irth`: the inheritance calculator is a part, built into the site from a folder kept outside this repository
+# (web/src/parts/README.md); its door shows only where the server's PARTS names it.
 tools:
   - key: inheritance
+    part: irth
     icon: tree
     words: [ورث, الورث, ميراث, الميراث, إرث, الإرث, تركة, نقسمو, قسمة التركة, الورث ديال البنات, نصيب البنت, نصيب البنات, كتورث الزوجة, نصيب الزوجة, héritage de l'épouse, héritage, succession, part d’héritage, حساب الميراث, حاسبة المواريث, حاسبة الميراث, تقسيم التركة, الفريضة, الوصية الواجبة, نصيب الأحفاد, calcul héritage, calcul de l’héritage, legs obligatoire]
     means:

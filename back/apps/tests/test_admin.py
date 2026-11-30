@@ -78,6 +78,8 @@ def value(field, k: int, depth: int, rows: list):
         return f'p{k}@example.org'
     if isinstance(field, models.URLField):
         return 'https://example.org/'
+    if isinstance(field, models.GenericIPAddressField):
+        return f'192.0.2.{k % 256}'                  # the documentation's own network (RFC 5737)
     if isinstance(field, models.UUIDField):
         return uuid.uuid4()
     if isinstance(field, (models.CharField, models.TextField)):

@@ -23,7 +23,7 @@ export const ENTRY_ONLY = ['source', 'back'] as const;
 export interface Props {
   'page.shown': {
     entry?: boolean;
-    source?: 'direct' | 'search' | 'assistant' | 'social' | 'site';
+    source?: 'direct' | 'search' | 'assistant' | 'social' | 'site' | 'app';
     /** ^[a-z0-9-]+(\.[a-z0-9-]+)+$, at most 60 characters, lowercased */
     ref?: string;
     back?: 'first' | 'today' | 'day' | 'week' | 'month' | 'more' | 'unknown';
@@ -58,7 +58,7 @@ export interface Props {
     status?: number;
   };
   'page.missing': {
-    source?: 'direct' | 'search' | 'assistant' | 'social' | 'site';
+    source?: 'direct' | 'search' | 'assistant' | 'social' | 'site' | 'app';
     /** ^[a-z0-9-]+(\.[a-z0-9-]+)+$, at most 60 characters, lowercased */
     ref?: string;
     inside?: boolean;
@@ -80,7 +80,7 @@ export interface Batch {
 export const RULES = {
   'page.shown': {
     entry: { type: 'bool' },
-    source: { type: 'choice', values: ['direct', 'search', 'assistant', 'social', 'site'] },
+    source: { type: 'choice', values: ['direct', 'search', 'assistant', 'social', 'site', 'app'] },
     ref: { type: 'pattern', pattern: '^[a-z0-9-]+(\\.[a-z0-9-]+)+$', most: 60, lower: true },
     back: { type: 'choice', values: ['first', 'today', 'day', 'week', 'month', 'more', 'unknown'] },
     fresh: { type: 'choice', values: ['none', 'd', 'dw', 'dm', 'dwm', 'x'] },
@@ -106,7 +106,7 @@ export const RULES = {
     status: { type: 'number', lo: 0, hi: 599, step: 1 },
   },
   'page.missing': {
-    source: { type: 'choice', values: ['direct', 'search', 'assistant', 'social', 'site'] },
+    source: { type: 'choice', values: ['direct', 'search', 'assistant', 'social', 'site', 'app'] },
     ref: { type: 'pattern', pattern: '^[a-z0-9-]+(\\.[a-z0-9-]+)+$', most: 60, lower: true },
     inside: { type: 'bool' },
   },

@@ -94,6 +94,11 @@ def test_the_index_is_rebuilt_for_the_texts_of_the_issues_named():
     assert run('build_search_index', '7533', '7465-bis').strip().splitlines()[-1] == 'search index: 4 entries for 2 texts'
     assert sorted(set(SearchEntry.objects.values_list('text_path', flat=True))) == ['/ma/loi/91-97', '/ma/loi/92-97']
     assert run('build_search_index').strip().splitlines()[-1] == 'search index: 6 entries for 3 texts'
+    SearchEntry.objects.all().delete()
+    assert run('build_search_index', '--text', '/ma/loi/92-97').strip().splitlines()[-1] == 'search index: 2 entries for 1 texts'
+    assert set(SearchEntry.objects.values_list('text_path', flat=True)) == {'/ma/loi/92-97'}
+    with pytest.raises(CommandError, match='no such text'):
+        run('build_search_index', '--text', '/ma/loi/1-11')
 
 
 def test_the_words_of_old_searches_are_blanked_and_their_counts_stay():

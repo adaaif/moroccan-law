@@ -31,7 +31,7 @@ SECOND = {'decree', 'decision'}
 # the deploy's for the rest: web/scripts/prerender.mjs). Never an address that only leads elsewhere (/budget goes to
 # the year's law) nor one answered with the bare shell: nginx says noindex on those.
 PAGES = ['/', '/topics', '/library', '/codes', '/bo', '/new', '/words', '/places', '/budget/2026', '/budget/2027',
-         '/about', '/open-source', '/blog']
+         '/about', '/open-source', '/app', '/blog']
 # The groups in the order they are written, each with its wave.
 GROUPS = {'pages': 1, 'issues': 1, 'laws': 1, 'codes': 1, 'decrees': 2, 'orders': 3, 'articles': 3}
 

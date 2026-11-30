@@ -27,7 +27,7 @@ test('each address is the kind of page the registry names for it', () => {
     ['/register', 'account'], ['/forgot', 'account'], ['/reset', 'account'], ['/connect', 'account'],
     ['/auth/google', 'account'], ['/letters/stop', 'account'], ['/review', 'account'], ['/topics/road/review', 'account'],
     ['/about', 'page'], ['/data', 'page'], ['/rules', 'page'], ['/privacy', 'page'], ['/corrections', 'page'],
-    ['/check', 'page'], ['/ai', 'page'],
+    ['/check', 'page'], ['/ai', 'page'], ['/app', 'page'],
     ['/embed/ma/loi/65-99/art_53', 'embed'],
     ['/.env', 'other'], ['/wp-login.php', 'other'], ['/bo/general_ar', 'other'], ['/topics/family/nothing/here', 'other'],
     ['/embed', 'other'], ['/ma', 'other'],

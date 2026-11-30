@@ -263,6 +263,27 @@ tools:
     title: {ar: شنو كيتسالني؟, fr: 'Qu’est-ce qui m’est dû ?'}
     lead: {ar: 'كل عام خدمة بساعاتو، وكل مبلغ بمادتو', fr: 'Chaque année de service en heures, chaque somme avec son article'}
     for: [company, farm, guard, employer]
+  # The tool that computes what the Labour Code gives at the end of a contract, every way it ends, each line with its
+  # article and each deadline with its date: a part, built from a folder kept outside this repository
+  # (web/src/parts/README.md), shown only where the server's PARTS names it. The open tool above stays.
+  - key: dismissal
+    part: dismissal
+    icon: contract
+    words: [حساب مستحقات نهاية العقد, حساب التعويض عن الفصل, حساب التعويض عن الطرد التعسفي, شحال كيتسالني فالطرد, حساب تعويض العقد محدد المدة,
+            التعويض عن العطلة اللي ما خديتش, منحة الأقدمية اللي ما تخلصاتش, calcul indemnités fin de contrat, calcul indemnité de licenciement,
+            simulateur licenciement, rupture anticipée cdd, indemnité congés non pris]
+    # The articles it computes with that carry a figure: each one's page leads here where the part is installed.
+    cites: [/ma/loi/65-99/art_13, /ma/loi/65-99/art_14, /ma/loi/65-99/art_33, /ma/loi/65-99/art_41, /ma/loi/65-99/art_43,
+            /ma/decret/2-04-469/art_1, /ma/loi/65-99/art_52, /ma/loi/65-99/art_53, /ma/loi/65-99/art_55, /ma/loi/65-99/art_57,
+            /ma/loi/65-99/art_58, /ma/loi/65-99/art_62, /ma/loi/65-99/art_239,
+            /ma/loi/65-99/art_63, /ma/loi/65-99/art_65, /ma/loi/65-99/art_72, /ma/loi/65-99/art_75, /ma/loi/65-99/art_184,
+            /ma/loi/65-99/art_231, /ma/loi/65-99/art_232, /ma/loi/65-99/art_238, /ma/loi/65-99/art_251, /ma/loi/65-99/art_252,
+            /ma/loi/65-99/art_350, /ma/loi/65-99/art_395, /ma/loi/65-99/art_526]
+    tool: true            # no `open`: shown once a lawyer and a judge have read its cases and a reviewer checked it
+    listed: false         # reached from the dismissal's journey, at its court step
+    title: {ar: حاسبة مستحقات نهاية العقد, fr: 'Calculer ce qui est dû en fin de contrat'}
+    lead: {ar: 'كيفما سالا العقد: الإخطار، والتعويض عن الفصل، والضرر، والعطلة، والأقدمية، والآجال، كل سطر بمادتو', fr: 'Quelle que soit la fin du contrat : préavis, indemnité de licenciement, dommages, congés, ancienneté, délais, chaque ligne avec son article'}
+    for: [company, farm, guard, employer]
   - key: pay
     words: [واش الخلصة قانونية, السميك, الساعات الإضافية, الأقدمية, ورقة الأداء, heures supplémentaires, prime d’ancienneté, bulletin de paie]
     tool: true
@@ -275,6 +296,22 @@ tools:
     title: {ar: أيامي فالضمان, fr: Mes jours à la CNSS}
     lead: {ar: 'المعاش والتعويض عن فقدان الشغل من أيامك', fr: 'La pension et l’indemnité pour perte d’emploi d’après vos jours'}
     for: [company, farm, guard, home]
+  # The tool that computes a work accident's compensation (law 18.12): a part, built from a folder kept outside
+  # this repository (web/src/parts/README.md), shown only where the server's PARTS names it.
+  - key: accident
+    part: workaccident
+    icon: hurt
+    words: [حساب التعويض عن حادثة الشغل, شحال التعويض على حادثة الشغل, تعويض حادثة الشغل, التعويض اليومي حادثة الشغل, الإيراد ديال حادثة الشغل, رأسمال حادثة الشغل, ذوي حقوق المصاب فحادثة الشغل, calcul indemnisation accident du travail, rente accident du travail, indemnité journalière accident du travail]
+    # The articles it computes with: each one's page leads here where the part is installed.
+    cites: [/ma/loi/18-12/art_61, /ma/loi/18-12/art_66, /ma/loi/18-12/art_68, /ma/loi/18-12/art_72, /ma/loi/18-12/art_82,
+            /ma/loi/18-12/art_83, /ma/loi/18-12/art_86, /ma/loi/18-12/art_88, /ma/loi/18-12/art_89, /ma/loi/18-12/art_90,
+            /ma/loi/18-12/art_96, /ma/loi/18-12/art_103, /ma/loi/18-12/art_104, /ma/loi/18-12/art_105, /ma/loi/18-12/art_106,
+            /ma/loi/18-12/art_110, /ma/loi/18-12/art_113, /ma/loi/18-12/art_114]
+    tool: true            # no `open`: shown once a lawyer and a judge have read its cases and a reviewer checked it
+    listed: false         # reached from the accident's journey
+    title: {ar: حاسبة التعويض عن حادثة الشغل, fr: 'Calculer l’indemnisation d’un accident du travail'}
+    lead: {ar: 'التعويض اليومي، والإيراد ولا الرأسمال، والوفاة: كل سطر بمادتو', fr: 'L’indemnité journalière, la rente ou le capital, le décès : chaque ligne avec son article'}
+    for: [company, farm, guard, home, employer]
   - key: dates
     icon: clock
     words: [آجال الشغل, آجال الخدمة, الآجال ديال الخدمة, آجال مدونة الشغل, délais du travail, délais code du travail]
@@ -322,6 +359,6 @@ beliefs:
 # The order a reviewer opens the topic in (E18): the dismissal, wages and the CNSS first, with the open tool and the
 # band's articles; then the moments of a working life; the particular statuses and the numbers last.
 waves:
-  1: [journeys/dismissed, journeys/unpaid, journeys/not-declared, tools/end, checklists/final-receipt, checklists/proof]
-  2: [journeys/accident, journeys/maternity, pages/leave, pages/new-job, journeys/resign, tools/pay, tools/cnss, tools/dates, pages/where]
+  1: [journeys/dismissed, journeys/unpaid, journeys/not-declared, tools/end, tools/dismissal, checklists/final-receipt, checklists/proof]
+  2: [journeys/accident, tools/accident, journeys/maternity, pages/leave, pages/new-job, journeys/resign, tools/pay, tools/cnss, tools/dates, pages/where]
   3: [journeys/home, pages/guards, pages/strike, journeys/retire, pages/civil-servants, pages/self-employed, pages/employers, checklists/employer-hire, checklists/employer-home, pages/numbers, reform/minimum-wage, reform/strike]

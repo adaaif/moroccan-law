@@ -77,7 +77,7 @@ export default function OpenSourcePage() {
           <dl className="os-defs">
             <div><dt>{t('gains.lawTerm')}</dt><dd>{t('gains.law')}</dd></div>
             <div><dt>{t('gains.dataTerm')}</dt><dd>{t('gains.data')} <Link to="/data" data-hit>{t('gains.dataLink')}</Link></dd></div>
-            <div><dt>{t('gains.codeTerm')}</dt><dd>{t(about?.source ? 'gains.code' : 'gains.codeSoon')}</dd></div>
+            <div><dt>{t('gains.codeTerm')}</dt><dd>{t(about?.source ? 'gains.code' : 'gains.codeSoon')} {t('gains.outside')}</dd></div>
           </dl>
           <p className="os-essay">{t('gains.people')}</p>
         </section>

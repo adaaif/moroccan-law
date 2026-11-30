@@ -18,13 +18,14 @@ const base: EndInput = { start: '2019-03-15', end: '2026-03-14', category: 'empl
   noticeGiven: false, leaveDays: 10, delegate: false, ending: 'dismissed' };
 const byKey = (i: EndInput) => Object.fromEntries(endOfContract(i, RATES).map((l) => [l.key, l]));
 
-test('the plan\'s example: seven years, 4,000 DH, dismissed without notice or fault (arts 41, 51–53, 251)', () => {
+test('the plan\'s example: seven years, 4,000 DH, dismissed without notice or fault (arts 41, 51–53, 239, 252)', () => {
   assert.equal(months(base.start, base.end), 84);
   const l = byKey(base);
   assert.equal(l.notice.amount, 8000);                    // two months: over five years (decree 2.04.469)
   assert.equal(l.severance.detail.hours, 768);            // 5 × 96 + 2 × 144
   assert.equal(l.severance.amount, 16083.77);              // 768 × 4,000 ÷ 191
-  assert.equal(l.leave.amount, 1538.46);                   // 10 × 4,000 ÷ 26
+  assert.equal(l.leave.detail.notice, 3.25);              // the two months of notice × 19.5 ÷ 12 days (arts 239, 232)
+  assert.equal(l.leave.amount, 2038.46);                   // (10 + 3.25) × 4,000 ÷ 26
   assert.equal(l.damages.amount, 42000);                   // 7 × 1.5 × 4,000, if a court finds it abusive
   assert.ok(l.damages.conditional && Object.values(l).every((x) => x.applies));
 });
@@ -42,15 +43,39 @@ test('the wage it counts on is never under the minimum of the day (art. 56)', ()
   assert.equal(byKey({ ...base, farm: true, monthly: 2000 }).severance.detail.hourly, 12.18);   // 97.44 ÷ 8
 });
 
-test('what does not apply says why: under six months, serious fault, resignation (arts 52, 61, 34)', () => {
+test('what does not apply says why: under six months, under a month for the leave, serious fault, resignation (arts 52, 252, 61, 34)', () => {
   const young = byKey({ ...base, start: '2026-01-01', end: '2026-05-31' });
   assert.equal(young.severance.applies, false);
   assert.equal(young.severance.why, 'underSix');
   assert.equal(young.notice.detail.days, 8);
   assert.equal(young.notice.amount, 1230.77);              // 8 days × 4,000 ÷ 26
+  // The leave not taken is owed from one month of work (art. 252), not from six: under six months it is still counted.
+  assert.equal(young.leave.applies, true);
+  assert.equal(young.leave.amount, 1609.47);              // (10 + 8 ÷ 26 × 1.5) days × 4,000 ÷ 26: the notice's days too
+  assert.deepEqual(young.leave.cites, ['/ma/loi/65-99/art_252', '/ma/loi/65-99/art_251', '/ma/loi/65-99/art_239']);
+  const weeks = byKey({ ...base, start: '2026-05-10', end: '2026-05-31' });
+  assert.deepEqual([weeks.leave.applies, weeks.leave.why], [false, 'underOne']);
+  assert.equal(byKey({ ...base, start: '2026-05-01', end: '2026-05-31' }).leave.applies, true);   // one whole month
   const fault = byKey({ ...base, ending: 'seriousFault' });
   assert.deepEqual([fault.notice.applies, fault.severance.applies, fault.damages.applies, fault.leave.applies], [false, false, false, true]);
   assert.equal(byKey({ ...base, ending: 'resigned' }).notice.why, 'resignedOwes');
+});
+
+test('the notice owed counts as work for the leave: its period at the month\'s rate is added to the days (arts 239, 232)', () => {
+  // The worked case of seven years at 6,000 a month, twelve days of leave left, dismissed without notice.
+  const a = byKey({ ...base, monthly: 6000, leaveDays: 12 });
+  assert.deepEqual([a.leave.detail.days, a.leave.detail.notice, a.leave.amount], [15.25, 3.25, 3519.23]);   // 15.25 × 6,000 ÷ 26
+  // The notice given, or not owed (a serious fault): nothing added, art. 239 not cited.
+  const given = byKey({ ...base, monthly: 6000, leaveDays: 12, noticeGiven: true });
+  assert.deepEqual([given.leave.amount, given.leave.detail.notice], [2769.23, 0]);
+  assert.ok(!given.leave.cites.includes('/ma/loi/65-99/art_239'));
+  assert.equal(byKey({ ...base, monthly: 6000, leaveDays: 12, ending: 'seriousFault' }).leave.amount, 2769.23);
+  // A manager of 268 months: 3 months of notice × (18 + 4 × 1.5) ÷ 12 = 6 days, owed with no other leave left.
+  const d = byKey({ ...base, start: '2003-11-01', end: '2026-02-28', category: 'cadre', monthly: 23500, leaveDays: 0 });
+  assert.deepEqual([d.leave.applies, d.leave.detail.days, d.leave.amount], [true, 6, 5423.08]);
+  // 30 days a year at most: from forty years the rate stays 2.5 a month (36 years give 28.5 ÷ 12).
+  assert.equal(byKey({ ...base, start: '1990-01-01', end: '2025-12-31', leaveDays: 0 }).leave.detail.notice, 4.75);
+  assert.equal(byKey({ ...base, start: '1980-01-01', end: '2025-12-31', leaveDays: 0 }).leave.detail.notice, 5);
 });
 
 test('notice by seniority and category, and damages capped at 36 months (decree 2.04.469, art. 41)', () => {
@@ -97,9 +122,13 @@ test('dates: the Code\'s limits from the next day; a court\'s complete, past a w
   assert.equal(due('2026-10-14', find('judgment', 'appeal')), '2026-11-16');       // 14 Nov is a Saturday: Monday
 });
 
-/** The ministry's simulator (miepeec.gov.ma/simulation/?lang=ar), as its page publishes its formulas (read 20 Oct 2026):
- *  hourly = monthly ÷ 191; severance 96 × years, then (96×5) + 144 × (years − 5), …; damages 1.5 × monthly × years,
- *  36 months at most; leave days × monthly ÷ 26; notice months × monthly, or days × monthly ÷ 26. */
+/** The formulas the open tool shares with the ministry of employment's simulator (emploi.gov.ma/simulation, read again
+ *  on 29 Nov 2026: back/apps/topics/work/ministry_end.yaml): hourly = monthly ÷ 191; severance 96 × years, then
+ *  (96×5) + 144 × (years − 5), …; damages 1.5 × monthly × years, 36 months at most; leave days × monthly ÷ 26; notice
+ *  months × monthly, or days × monthly ÷ 26, the months and days being decree 2.04.469's. What the ministry's page does
+ *  otherwise is not held here: it counts whole years only, rounds the hour to the centime before multiplying (seven
+ *  years at 6,000: 24,122.88 for 24,125.65), gives one month of notice to everyone, applies a minimum two raises old
+ *  and never to the severance, shows no severance from one to four years, and adds no leave for the notice (art. 239). */
 function ministry(monthly: number, years: number, leaveDays: number, notice: { months?: number; days?: number }) {
   const sh = monthly / 191;
   const hours = years <= 5 ? 96 * years : years <= 10 ? 96 * 5 + 144 * (years - 5)
@@ -108,12 +137,13 @@ function ministry(monthly: number, years: number, leaveDays: number, notice: { m
     notice: notice.months ? notice.months * monthly : ((notice.days ?? 0) * monthly) / 26 };
 }
 
-test('every sum agrees with the ministry\'s published formulas, whole years from 1 to 30, three wages', () => {
+test('every sum agrees with the formulas shared with the ministry\'s simulator, whole years from 1 to 30, three wages', () => {
   for (const monthly of [3422.72, 6000, 15000]) {
     for (let years = 1; years <= 30; years++) {
       const start = `${2026 - years}-01-01`;
       const i: EndInput = { ...base, start, end: '2025-12-31', monthly, leaveDays: 9, category: years % 3 ? 'employee' : 'cadre' };
-      const l = byKey(i);
+      // The leave where the notice was given: the ministry adds no days for a notice owed (art. 239), the open tool does.
+      const l = { ...byKey(i), leave: byKey({ ...i, noticeGiven: true }).leave };
       const m = ministry(monthly, years, 9, noticeOf(i.category, years * 12, NOTICE));
       for (const k of ['severance', 'damages', 'leave', 'notice'] as const) {
         assert.ok(Math.abs(l[k].amount - m[k]) < 0.02, `${k}, ${years} years, ${monthly} DH: ${l[k].amount} vs ${m[k]}`);

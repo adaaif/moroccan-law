@@ -19,6 +19,7 @@ const PAGES = ['/', '/search?q=' + encodeURIComponent('كراء'), '/topics', '/
   '/blog', '/blog/seventy-years', '/blog/six-constitutions', '/blog/words-in-the-law', '/blog/who-writes', '/blog/december', '/blog/minimum-wage', '/blog/holidays', '/blog/signed-to-published', '/blog/errata', '/blog/agreements', '/blog/countries', '/blog/cities',
   '/places', '/places/france', '/places/casablanca',
   // What the readers review walked and the list left out (RD23, 9 Nov 2026): a journey, tools, the bill, the corrections.
+  // The inheritance calculator is a part's (src/parts/README.md): with the slot empty its address is the «not found» page.
   '/topics/work/journeys/dismissed', '/topics/work/tools/end', '/topics/road/tools/fine', '/topics/family/tools/inheritance',
   '/topics/housing/tools/rent', '/topics/tax', '/corrections', '/me', '/login', '/ai', '/blog/whatsapp', '/ma/dahir/1-11-91/art_41'];
 

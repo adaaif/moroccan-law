@@ -19,10 +19,11 @@ export function useRefTitles(slug: string): Record<string, Named | undefined> {
 export const here = () => (typeof window === 'undefined' ? '' : window.location.href);
 export const origin = () => (typeof window === 'undefined' ? '' : window.location.origin);
 
-/** Text to WhatsApp, as the reader's own message (no tracking, no name). */
-export function whatsapp(text: string) {
+/** Text to WhatsApp, as the reader's own message (no tracking, no name). `signed: false` for a message that already
+ *  ends with its own address (a tool's whose phone app sends the same bytes). */
+export function whatsapp(text: string, signed = true) {
   noteUse('share');
-  window.open(`https://wa.me/?text=${encodeURIComponent(`${text}\n\n${signature(i18n.language)}`)}`, '_blank', 'noopener');
+  window.open(`https://wa.me/?text=${encodeURIComponent(signed ? `${text}\n\n${signature(i18n.language)}` : text)}`, '_blank', 'noopener');
 }
 
 /** A calendar file of all-day events, made on the phone and saved by it («أضفها إلى التقويم», F7). */

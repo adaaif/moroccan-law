@@ -7,6 +7,9 @@
   title: {ar: 'الحد الأدنى للأجر عن ساعة الشغل (غير الفلاحة)', fr: 'Salaire minimum horaire (hors agriculture)'}
   unit: {ar: درهم للساعة, fr: DH de l’heure}
   rows:
+    # Decree 2.14.343 (BO 6272, p. 5716): the rows a work accident from 22 January 2015 (law 18.12) needs first.
+    - {from: '2014-07-01', values: {hour: 12.85}, cites: [/ma/decret/2-14-343/art_1]}
+    - {from: '2015-07-01', values: {hour: 13.46}, cites: [/ma/decret/2-14-343/art_2]}
     - {from: '2019-07-01', values: {hour: 14.13}, cites: [/ma/decret/2-19-424/art_1]}
     - {from: '2020-07-01', values: {hour: 14.81}, cites: [/ma/decret/2-19-424/art_2]}
     - {from: '2022-09-01', values: {hour: 15.55}, cites: [/ma/decret/2-22-606/art_1],
@@ -20,6 +23,8 @@
   title: {ar: 'الحد الأدنى للأجر عن يوم الشغل (الفلاحة)', fr: 'Salaire minimum journalier (agriculture)'}
   unit: {ar: درهم لليوم, fr: DH la journée}
   rows:
+    - {from: '2014-07-01', values: {day: 66.56}, cites: [/ma/decret/2-14-343/art_1]}
+    - {from: '2015-07-01', values: {day: 69.73}, cites: [/ma/decret/2-14-343/art_2]}
     - {from: '2019-07-01', values: {day: 73.22}, cites: [/ma/decret/2-19-424/art_1]}
     - {from: '2020-07-01', values: {day: 76.70}, cites: [/ma/decret/2-19-424/art_2]}
     - {from: '2022-09-01', values: {day: 84.37}, cites: [/ma/decret/2-22-606/art_2]}
@@ -72,3 +77,64 @@
   title: {ar: 'أجر العاملة أو العامل المنزلي', fr: 'Salaire du travailleur domestique'}
   rows:
     - {from: '2018-10-02', values: {share_of_smig: 60, hours_week: 48}, cites: [/ma/loi/19-12/art_19, /ma/loi/19-12/art_13]}
+
+# The figures of a work accident's compensation (law 18.12, in force for the accidents from 22 January 2015, its art.
+# 195), each read on its Bulletin page. Art. 196 keeps the texts taken under the dahir of 1927 until the law's own are
+# published: decree 2.10.319's tariff, order 129.75 on funeral costs. Searched in the Bulletin to BO 7551: no later
+# order on the yearly wage or the increase than those of 2019, no later tariff than 2.10.319.
+
+- key: accident_wage
+  open: true
+  title: {ar: 'الأجرة السنوية المتخذة أساسا لاحتساب إيرادات حوادث الشغل', fr: 'Salaire annuel servant de base aux rentes d’accident du travail'}
+  unit: {ar: درهم في السنة, fr: dirhams par an}
+  rows:
+    # `minimum`: the lowest yearly wage an annuity is computed on, for a rate of 10 % or more or a death (the order's
+    # art. 1); the wage counts whole up to `whole`, for a third between `whole` and `third`, for an eighth above (its
+    # art. 2, under arts 105 and 106 of the law). Order 4373.14 (BO 6328, pp. 512-513) prints the 2015 minimum
+    # «30796,48» and the second threshold once «536.258.73»: the same figures.
+    - {from: '2014-07-01', values: {minimum: 29400.80, whole: 127680.65, third: 510722.60},
+       cites: [/ma/arrete/4373-14/art_1, /ma/arrete/4373-14/art_2, /ma/loi/18-12/art_105, /ma/loi/18-12/art_106]}
+    - {from: '2015-07-01', values: {minimum: 30796.48, whole: 134064.68, third: 536258.73},
+       cites: [/ma/arrete/4373-14/art_1, /ma/arrete/4373-14/art_2, /ma/loi/18-12/art_105, /ma/loi/18-12/art_106]}
+    # Order 2663.19 (BO 6828, p. 10486).
+    - {from: '2019-07-01', values: {minimum: 32329.44, whole: 140767.91, third: 563071.64},
+       cites: [/ma/texte/2019/2663-19/art_1, /ma/texte/2019/2663-19/art_2, /ma/loi/18-12/art_105, /ma/loi/18-12/art_106]}
+    - {from: '2020-07-01', values: {minimum: 33885.28, whole: 147524.77, third: 590099.08},
+       cites: [/ma/texte/2019/2663-19/art_1, /ma/texte/2019/2663-19/art_2, /ma/loi/18-12/art_105, /ma/loi/18-12/art_106]}
+
+- key: accident_help
+  open: true
+  title: {ar: 'الزيادة في الإيراد للاستعانة بشخص آخر', fr: 'Majoration de rente pour l’assistance d’une tierce personne'}
+  unit: {ar: درهم في السنة, fr: dirhams par an}
+  rows:
+    # A total incapacity that obliges the victim to another person's help (law 18.12, art. 86): the annuity rises by
+    # `share` percent of itself, never by less than `minimum` a year. Order 3059.12 (BO 6092, p. 5446) prints
+    # «28.005.12»; order 4372.14 (BO 6328, p. 512) and order 2662.19 (BO 6828, p. 10485, taken under art. 86) follow it.
+    - {from: '2012-07-01', values: {share: 40, minimum: 28005.12}, cites: [/ma/arrete/3059-12/art_1, /ma/loi/18-12/art_86]}
+    - {from: '2014-07-01', values: {share: 40, minimum: 29400.80}, cites: [/ma/decision/2014/4372-14/art_1, /ma/loi/18-12/art_86]}
+    - {from: '2015-07-01', values: {share: 40, minimum: 30796.48}, cites: [/ma/decision/2014/4372-14/art_1, /ma/loi/18-12/art_86]}
+    - {from: '2019-07-01', values: {share: 40, minimum: 32329.44}, cites: [/ma/arrete/2662-19/art_1, /ma/loi/18-12/art_86]}
+    - {from: '2020-07-01', values: {share: 40, minimum: 33885.28}, cites: [/ma/arrete/2662-19/art_1, /ma/loi/18-12/art_86]}
+
+- key: accident_funeral
+  open: true
+  title: {ar: 'مصاريف الجنازة في حادثة شغل مميتة', fr: 'Frais funéraires en cas d’accident du travail mortel'}
+  unit: {ar: درهم, fr: dirhams}
+  rows:
+    # Order 129.75 (BO 3258, 9 April 1975, p. 1033) set the most an employer or insurer bears (`ceiling: 1`); order
+    # 2609.15 (BO 6447, 14 March 2016, p. 1333), taken under the law's art. 40, sets the costs at 5,000 (`ceiling: 0`)
+    # and repeals it; the body's carriage is paid at the commune's or the licensed carrier's tariff (its art. 2).
+    - {from: '1975-04-09', values: {amount: 750, ceiling: 1}, cites: [/ma/arrete/129-75/art_1, /ma/loi/18-12/art_196]}
+    - {from: '2016-03-14', values: {amount: 5000, ceiling: 0}, cites: [/ma/arrete/2609-15/art_1, /ma/arrete/2609-15/art_2, /ma/loi/18-12/art_40]}
+
+- key: accident_tariff
+  open: true
+  title: {ar: 'تعريفة تأسيس الإيرادات: ثمن الإيراد العمري ذي درهم واحد', fr: 'Barème de constitution des rentes : prix d’un dirham de rente viagère'}
+  unit: {ar: درهم لكل درهم من الإيراد السنوي, fr: dirhams par dirham de rente annuelle}
+  rows:
+    # Decree 2.10.319 (BO 5896, 2 December 2010): its art. 2 applies its tables to the accidents after its publication.
+    # Table 1 (p. 5138), for a victim with a permanent incapacity and a dead victim's ascendants, read twice on the
+    # page; the law prices a capital by it (art. 83) and the National Fund's capital (art. 42).
+    - {from: '2010-12-03', table: annuity_tariff.json,
+       cites: [/ma/decret/2-10-319/art_1, /ma/decret/2-10-319/art_2, /ma/decret/2-10-319/annex, /ma/loi/18-12/art_83,
+               /ma/loi/18-12/art_42, /ma/loi/18-12/art_196]}

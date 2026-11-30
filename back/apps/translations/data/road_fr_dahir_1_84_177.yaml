@@ -1,0 +1,113 @@
+# /ma/dahir/1-84-177's French as the French Bulletin no. 3753 (3 Oct 1984) printed it, pages 388-391, read against the
+# page images on 29 Nov 2026: `bodies` for the articles Tesseract mixed with the text beside them (the end of the dahir on
+# the Rabat urban community, in the left column of p. 388) or read with many slips; `fixes` for the rest, and the
+# headings of chapters and sections read into the article before them. The French of 1984 is the version of 1984's: beside
+# the articles law 70.24 rewrote in 2026 the site says it is older than the Arabic.
+text: /ma/dahir/1-84-177
+language: fr
+bodies:
+  1: |
+    Nonobstant toutes dispositions législatives contraires, sont indemnisés, dans les limites et suivant les bases et la procédure fixées par le présent dahir portant loi et les textes pris pour son application, les dommages corporels causés à des tiers par un véhicule terrestre à moteur soumis à l'obligation d'assurance, dans les conditions prévues au dahir n° 1-69-100 du 8 chaabane 1389 (20 octobre 1969) relatif à l'assurance obligatoire des véhicules sur route.
+  2: |
+    L'indemnisation comporte le remboursement des frais du transport de la victime et, le cas échéant, de la personne qui l'accompagne, ainsi que des frais médicaux, chirurgicaux, pharmaceutiques et d'hospitalisation et des dépenses nécessitées par le recours à des appareils de prothèse ou d'orthopédie et par la rééducation de la victime.
+    Le remboursement des frais et dépenses visés à l'alinéa ci-dessus est effectué, sur justifications, compte tenu des tarifs réglementés s'il en existe et, à défaut, par application des prix normalement pratiqués.
+  3: |
+    Outre le remboursement des frais et dépenses prévu à l'article 2 ci-dessus, l'indemnisation due à la victime compense :
+    a) en cas d'incapacité temporaire de travail : la perte du salaire ou des gains professionnels qui en résulte, compte tenu de la part de responsabilité imputable à l'auteur de l'accident ou au civilement responsable.
+    b) en cas d'incapacité physique permanente : la perte du salaire ou des gains professionnels qui en résulte pour la victime ainsi que les dommages causés à son intégrité physique et, le cas échéant, les préjudices suivants : recours à une tierce personne, changement total de profession, conséquences défavorables de carrière, interruption définitive ou quasi définitive de scolarité, préjudice esthétique et pretium doloris, le tout dans les conditions prévues aux articles 5 à 10 inclus du présent dahir portant loi.
+  9: |
+    L'indemnité principale est obtenue en multipliant le capital de référence de la victime par le taux d'incapacité de cette dernière et en prenant en considération la part de responsabilité imputable à l'auteur de l'accident ou au civilement responsable.
+  10: |
+    A l'indemnité principale, déterminée telle que prévue à l'article 9 ci-dessus, s'ajoutent, le cas échéant, des indemnités complémentaires déterminées en multipliant, suivant le cas, par les taux ci-après soit le montant du salaire ou des gains professionnels minimums figurant au tableau prévu à l'article 5 ci-dessus, soit le capital de référence de la victime, en prenant, dans tous les cas, en considération la part de responsabilité imputable à l'auteur de l'accident ou au civilement responsable :
+    a) Incapacité physique permanente obligeant la victime à avoir recours, d'une manière permanente, à une tierce personne pour accomplir les actes ordinaires de la vie : 50% du capital de référence correspondant à l'âge de la victime et au montant du salaire ou des gains professionnels minimums, figurant au tableau prévu à l'article 5 ci-dessus ;
+    b) Pretium doloris assez important, important ou très important : respectivement 5%, 7% ou 10% du capital de référence correspondant à l'âge de la victime et au montant minimum visé au a) ci-dessus ;
+    c) Préjudice esthétique assez important, important ou très important entraînant une défectuosité physique :
+    — n'ayant pas eu de conséquences défavorables sur la carrière de la victime : respectivement 5%, 10% et 15% du capital de référence de la victime,
+    — ayant eu des conséquences défavorables sur la carrière de la victime : respectivement 25%, 30% et 35% du capital de référence de la victime, cette dernière indemnité n'étant pas cumulable avec celle prévue au d) ci-dessous sauf lorsque le dommage a entraîné pour la victime une incapacité physique permanente égale ou inférieure à 10% ;
+    d) Incapacité physique permanente entraînant pour la victime un changement total de profession ou des conséquences défavorables de carrière :
+    — mise anticipée à la retraite ........ 20%
+    — perte de l'aptitude à l'avancement ........ 15%
+    — perte de travaux supplémentaires professionnels et autres conséquences sur la carrière ........ 10%,
+    du capital de référence de la victime,
+    e) Incapacité physique permanente entraînant pour la victime une interruption de scolarité :
+    — définitive ........ 25%
+    — quasi définitive ........ 15%,
+    du capital de référence de la victime.
+  11: |
+    L'indemnisation due aux ayants droit de la victime pour perte de ressources du fait du décès de cette dernière est répartie entre eux, conformément aux pourcentages suivants appliqués au capital de référence de la victime, et en prenant en considération la part de responsabilité imputable à l'auteur de l'accident ou au civilement responsable :
+    1° Le conjoint ........ 25%
+    (En cas de pluralité de veuves ce taux est ramené à ........ 20% pour chacune d'elles, sans, toutefois, que le montant global des indemnités allouées à l'ensemble des veuves puisse dépasser .... 40%).
+    2° Descendants (pour chacun d'eux)
+    a) jusqu'à la cinquième année incluse ........ 25%
+    b) de la 6e à la 10e année incluse ........ 20%
+    c) de la 11e à la 16e année incluse ........ 15%
+    d) de 17 ans et plus ........ 10%
+    e) descendant atteint d'une infirmité physique ou mentale le mettant dans l'impossibilité de subvenir à ses besoins ........ 30% (sans considération de l'âge).
+    3° Ascendants (père et mère) ........ 10%, chacun.
+    4° Autres ayants droit envers lesquels la victime était tenue à une obligation alimentaire ........ 10%, chacun.
+    5° Personnes aux besoins desquelles la victime subvenait sans être liée envers elles par une obligation alimentaire ........ 15%, pour l'ensemble.
+    Cette indemnisation, qui ne s'impute pas sur le capital de référence de la victime, est répartie, par parts égales, entre les intéressés qui en font la demande en justifiant de leur qualité de bénéficiaire.
+  19: |
+    Dans les 60 jours suivant la réception des documents justificatifs visés à l'article précédent, l'entreprise d'assurances doit notifier au demandeur, par lettre recommandée avec accusé de réception ou par voie extrajudiciaire, le montant de l'indemnisation qu'elle propose conformément aux dispositions du présent dahir portant loi. Le délai précité peut être, le cas échéant, augmenté pour permettre la contre-expertise ou, en cas de désaccord, l'expertise judiciaire. Tout défaut de réponse dans le délai imparti est considéré comme un refus d'indemnisation.
+    Le demandeur doit faire connaître à l'entreprise d'assurances dans les 30 jours de la réception de la lettre précitée, son accord ou son refus notifié par lettre recommandée avec accusé de réception ou par voie extrajudiciaire.
+    En cas d'accord, l'entreprise d'assurances doit, dans les 30 jours suivant la réception de la lettre du demandeur, lui verser l'indemnisation due. Cette indemnisation est définitive sous réserve des dispositions prévues à l'article 20 ci-après.
+  23: |
+    Sont prescrites toutes demandes d'indemnisation non formulées par la victime ou ses ayants droit, auprès de l'entreprise d'assurances concernée, dans le délai de 5 ans suivant, selon le cas, soit la date du rapport d'expertise constatant la consolidation des blessures de la victime, soit la date du décès de la victime.
+    Sont prescrites toutes actions en dommages et intérêts non intentées devant le tribunal compétent dans un délai de 3 ans suivant la date de la lettre de refus d'indemnisation de l'entreprise d'assurances ou de la lettre de rejet, par la victime ou ses ayants droit, de la proposition d'indemnisation faite par l'entreprise d'assurances.
+  24: |
+    Sont prescrites toutes demandes en révision d'indemnisation non formulées auprès de l'entreprise d'assurances concernée, dans le délai d'un an suivant la date du rapport d'expert constatant l'aggravation des dommages corporels subis par la victime.
+    Sont prescrites toutes actions en révision d'indemnisation non intentées devant le tribunal compétent dans un délai d'un an suivant la date de la lettre de refus d'indemnisation de l'entreprise d'assurances, ou de la lettre de rejet, par la victime ou ses ayants droit, de la proposition d'indemnisation faite par ladite entreprise.
+  25: |
+    Un exemplaire de tout procès-verbal relatif à un accident corporel de la circulation doit être transmis par les officiers ou les agents de la police judiciaire ayant constaté l'accident, à l'entreprise d'assurances concernée, sous pli recommandé, dans les 10 jours de sa date de clôture. Un exemplaire dudit procès-verbal est également remis ou adressé au civilement responsable, à la victime ou à ses ayants droit, sur leur demande.
+fixes:
+  - {arts: [4], wrong: "qu'elles -ont subie", right: "qu'elles ont subie"}
+  - {arts: [4], wrong: 'dans les limites suivantes', right: 'dans les limites suivantes :'}
+  - {arts: [4], wrong: '(en ._ cas de pluralité', right: '(en cas de pluralité'}
+  - {arts: [4], wrong: 'ascendants et ° descendants', right: 'ascendants et descendants'}
+  - {arts: [4], wrong: "\nIndemnisation de la victime", right: ''}       # the heading of chapter III's section 1 (p. 389)
+  - {arts: [5], wrong: 'éléments suivants', right: 'éléments suivants :'}
+  - {arts: [5], wrong: 'dans Le tableau', right: 'dans le tableau'}
+  - {arts: [5], wrong: 'médecinexpert. par référence', right: 'médecin-expert, par référence'}
+  - {arts: [5], wrong: 'incapacilés »', right: 'incapacités »'}
+  - {arts: [5], wrong: "(1/5 du montant du salaire où des gain:\nprofestionnels", right: '(1/5 du montant du salaire ou des gains professionnels'}
+  - {arts: [5], wrong: 'civilement responsable. ‘', right: 'civilement responsable.'}
+  - {arts: [7], wrong: "\n389", right: ''}                               # the page's folio
+  - {arts: [8], wrong: 'du 1‘ ou 29 cyele', right: 'du 1er ou 2e cycle'}
+  - {arts: [8], wrong: 'du 3° cycle', right: 'du 3e cycle'}
+  - {arts: [12], wrong: 'Lorscue', right: 'Lorsque'}
+  - {arts: [12], wrong: '1°, 2°, 3v et 4° de l’articie 11 ci-dessus dépasse de capital', right: '1°, 2°, 3° et 4° de l’article 11 ci-dessus dépasse le capital'}
+  - {arts: [12], wrong: "chacun d'eux. ‘", right: "chacun d'eux."}
+  - {arts: [13], wrong: "aux 'ayants.droit", right: 'aux ayants droit'}
+  - {arts: [14], wrong: "\nMoODALITÉ DE VERSEMENT DES INDEMNITÉS", right: ''}      # chapter IV's heading
+  - {arts: [15], wrong: 'il ect versé sous forme de rente .:', right: 'il est versé sous forme de rente :'}
+  - {arts: [15], wrong: "\nmur\n", right: "\n"}
+  - {arts: [15], wrong: 'atteintes 1 d’une', right: 'atteintes d’une'}
+  - {arts: [15], wrong: 'est capitalisée', right: 'est capitalisé'}
+  - {arts: [15], wrong: "ins tituée. par", right: 'instituée par'}
+  - {arts: [15], wrong: 'sous forme de capital,', right: 'sous forme de capital.'}
+  - {arts: [16], wrong: 'précitée. .', right: 'précitée.'}
+  - {arts: [16], wrong: 'pär application', right: 'par application'}
+  - {arts: [16], wrong: "d'allocation de ‘retraite", right: "d'allocation de retraite"}
+  - {arts: [16], wrong: '1397 {4 octobre 1977)', right: '1397 (4 octobre 1977)'}
+  - {arts: [17], wrong: 'variation dé la', right: 'variation de la'}
+  - {arts: [17], wrong: "l'assurance automobile,", right: "l'assurance automobile."}
+  - {arts: [18], wrong: "ses blessures :\nconstatée", right: 'ses blessures constatée'}
+  - {arts: [18], wrong: 'recommandée . avec accusé de réception ou motifiée', right: 'recommandée avec accusé de réception ou notifiée'}
+  - {arts: [18], wrong: 'à savoir', right: 'à savoir :'}
+  - {arts: [18], wrong: 'les dommage: subis', right: 'les dommages subis'}
+  - {arts: [18], wrong: 'évaluer el verser', right: 'évaluer et verser'}
+  - {arts: [18], wrong: 'garantie automobile, Toutefois', right: "garantie automobile.\nToutefois"}
+  - {arts: [18], wrong: 'de Ia demande', right: 'de la demande'}
+  - {arts: [18], wrong: 'ses avants droit', right: 'ses ayants droit'}
+  - {arts: [18], wrong: 'demänder', right: 'demander'}
+  - {arts: [18], wrong: 'd’assuranc:s', right: 'd’assurances'}
+  - {arts: [20], wrong: "Les dipositions de l'article 19 ci-dessus sont applicables à la demande d'une indemnisation complémentaire.\nen Cas", right: "Les dispositions de l'article 19 ci-dessus sont applicables à la demande d'une indemnisation complémentaire en cas"}
+  - {arts: [21], wrong: "d'assurances. de tout ou, partie", right: "d'assurances de tout ou partie"}
+  - {arts: [21], wrong: 'due -cenformément aux: dispositions - du présent dahir portänf loi', right: 'due conformément aux dispositions du présent dahir portant loi'}
+  - {arts: [22], wrong: 'ou Sur une réclamation du bénéficiaire, L', right: "ou sur une réclamation du bénéficiaire.\nL"}
+  - {arts: [22], wrong: "\n: 391", right: ''}
+  - {arts: [26], wrong: 'chapitres V,-VII et VIII, sont asplicables aux indemnités. dues', right: 'chapitres V, VII et VIII, sont applicables aux indemnités dues'}
+  - {arts: [26], wrong: 'droit.', right: 'droit :'}
+  - {arts: [26], wrong: 'le Fcnds de garantie', right: 'le Fonds de garantie'}
+  - {arts: [26], wrong: 'causés-par', right: 'causés par'}
+  - {arts: [28], wrong: "du l'’ décembre 1984, Elles", right: 'du 1er décembre 1984. Elles'}

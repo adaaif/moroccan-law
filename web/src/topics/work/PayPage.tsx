@@ -26,8 +26,9 @@ export default function PayPage({ slug }: { slug: string }) {
   const [s, set] = useToolState({ d: todayIso(), s: fromProfile as string, h: '44', w: '3800', y: '6', o: '0', k: 'day', m: '24', u: '0' }, ['s']);
   const [peek, setPeek] = useState<string | null>(null);
   const sector = s.s as Sector;
-  // A day before the first minimum wage the site holds is counted on that first row, and said (PX22).
-  const start = useRateStart(slug, 'smig');
+  // A day before the first minimum wage the site holds is counted on that first row, and said (PX22). The minimum wage
+  // goes back to July 2014 (a work accident's floors), the contributions to January 2015: the later of the two.
+  const start = [useRateStart(slug, 'smig'), useRateStart(slug, 'cnss')].filter(Boolean).sort().reverse()[0];
   const on = start && s.d < start ? start : s.d;
   const smig = useRateOn(slug, 'smig', on);
   const smag = useRateOn(slug, 'smag', on);

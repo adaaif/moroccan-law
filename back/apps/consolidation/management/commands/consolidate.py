@@ -5,14 +5,21 @@ changes, mentions, versions and open doubts, and keeps a person's resolved ones.
 one issue's texts (its `links` step). It rewrites every text's links, so it runs only on the database named:
 
     consolidate --yes-on <database name>
+
+`--text` runs the same for one amending text and the texts it changes, nothing else: after its reading was mended or
+the reader learnt a wording it had missed (law 70.24's articles named by ordinals past ten, on dahir 1.84.177).
+
+    consolidate --yes-on <database name> --text /ma/loi/70-24
 """
 import json
 from datetime import UTC, datetime
 
 from django.conf import settings
-from django.core.management.base import BaseCommand
+from django.core.management.base import BaseCommand, CommandError
 
 from apps.consolidation.services import engine
+from apps.corpus.models import Text
+from apps.corpus.services.addresses import split_path
 from apps.sources.services import coverage
 from config import confirm
 
@@ -22,9 +29,18 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         confirm.add_argument(parser)
+        parser.add_argument('--text', default='', help='one amending text, by its address (/ma/loi/70-24)')
 
-    def handle(self, *args, yes_on='', **opts):
+    def handle(self, *args, yes_on='', text='', **opts):
         confirm.confirm(yes_on, what='consolidate (every text\'s links)')
+        if text:
+            found = Text.objects.filter(akn_uri=split_path(text.strip('/'))[0]).first()
+            if found is None:
+                raise CommandError(f'{text}: no such text')
+            stats = engine.run([found], log=self.stdout.write)
+            for k, v in sorted(stats.items()):
+                self.stdout.write(f'{k:>22}  {v}')
+            return
         stats = {**{f'address_{k}': v for k, v in engine.readdress().items()}, **engine.run(log=self.stdout.write)}
         led = dict(coverage.refresh().items())
         stats['coverage_issues'] = len(led)

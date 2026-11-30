@@ -49,15 +49,17 @@ def pytest_collection_modifyitems(items):
 @pytest.fixture(scope='session', autouse=True)
 def own_corpus_dir(tmp_path_factory):
     """The suite's own corpus folder. CORPUS_DIR, and every folder worked out from it when the settings were read
-    (the places' databases, the open data, the sitemaps; the ledger and the kept lists live under it), point into a
-    temporary folder for the whole session, and so do the readers' uploads: no test reads or writes the real data/ (a
-    test that forgot to point it elsewhere once wrote there), and the suite runs on a machine with no data/ at all. A
-    test that needs a file writes its own, there or under tmp_path."""
+    (the places' databases, the open data, the sitemaps, the phone app's updates; the ledger and the kept lists live
+    under it), point into a temporary folder for the whole session, and so do the readers' uploads and the notes'
+    folders (apps.notes): no test reads or writes the real data/ or a real note (a test that forgot to point it
+    elsewhere once wrote there), and the suite runs on a machine with no data/ at all. A test that needs a file writes
+    its own, there or under tmp_path."""
     from django.test import override_settings
 
     root = tmp_path_factory.mktemp('corpus')
     with override_settings(CORPUS_DIR=root, UPLOADS_DIR=root / 'uploads', GEOIP_DIR=str(root / 'geo'),
-                           OPEN_DATA_DIR=str(root / 'open'), SITEMAPS_DIR=str(root / 'seo' / 'sitemaps')):
+                           OPEN_DATA_DIR=str(root / 'open'), SITEMAPS_DIR=str(root / 'seo' / 'sitemaps'),
+                           APP_UPDATES_ROOT=root / 'app' / 'updates', NOTES_ROOT=root / 'notes'):
         yield root
 
 

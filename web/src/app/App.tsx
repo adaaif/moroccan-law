@@ -154,7 +154,7 @@ export default function App() {
           <Route path="/open-source" element={<OpenSourcePage />} />
           <Route path="/blog" element={<BlogIndex />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
-          {['/discussion/*', '/talk/*', '/questions', '/people/:username', '/rules', '/privacy', '/review', '/letters/stop'].map((path) => (
+          {['/discussion/*', '/talk/*', '/questions', '/people/:username', '/rules', '/privacy', '/review', '/letters/stop', '/app'].map((path) => (
             <Route key={path} path={path} element={<Discussion />} />
           ))}
           <Route path="/budget" element={<BudgetIndex />} />

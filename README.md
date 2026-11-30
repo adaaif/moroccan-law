@@ -161,6 +161,9 @@ The site links its own source in its footer (`SOURCE_URL`). If you run a changed
   names beside accusations. It stays in a private evaluation set.
 - **One search tuning set.** Its questions were collected from the web without a record of where each came from, and
   rewording them would change what it measures, so it is kept out rather than published.
+- **The calculators.** Since 29 November 2026 the calculators (the inheritance calculator and its phone app, the
+  accident-compensation simulator) are developed outside this repository; the calculator in this repository's history,
+  engine 2.0, is no longer corrected.
 - **Operations.** The one-off run scripts (but `back/scripts/health/` and `back/scripts/shelf/`, kept as a record of
   how two topics' texts were loaded from Adala), the backup copy and the real server's names and addresses. `deploy/`
   holds the same files as templates.

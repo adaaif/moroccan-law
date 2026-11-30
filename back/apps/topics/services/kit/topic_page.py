@@ -28,7 +28,7 @@ def hub(slug: str) -> dict | None:
     available = {f'{kind}/{key}' for kind in KINDS for key, item in content[kind].items() if shown(item)}
 
     def keep(entries):
-        return [e for e in entries or [] if (reachable(e['to'], available) if e.get('to') else shown(e))]
+        return [with_law(e) for e in entries or [] if (reachable(e['to'], available) if e.get('to') else shown(e))]
     changes = [{'key': key, 'title': r.get('title'), **_reform_line(r)} for key, r in content['reform'].items()
                if key != 'reform' and shown(r)]
     tools = keep(h.get('tools'))
@@ -44,8 +44,8 @@ def hub(slug: str) -> dict | None:
     # The beliefs the law contradicts (D3 of the consumer plan), each a short card leading to the page that answers it.
     beliefs = [b for b in h.get('beliefs') or [] if reachable(b['to'], available)]
     # A door may open a tool straight away (the tax's salary door): reachable once that tool is shown.
-    doors = [e for e in h.get('events') or [] if reachable(e['to'], available | {f'tools/{t["key"]}' for t in tools})
-             or (not e.get('to') and shown(e))]
+    doors = [with_law(e) for e in h.get('events') or []
+             if reachable(e['to'], available | {f'tools/{t["key"]}' for t in tools}) or (not e.get('to') and shown(e))]
     return {'events': doors, 'tools': tools, 'urgent': urgent and band(content, urgent), 'learn': learn,
             'beliefs': beliefs, 'doors_title': h.get('doors_title'), 'next': upcoming(content), 'last': latest(content),
             'reform': page(slug, 'reform', 'reform') and _reform_line(content['reform'].get('reform')),
@@ -55,6 +55,16 @@ def hub(slug: str) -> dict | None:
             # How the topic draws its doors' numbers (`tag`: a price tag, the consumer's) and the stages its doors stand in
             # (the consumer-receipt review): passed as written; a stage names doors by their keys.
             'marks': h.get('marks'), 'stages': h.get('stages')}
+
+
+def with_law(entry: dict) -> dict:
+    """A door or tool that needs a part, with what the server knows of that part's law (`law`: {asOf, changed}, or None
+    when it holds no law.json for it): the part's screens say the law moved while `changed` is set. Read from the
+    parts' files, never the database (apps/topics/services/parts.py). Any other entry as it is."""
+    if not entry.get('part'):
+        return entry
+    from apps.topics.services import parts
+    return {**entry, 'law': parts.law(entry['part'])}
 
 
 def band(content: dict, urgent: dict) -> dict:

@@ -86,3 +86,65 @@ test('a new version drops what the old one kept', async () => {
   await done;
   assert.equal(sw.stores.has('law-0-pages'), false);
 });
+
+/** A GET of the API as the page's code makes it. */
+async function get(sw: ReturnType<typeof worker>, path: string): Promise<Response | null> {
+  let answered: Promise<Response> | null = null;
+  sw.listeners.fetch({
+    request: { url: `${ORIGIN}${path}`, method: 'GET', mode: 'cors' },
+    respondWith: (p: Promise<Response>) => { answered = p; },
+  });
+  const res = answered ? await (answered as Promise<Response>).catch(() => null) : null;
+  await new Promise((done) => setTimeout(done, 5));        // the copy is put after the answer
+  return res;
+}
+
+// Book 6 of the family code as a window of its text answers (HR22 of «Inheritance, the one»): the text's facts and its
+// articles, as /api/corpus/at/<text>/art_N/?window=… sends them.
+const CODE = '/ma/loi/70-03';
+const WINDOW = {
+  id: 32725, akn_uri: '/akn/ma/act/loi/70-03', path: CODE, type: 'law', type_label: 'Law', number: '70-03', number_as_printed: '70.03',
+  title: 'القانون رقم 70.03 بمثابة مدونة الأسرة', name: { ar: 'مدونة الأسرة', fr: 'Code de la famille' }, in_corpus: true,
+  issue: { edition: 'general_ar', key: '5184', number: 5184 }, version: { consolidation: 'adala' },
+  articles: [
+    { eid: 'art_344', label: 'المادة 344', path: `${CODE}/art_344`, heading_path: ['الكتاب السادس: الميراث', 'القسم الرابع: أصحاب الفروض'],
+      body: 'وارث الثمن واحد:\nالزوجة إذا كان للزوج فرع وارث.', page: 88 },
+    { eid: 'art_345', label: 'المادة 345', path: `${CODE}/art_345`, heading_path: [], body: 'ب'.repeat(500), page: 88 },
+  ],
+};
+
+test('an article\'s preview is answered from a kept window of its text when the network fails, as the server says it', async () => {
+  let online = true;
+  const sw = worker((url) => {
+    if (!online) throw new TypeError('Failed to fetch');
+    return new Response(JSON.stringify(url.includes('/api/corpus/at/') ? WINDOW : {}), { status: 200, headers: { 'Content-Type': 'application/json' } });
+  });
+  assert.ok(await get(sw, `/api/corpus/at${CODE}/art_321/?window=80`));
+  assert.ok(kept(sw).includes(`${ORIGIN}/api/corpus/at${CODE}/art_321/?window=80`), 'the window is kept');
+  online = false;
+  const res = await get(sw, `/api/corpus/preview/?path=${encodeURIComponent(`${CODE}/art_344`)}`);
+  assert.ok(res, 'answered offline');
+  assert.deepEqual(await res!.json(), {
+    text: { id: 32725, akn_uri: '/akn/ma/act/loi/70-03', path: CODE, type: 'law', type_label: 'Law', number: '70-03', number_as_printed: '70.03',
+            title: 'القانون رقم 70.03 بمثابة مدونة الأسرة', name: { ar: 'مدونة الأسرة', fr: 'Code de la famille' }, in_corpus: true },
+    label: 'المادة 344', path: `${CODE}/art_344`, heading_path: ['الكتاب السادس: الميراث', 'القسم الرابع: أصحاب الفروض'],
+    excerpt: 'وارث الثمن واحد:\nالزوجة إذا كان للزوج فرع وارث.', issue: '5184', consolidation: 'adala', page: null,
+  });
+  // A long article is cut where the server cuts it.
+  const long = await (await get(sw, `/api/corpus/preview/?path=${encodeURIComponent(`${CODE}/art_345`)}`))!.json();
+  assert.equal(long.excerpt, `${'ب'.repeat(420)}…`);
+  // An article no kept window holds fails as the network does; a preview is never kept itself.
+  assert.equal(await get(sw, `/api/corpus/preview/?path=${encodeURIComponent(`${CODE}/art_49`)}`), null);
+  assert.ok(!kept(sw).some((k) => k.includes('/api/corpus/preview/')), 'no preview kept');
+});
+
+test('a window kept for another day does not answer today\'s preview', async () => {
+  let online = true;
+  const sw = worker(() => {
+    if (!online) throw new TypeError('Failed to fetch');
+    return new Response(JSON.stringify(WINDOW), { status: 200, headers: { 'Content-Type': 'application/json' } });
+  });
+  await get(sw, `/api/corpus/at${CODE}/art_321/?window=80&on=2010-01-01`);
+  online = false;
+  assert.equal(await get(sw, `/api/corpus/preview/?path=${encodeURIComponent(`${CODE}/art_344`)}`), null);
+});

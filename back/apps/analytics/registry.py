@@ -47,7 +47,7 @@ EXPIRES = '2027-05-16'
 #   talk      /discussion, /talk, /questions, /people/<username>, /explain
 #   account   /me, /saved, /account, /login, /register, /forgot, /reset, /connect, /auth/google, /letters/stop, and the
 #             reviewers' desks (/review, /topics/<slug>/review)
-#   page      /about, /data, /rules, /privacy, /corrections, /check, /ai
+#   page      /about, /data, /rules, /privacy, /corrections, /check, /ai, /app
 #   embed     /embed/… (an article in another site's frame)
 #   other     an address the app does not know
 KINDS = ('home', 'law', 'article', 'issue', 'library', 'budget', 'search', 'topic', 'journey', 'tool', 'blog', 'post',
@@ -154,8 +154,9 @@ class Measure:
 # A host as a browser's URL gives it (punycode for the others), lowercased.
 HOST = r'^[a-z0-9-]+(\.[a-z0-9-]+)+$'
 # How a reader came to a visit's first page, or to an address that leads nowhere. The browser may say it; else the
-# door reads it from `ref` (services/sources.py).
-SOURCE = Choice('direct', 'search', 'assistant', 'social', 'site')
+# door reads it from `ref` (services/sources.py). 'app': a link the phone app «الإرث المغربي» opened, which carries
+# `ref=irth-app` (18 Nov 2026, AP18 of the review «Inheritance, in the pocket»: how many readers the app sends to the law).
+SOURCE = Choice('direct', 'search', 'assistant', 'social', 'site', 'app')
 
 MEASURES = {
     'page.shown': Measure(

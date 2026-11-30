@@ -69,7 +69,7 @@ try {
   const home = statSync(path.join(DIST, 'home.html.gz')).size;
   const pages = [path.join(DIST, 'topics'), path.join(DIST, 'blog')].flatMap(landing);
   const largest = Math.max(...pages.map((f) => statSync(f).size));
-  // The largest are whole pages, not a first screen: the road's compensation table, the blog's maps (69 KB, 7 Nov 2026).
+  // The largest are whole pages, not a first screen: the blog's maps (69 KB, 7 Nov 2026).
   rows.push(['The home, drawn (gzip)', home, 50 * 1024], [`Largest of ${pages.length} landing pages`, largest, 72 * 1024]);
 } catch { /* no prerender in this build */ }
 const fr = readdirSync(path.join(DIST, 'assets')).filter((f) => /^fr-.*\.js$/.test(f));
@@ -83,11 +83,13 @@ console.log(`     French words load apart:     ${fr.length ? fr.map((f) => kb(gz
 if (!fr.length) over++;
 
 // No text under 14 px (1f9ec52, 18 Oct 2026; restored by P2 of the polish review after 1dfc089 had lowered the bottom
-// bar to 12.5 px): a class that sets a smaller size fails here, in any file of src/.
+// bar to 12.5 px): a class that sets a smaller size fails here, in any file of src/, a part's in the slot among them
+// (src/parts/<name> may be a link to the part's folder: it is followed).
 const SRC = path.resolve(import.meta.dirname, '../src');
 const small = /\btext-xs\b|\btext-\[(?:[0-9]|1[0-3])(?:\.\d+)?px\]|\btext-\[0?\.(?:[0-7]\d*|8[0-6]\d*)rem\]/;
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
-  e.isDirectory() ? walk(path.join(dir, e.name)) : /\.(tsx?|css)$/.test(e.name) ? [path.join(dir, e.name)] : []);
+  e.isDirectory() || (e.isSymbolicLink() && statSync(path.join(dir, e.name)).isDirectory()) ? walk(path.join(dir, e.name))
+    : /\.(tsx?|css)$/.test(e.name) ? [path.join(dir, e.name)] : []);
 const tiny = walk(SRC).flatMap((file) => readFileSync(file, 'utf8').split('\n')
   .map((line, i) => (small.test(line) ? `${path.relative(SRC, file)}:${i + 1}` : null)).filter(Boolean));
 console.log(`${tiny.length ? 'OVER' : 'ok  '} Text under 14 px              ${tiny.length ? tiny.slice(0, 8).join(', ') : 'none'}`);

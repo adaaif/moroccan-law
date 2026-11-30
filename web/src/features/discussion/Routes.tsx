@@ -11,10 +11,12 @@ const ReviewPage = lazy(() => import('./ReviewPage'));
 const RulesPage = lazy(() => import('./RulesPage'));
 const PrivacyPage = lazy(() => import('./PrivacyPage'));
 const LettersStopPage = lazy(() => import('./LettersStopPage'));
+const PhoneAppPage = lazy(() => import('@/features/phone/PhoneAppPage'));
 
 /** The discussion's pages behind one entry in the app's routes: the app's first load carries one import, not eight.
  *  /talk, /talk/<topic>, /talk/<topic>/<post>, /discussion/<article address>, /questions, /people/:username, /rules,
- *  /privacy, /review, /letters/stop. */
+ *  /privacy, /review, /letters/stop. And /app, the phone app's page (18 Nov 2026), beside /privacy, which it leads to:
+ *  a route of its own cost the first load 69 bytes it did not have. */
 export default function DiscussionRoutes() {
   const { pathname } = useLocation();
   if (pathname.startsWith('/discussion/')) return <DiscussionPage />;
@@ -26,5 +28,6 @@ export default function DiscussionRoutes() {
   if (pathname === '/review') return <ReviewPage />;
   if (pathname === '/privacy') return <PrivacyPage />;
   if (pathname === '/letters/stop') return <LettersStopPage />;
+  if (pathname === '/app') return <PhoneAppPage />;
   return <RulesPage />;
 }

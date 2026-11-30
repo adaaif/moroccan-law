@@ -1,0 +1,56 @@
+# What official pages say about a judgment's account, as cases a counting machine must answer the same way. The Ministry
+# of Justice's circulars are kept with their SHA-256 under data/sources/justice/ (MANIFEST.tsv, SHA256SUMS), fetched with a
+# plain request from its portal Adala on 30 November 2026 (the folder «مناشير ودوريات / المادة المدنية», every year from
+# 1959 to 2026, and «إصدارات الوزارة / دلائل وتقارير»: no guide to enforcement is published there); Bank Al-Maghrib's page
+# the same day. No official page found works legal interest out on a sum, nor a wage's seizable share, nor a bailiff's
+# collection fee: what they give is the rate, a rule, or a fixed fee.
+read_on: '2026-11-30'
+
+witnesses:
+  - key: mediator_report_2023
+    file: null
+    page: {issue: 7364 bis, page: 10246}
+    sha256: null
+    what: The Mediator's annual report for 2023, printed in the Bulletin of 27 December 2024 (read on the page image)
+    says: >-
+      «إنما رتب فقط فوائد حسب السعر القانوني المعمول به في المعاملات المدنية والتجارية، قدرت في 6 % طبقا للظهير المؤرخ
+      في 16 يونيو 1950 بشأن تحديد مقدار الفوائد القانونية والاتفاقية في الشؤون المدنية والتجارية»
+  - key: bailiffs_tariff_2015
+    file: circular_2015_bailiffs_tariff.pdf
+    sha256: 480ac0793d9e2d9c2c4e3d42d771239214fb20892d72ada5ea31adb8efefae1a
+    what: Circular of the Minister of Justice of 23 March 2015 (ق م س 37 س 2) on the bailiffs' tariff
+    says: >-
+      Bailiffs keep to joint order 4306.14; the travel allowance is counted once when the persons served share a domicile;
+      «فإن مجموع التعويض المستحق عن هذا التنقل هو 3 دراهم على أساس أن الذهاب والإياب يحتسب مرة واحدة فقط» for one
+      kilometre there and one back; bailiffs acting for a party with legal aid collect their fees when the costs are
+      liquidated.
+  - key: pension_seizure_2007
+    file: circular_2007_pension_seizure.pdf
+    sha256: df0b9d112ac637ada8e7f37e3dc76f00840e2e10f93b661331aa0ab41c9d5b60
+    what: Circular of the Minister of Justice of 12 February 2007 (52 س 2) on judgments seizing pensions
+    says: >-
+      A judgment seizing a CMR pension names the debt's kind, the CMR as garnishee, the pensioner's identity, and «عدم
+      تجاوز الاقتطاع من المعاش النسبة المحددة قانونا»; no seizure in the hands of the Treasurer General for a pension.
+  - key: garnishment_2003
+    file: circular_2003_garnishment.pdf
+    sha256: 7da8594daf6f88ce6f2c71663f8c814fac69ea346d7d33de1d65e7caaeb66d87
+    what: Circular of the Minister of Justice of 3 June 2003 on garnishment and its validation (under the 1974 civil procedure)
+    says: The steps of a garnishment; no figure.
+  - key: seizure_procedure_2006
+    file: circular_2006_seizure_procedure.pdf
+    sha256: 676c9ed6964dcbc8d5cd8127365f5fff8b1d872afe3348739f6dac27e0d0214a
+    what: Circular of the Minister of Justice of 12 June 2006 (33 س 2) on seizures
+    says: A seizure goes no further than the debt; no figure.
+  - key: bank_al_maghrib_ceiling
+    file: bkam_2026-11-30_conventional_ceiling.html
+    sha256: 5c8fa521566e9752474398c30e752c1598473398a65386e02b9105228be39b58
+    what: Bank Al-Maghrib, «Taux maximum des intérêts conventionnels»
+    says: The ceiling for credit institutions from 1 April 2026 to 31 March 2027 is 13,21 % (13,36 % the year before). It states no legal rate.
+
+cases:
+  - {key: legal_rate_today, witness: mediator_report_2023, figure: witness, rate: 6, on: '2024-12-27',
+     says: 'The legal rate in civil and commercial matters is 6 %, by the dahir of 16 June 1950.'}
+  - {key: travel_one_kilometre, witness: bailiffs_tariff_2015, figure: witness, km: 1, fee: 3,
+     says: 'One kilometre from the court there and one back: 3 DH in all.'}
+  - {key: ceiling_2026, witness: bank_al_maghrib_ceiling, figure: witness, rate: 13.21, from: '2026-04-01', to: '2027-03-31',
+     says: 'Named only: the highest agreed rate of credit institutions; a judgment''s legal interest never uses it.'}

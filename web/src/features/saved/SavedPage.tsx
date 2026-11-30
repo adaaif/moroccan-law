@@ -1,21 +1,30 @@
+import { lazy, Suspense, type ComponentType } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { AR, longDate, paragraphs } from '@/features/corpus/format';
-import { forgetArticle, forgetFamily, useFamilies, useSaved, type SavedFamily } from '@/shared/services/saved';
+import { forgetArticle, useFamilies, useSaved, type SavedFamily } from '@/shared/services/saved';
 import { usePageTitle } from '@/shared/services/title';
 import { Button, EmptyState, Page } from '@/shared/components/ui';
 import { EmptyArt } from '@/shared/components/EmptyArt';
 import { dayIn } from '@/shared/services/today';
 import '@/shared/locales/pages';
-import { useT as useInheritanceT } from '@/topics/family/inheritance/strings';
 
-/** /saved, «محفوظاتي»: the articles kept on this device, whole, readable without a connection (row 14), and the
- *  families kept from the inheritance calculator (IR16 of the inheritance review), each opening the calculator on it. */
+/** What the parts in the slot list here: each part's `saved.tsx` (topics/kit/part.ts), the cases a tool of theirs kept
+ *  on this device, loaded once the device keeps some. Found by a glob of its own: this page never reads a descriptor.
+ *  Each is given the cases its part kept (their `kind` is the part's folder name) and those kept before a case said its
+ *  part; a part whose list is then empty is not drawn. */
+const SECTIONS = Object.entries(import.meta.glob<{ default: ComponentType<{ families: SavedFamily[] }> }>('../../parts/*/saved.tsx'))
+  .map(([file, load]) => ({ name: file.split('/')[3], Section: lazy(load) }));
+const theirs = (families: SavedFamily[], name: string) => families.filter((f) => !f.kind || f.kind === name);
+
+/** /saved, «محفوظاتي»: the articles kept on this device, whole, readable without a connection (row 14), and the cases
+ *  a part's tool kept here, each opening that tool on it. A case kept by a part not in the slot is not listed. */
 export default function SavedPage() {
   const { t, i18n } = useTranslation();
   usePageTitle([t('pages:saved.title')]);
   const saved = useSaved();
-  const families = useFamilies();
+  const kept = useFamilies();
+  const families = SECTIONS.length ? kept : [];
   return (
     <Page width="reading" className="gap-6">
       <header className="flex flex-col gap-2">
@@ -53,37 +62,10 @@ export default function SavedPage() {
           <Button variant="primary" to="/codes">{t('pages:saved.first')}</Button>
         </EmptyState>
       )}
-      {families.length ? <Families families={families} /> : null}
+      {SECTIONS.map(({ name, Section }) => {
+        const own = theirs(families, name);
+        return own.length ? <Suspense key={name} fallback={null}><Section families={own} /></Suspense> : null;
+      })}
     </Page>
-  );
-}
-
-/** The families kept from the inheritance calculator: each a link that opens the calculator on it (the family is its
- *  code, after «#», which never leaves the device), the day it was kept, and a way to forget it. */
-function Families({ families }: { families: SavedFamily[] }) {
-  const { t, i18n } = useInheritanceT();
-  return (
-    <section aria-labelledby="saved-families" className="flex flex-col gap-3">
-      <header className="flex flex-col gap-1">
-        <h2 id="saved-families" className="m-0 text-h3 font-semibold">{t('ask.saved.title')}</h2>
-        <p className="m-0 max-w-[60ch] text-meta text-ink-soft">{t('ask.saved.lead')}</p>
-      </header>
-      <ul className="m-0 flex list-none flex-col gap-4 p-0">
-        {families.map((f) => (
-          <li key={f.code} className="rounded-control border border-rule bg-sheet px-5 py-4 sm:px-7">
-            <h3 className="m-0 text-lead font-semibold">
-              <Link to={`/topics/family/tools/inheritance#${f.code}`} dir="auto" className="text-ink no-underline hover:text-stamp">{f.name}</Link>
-            </h3>
-            <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-meta text-ink-soft">
-              <span>{t('ask.saved.on', { date: longDate(dayIn(new Date(f.savedAt)), i18n.language) })}</span>
-              <button type="button" onClick={() => void forgetFamily(f.code)} aria-label={t('ask.keep.forgetNamed', { name: f.name })}
-                      className="h-11 text-stamp hover:text-stamp-deep">
-                {t('ask.saved.forget')}
-              </button>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </section>
   );
 }

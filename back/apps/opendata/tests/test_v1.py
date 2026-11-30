@@ -128,13 +128,15 @@ def test_a_run_of_articles_holds_their_words_and_says_where_to_read_on(api, made
     assert get(api, '/api/v1/articles/ma/loi/65-99/art_49?count=1&french=1', key).json()['articles'][0]['french'] is None
 
 
-def test_the_assistants_tools_answer_as_they_did(made):
-    """The words are given to the versioned API alone: an assistant reads them in read_articles' text."""
+def test_the_assistants_tool_gives_the_run_the_api_gives(made):
+    """One run, two doors: read_articles' data is what the versioned API answers, the words in it as in its text
+    (since 19 Nov 2026: a client may show its model the data alone)."""
     from apps.mcp.services import law
     text, data, served = law.read_articles('/ma/loi/65-99', start='51', count=1)
     assert ART_51_NOW in text and served == 1
     assert set(data) == {'law', 'version', 'on', 'published_in', 'note', 'articles', 'range', 'total', 'next'}
-    assert set(data['articles'][0]) == {'id', 'label', 'url', 'status', 'changes'}
+    assert data['articles'][0]['text'] == ART_51_NOW and 'french' not in data['articles'][0]
+    assert data == law.articles('/ma/loi/65-99', start='51', count=1)[0]
 
 
 def test_search_gives_the_sites_results_and_keeps_nothing_of_what_was_asked(api, made):

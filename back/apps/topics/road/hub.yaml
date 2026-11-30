@@ -302,14 +302,23 @@ tools:
     title: {ar: شحال بقا ليا من نقطة؟, fr: 'Combien de points me reste-t-il ?'}
     lead: {ar: 'الرصيد، الجدول، وكيفاش كترجع النقط', fr: 'Le solde, le barème, et comment les points reviennent'}
     for: [probation, driver, two-wheels, pro]
+  # The whole account of the dahir 1.84.177: an injury and a death, for an accident before 29 January 2026 (the 1984
+  # text) and from that day (law 70.24, art. 7). Its words are the forms people type for both; a group's `means` is the
+  # law's own phrase for its words (the dahir's «ذوي المصاب» for the death's).
   - key: compensation
+    part: accident        # a part, built from a folder kept outside this repository (web/src/parts/README.md)
     icon: hurt
-    words: [شحال التعويض, التعويض عن العجز, جدول التعويض, barème indemnisation]
-    means: الرأسمال المعتمد
-    tool: true            # kept back until a lawyer has reviewed its cases (Q5 of the road plan)
+    words: [حاسبة التعويض عن حوادث السير, حساب التعويض عن حادثة سير, حساب تعويض حادثة السير, تعويض حادثة السير, التعويض عن حادثة سير, شحال التعويض, التعويض عن العجز, جدول التعويض, تعويض الوفاة فحادثة سير, تعويض ذوي الحقوق فحادثة سير, تعويض ذوي المصاب, calcul indemnisation accident, indemnisation accident de la circulation, indemnisation décès accident, barème indemnisation]
+    means:
+      الرأسمال المعتمد: [شحال التعويض, التعويض عن العجز, جدول التعويض, barème indemnisation]
+      ذوي المصاب: [تعويض الوفاة فحادثة سير, تعويض ذوي الحقوق فحادثة سير, تعويض ذوي المصاب, indemnisation décès accident]
+    # The articles it computes with: each one's page leads here where the part is installed, as an article leads to
+    # every item that cites it.
+    cites: [/ma/dahir/1-84-177/art_3, /ma/dahir/1-84-177/art_4, /ma/dahir/1-84-177/art_5, /ma/dahir/1-84-177/art_9, /ma/dahir/1-84-177/art_10, /ma/dahir/1-84-177/art_11, /ma/dahir/1-84-177/art_12, /ma/dahir/1-84-177/art_13, /ma/dahir/1-84-177/art_15, /ma/loi/70-24/art_5, /ma/loi/70-24/annex]
+    tool: true            # no `open`: shown once a lawyer and a judge have read its cases and a reviewer checked it
     listed: false         # reached from the victim's journey (A9 of the road-signposted review)
-    title: {ar: التعويض عن العجز الدائم, fr: 'L’indemnité d’incapacité permanente'}
-    lead: {ar: 'الرأسمال فالجدول الجديد، ضرب نسبة العجز اللي حددها الطبيب', fr: 'Le capital du nouveau barème, multiplié par le taux fixé par le médecin'}
+    title: {ar: حاسبة التعويض عن حوادث السير, fr: 'Calculer l’indemnisation d’un accident de la circulation'}
+    lead: {ar: 'الحساب كامل، فالجرح ولا فالوفاة، للحوادث قبل 29 يناير 2026 ومن بعدها: كل سطر بمادتو', fr: 'Le calcul complet, pour une blessure ou un décès, pour les accidents d’avant et d’après le 29 janvier 2026 : chaque ligne avec son article'}
     for: [injured]
   - key: scenes
     icon: scenes

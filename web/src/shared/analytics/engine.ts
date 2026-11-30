@@ -2,6 +2,7 @@ import { onCLS, onINP, onLCP, onTTFB } from 'web-vitals';
 import { forgetDay, keepDay, lastDay, refused, staffDevice } from '@/shared/analytics/device';
 import { MOST_BYTES, MOST_EVENTS, type MeasureEvent, type MeasureName, type Props } from '@/shared/analytics/measures';
 import type { Noted } from '@/shared/analytics/note';
+import { unmarked } from '@/shared/analytics/mark';
 import { endpointOf, frameAt, hostOf, kindOf } from '@/shared/analytics/paths';
 import { fit, fitPath } from '@/shared/analytics/rules';
 import { backOf, freshOf } from '@/shared/analytics/visit';
@@ -101,6 +102,9 @@ export function start(hand: (take: (noted: Noted) => void) => void): void {
   // The first page of this load starts a visit when the reader came from another site or from nowhere, not by
   // reloading it or by the back and forward buttons.
   const arrived = (!loaded || loaded.type === 'navigate' || loaded.type === 'prerender') && from !== window.location.hostname;
+  // A link the phone app opened: its mark is in the navigation's own address, which main.tsx's taking it off the bar
+  // leaves as it was. The visit it starts says so (source 'app'); nothing else of it is kept.
+  const fromApp = loaded ? unmarked(loaded.name) !== null : false;
 
   // ── page.shown: each page the app shows, by its path (a tool's inputs in the query are the same page) ─────────────
   let last = '';
@@ -127,6 +131,7 @@ export function start(hand: (take: (noted: Noted) => void) => void): void {
         keepDay(today);
       }
       if (props.entry && starts && from) props.ref = from;
+      if (props.entry && starts && fromApp) props.source = 'app';
     }
     push(event('page.shown', path, props));
   };

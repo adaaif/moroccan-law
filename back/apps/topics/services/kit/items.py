@@ -56,6 +56,11 @@ def articles(paths: set[str]) -> dict[str, dict]:
 
 
 def shown(item: dict) -> bool:
+    """Whether a reader may see an item: once checked, or `open` before a check, or while drafts show. An item that
+    needs a part (`part: <name>`, a door whose tool is built from a folder kept outside this repository) never shows
+    where that part is not installed (PARTS), whatever the rest says."""
+    if item.get('part') and item['part'] not in settings.PARTS:
+        return False
     return bool(item.get('checked') or item.get('open')) or settings.SHOW_DRAFTS     # `open`: before a check, saying so
 
 

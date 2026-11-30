@@ -34,6 +34,10 @@
     "stop": "Arrêter",
     "picture": "Image à partager",
     "remind": "Me le rappeler",
+    "more": "Un de plus : {{name}}",
+    "less": "Un de moins : {{name}}",
+    "moreBy": "{{n}} de plus : {{name}}",
+    "lessBy": "{{n}} de moins : {{name}}",
     "site": "قانون · 3adala.com"
   },
   "after": "Ensuite",

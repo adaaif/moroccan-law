@@ -47,13 +47,24 @@ failed=
 # What the archive must have left out, said again: a commit whose .gitattributes lost a line fails here.
 for private in CLAUDE.md HANDOFF.md back/CLAUDE.md web/CLAUDE.md back/scripts_run_queue.sh \
     deploy/pull-backup.sh deploy/private back/apps/discussion/checkset back/apps/search/goldset/road.json \
-    back/apps/analytics/data/past_counts.json .github/dependabot.yml \
-    tools/publish/private-words.txt .gitattributes; do
+    back/apps/analytics/data/past_counts.json back/apps/notes/pages .github/dependabot.yml \
+    tools/publish/private-words.txt .gitattributes mobile; do
   if [ -e "$target/$private" ]; then echo "export: $private is in the tree" >&2; failed=1; fi
 done
 if compgen -G "$target/back/apps/quality/data/pages_reread_*" >/dev/null; then
   echo "export: the pages read again are in the tree" >&2; failed=1
 fi
+# The slot for parts (web/src/parts/README.md) holds its README alone: a part is kept outside this repository.
+while IFS= read -r entry; do
+  echo "export: $entry is in the tree" >&2; failed=1
+done < <(cd "$target" && find web/src/parts -mindepth 1 -maxdepth 1 ! -name README.md 2>/dev/null)
+# The calculators (the inheritance calculator and its phone app, the accident-compensation simulator) are developed
+# outside this repository since 29 Nov 2026: no file of theirs comes back into the tree.
+for calculator in "$target"/web/src/topics/family/inheritance "$target"/web/src/topics/road/{Compensation,Capital}* \
+    "$target"/web/src/topics/road/rules/compensation.* "$target"/web/tests/second "$target"/web/tests/inheritance* \
+    "$target"/web/e2e/inheritance*; do
+  if [ -e "$calculator" ]; then echo "export: ${calculator#"$target"/} is in the tree" >&2; failed=1; fi
+done
 
 python3 "$here/scan.py" --list --root "$target" "$target" || failed=1
 

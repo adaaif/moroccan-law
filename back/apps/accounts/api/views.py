@@ -42,10 +42,13 @@ class RegisterView(JsonOnly, APIView):
         # And whether assistants read the site without an account (MCP_AUTH): /connect and /ai say so.
         # And Google's client id ('' while it is off): the sign-in and sign-up pages offer «المتابعة بحساب Google».
         # And whether the conversation holds its first hundred posts: a phone's bar gives it a place then (C2).
+        # And where the phone app is, once it is somewhere: /app and the calculator's line (apps/seo/services/phone_app.py).
         from apps.discussion.services import counters
+        from apps.seo.services import phone_app
         return Response({'open': settings.REGISTRATION_OPEN, 'discussion': settings.DISCUSSION_OPEN,
                          'talk_alive': settings.DISCUSSION_OPEN and counters.alive(),
-                         'mcp_open': settings.MCP_AUTH != 'required', 'google': google.client_id()})
+                         'mcp_open': settings.MCP_AUTH != 'required', 'google': google.client_id(),
+                         'app': phone_app.links()})
 
     def post(self, request):
         if not settings.REGISTRATION_OPEN:

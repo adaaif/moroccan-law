@@ -3,7 +3,7 @@ import i18n from '@/shared/locales/i18n';
 import ar from './locales/ar.json';
 import fr from './locales/fr.json';
 
-/** The road module's words (its tools: the fine, the points, the compensation), loaded with its code. */
+/** The road module's words (its tools: the fine, the points, the scenes), loaded with its code. */
 export const NS = 'road';
 if (!i18n.hasResourceBundle('ar', NS)) {
   i18n.addResourceBundle('ar', NS, ar);

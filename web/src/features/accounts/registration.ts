@@ -2,11 +2,16 @@ import { useQuery } from '@tanstack/react-query';
 import { api } from '@/shared/services/api';
 import { useSession } from '@/shared/stores/session';
 
+/** Where the phone app «الإرث المغربي» is, once it is somewhere (back/apps/seo/services/phone_app.py `links`): the
+ *  testers' group, the two stores, the App Store's number for Safari's banner, and the site's calculator the app counts
+ *  as, while the server shows it. Only what is set is said. */
+export type AppLinks = { testers?: string; play?: string; ios?: string; ios_id?: string; calculator?: string };
+
 /** Whether sign-up is open (closed on 27 Oct 2026: REGISTRATION_OPEN), and writing in the discussion
  *  (DISCUSSION_OPEN): the shell asks once a visit, so it offers no door that leads to a refusal (N17 of
  *  the read-and-trusted review). */
 export function useRegistration() {
-  return useQuery({ queryKey: ['registration'], queryFn: () => api<{ open: boolean; discussion: boolean; talk_alive?: boolean; mcp_open?: boolean; google?: string }>('/auth/register/'),
+  return useQuery({ queryKey: ['registration'], queryFn: () => api<{ open: boolean; discussion: boolean; talk_alive?: boolean; mcp_open?: boolean; google?: string; app?: AppLinks }>('/auth/register/'),
                     staleTime: 30 * 60_000 });
 }
 

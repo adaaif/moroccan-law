@@ -1,0 +1,82 @@
+# What official pages say about counting court fees, as cases a counting machine must answer the same way. Every file
+# is kept with its SHA-256 under data/sources/justice/ (MANIFEST.tsv, SHA256SUMS), fetched with a plain request from
+# the Ministry of Justice's portal Adala on 30 November 2026. None of them works a fee out in figures from an amount:
+# what they give is a rule, or a fixed fee as it stood on their day. The ministry's guide itself («دليل مساطر تحديد
+# وتصفية الرسوم والصوائر القضائية بكتابة الضبط», which circular 10 س 2/4 of 4 April 2025 put in force) is not on Adala
+# (searched by its title and by «الرسوم القضائية», «الرسم القضائي», «المصاريف القضائية», «تصفية الرسوم»); the courts'
+# portal mahakim.ma did not answer this machine (no HTTP response); justice.gov.ma's home links no page on fees.
+read_on: '2026-11-30'
+
+witnesses:
+  - key: guide_activation
+    file: circular_2026-03_guide_activation.pdf
+    sha256: 12e0c4d6f35ae02354449fbb16641ae1466b945637702140b08774b51470d3ac
+    what: Circular 10 س 2/4 of 4 April 2025 putting the guide in force
+    says: >-
+      «ومن أجل تجاوز الصعوبات التي تشوب عمليات تحديد وتصفية الرسوم والصوائر القضائية بمحاكم المملكة، سواء على مستوى
+      الاختلافات المسجلة في طريقة احتساب هذه الرسوم أو على مستوى تعدد التأويلات بخصوص بعض الصيغ الواردة بمنطوق
+      المقررات القضائية فيما يتعلق بتصفية الرسوم والصوائر القضائية» — the guide is the ministry's own; it is not
+      published.
+  - key: several_persons
+    file: circular_2026-03_article_5.pdf
+    sha256: 5f6c5f31dff03e71b6a6023c9a82f8572f48e49ad34cc9b60a413100185149e0
+    what: Circular 14 س 2/4 of 7 July 2025 on article 5 of the tariff
+    says: >-
+      «فإني أهيب بكم العمل على تطبيق تعريفة الرسم القضائي بالنسبة للطلبات المقدمة لفائدة عدة أشخاص في مقال يتضمن
+      طلبات ذات موضوع موحد، كما لو أنه قدم من طرف شخص واحد.»
+  - key: cross_appeal
+    file: circular_appeals_fees.pdf
+    sha256: 708ff2f9a21c0bfb83fce48378f87a33b5a7b12f07a8de7d811a2f952f96ab16
+    what: Circular 09/354 م م م of 19 November 2009 on fees for appeals
+    says: >-
+      Original appeals: articles 24 and 25 plus 10 % (final judgment, even joined to an interlocutory one; opposition in
+      rent or payment-order matters), and on the sentences pronounced when the appeal only seeks annulment. Cross
+      appeals (art. 35, and art. 135 of the civil procedure): «يفرض الرسم القضائي على الفرق بين المبالغ المحكوم بها
+      والمبالغ المطالب بها بصلب المقالات والاستئنافات الفرعية، في حين يستخلص الرسم القضائي عن المبلغ المطلوب، في
+      حالة عدم التنصيص أو خصم المبالغ المحكوم بها بالطلب»، without the 10 %.
+  - key: notification
+    file: circular_notification_fees.pdf
+    sha256: 9e20092d96e3cdb7a1f413e00706afa1c186e50147db18132bbc10a721e7f862
+    what: Circular 479 (1985) on notifying final judgments
+    says: A request to notify a final, enforceable judgment to the party condemned pays 20 DH (art. 54, second item).
+  - key: cassation_1997
+    file: circular_cassation_review_deposits.pdf
+    sha256: 5b7cc38a08b4938f1839fc640207ea91285aea6ce307129858e5f6c6f441b0d0
+    what: Circular 4/10722 of 5 September 1997 on the 1997-1998 finance law
+    says: >-
+      From 1 July 1997 a petition in cassation in civil matters pays a fixed 1,500 DH (art. 33 as 14.97 art. 16 wrote it;
+      the 1998-1999 finance law brought it to 750 DH).
+  - key: cassation_stats_1998
+    file: circular_cassation_fees_stats.pdf
+    sha256: 2fba9fde14fb83fc2354454fa45ad8f21008c38696b0752ca59bd4258deaebcb
+    what: Circular 4/7111 of 23 June 1998 asking courts for the cassation fees collected from 1 July 1997
+    says: No figure of a fee; it confirms art. 33 is the cassation fee's article.
+  - key: legal_aid_maintenance
+    file: circular_legal_aid_maintenance.pdf
+    sha256: 5d5f8a3c16f8a5a55d7dfc86ba75577fd09da5e59f973c5044b772543b5374fb
+    what: Circular 320 of 31 August 1966 on legal aid in maintenance claims
+    says: Before the tariff of 1984, maintenance claimants were to get legal aid quickly; today art. 2 (ك) exempts them.
+
+# The cases: what the witnesses fix in figures or in a rule. `fee` is the court fee of the tariff only (the pleading fee
+# of art. 65 is a fee of its own, never added here). `figure`: witness (the circular prints it), bulletin (the
+# Bulletin's page), computed (worked out here from the witness's rule and art. 24's scale: the witness prints no figure).
+cases:
+  - {key: notification_of_final_judgment, on: '2026-11-30', act: notification, fee: 20, figure: witness,
+     witness: notification, cites: [/ma/code/court-fees/art_54]}
+  - {key: cassation_1997, on: '1997-07-01', act: cassation, fee: 1500, figure: witness, witness: cassation_1997, cites: [/ma/code/court-fees/art_33]}
+  - {key: cassation_today, on: '2026-11-30', act: cassation, fee: 750, figure: bulletin, witness: cassation_1997,
+     note: 'the circular''s figure is 1997''s; today''s is 12.98 art. 19 (BO 4627 p. 2816)', cites: [/ma/code/court-fees/art_33]}
+  - {key: several_plaintiffs_one_subject, on: '2026-11-30', act: claim_fixed_amount,
+     claim: {plaintiffs: 3, amounts: [10000, 10000, 10000], one_subject: true}, fee: 600, figure: computed,
+     rule: 'one fee on the total, as if one person filed: 1 % × 30,000 + 300 = 600 DH (three fees of 10,000 DH would be 3 × 250 = 750 DH)',
+     witness: several_persons, cites: [/ma/code/court-fees/art_5, /ma/code/court-fees/art_23, /ma/code/court-fees/art_24]}
+  - {key: cross_appeal_difference, on: '2026-11-30', act: counterclaim,
+     claim: {awarded: 40000, asked_in_cross_appeal: 60000}, base: 20000, fee: 500, figure: computed,
+     rule: 'on the difference, 20,000 DH: 2.5 % = 500 DH, without the 10 % (art. 35)',
+     witness: cross_appeal, cites: [/ma/code/court-fees/art_35, /ma/code/court-fees/art_24]}
+  - {key: cross_appeal_no_deduction, on: '2026-11-30', act: counterclaim,
+     claim: {asked_in_cross_appeal: 60000, deduction_stated: false}, base: 60000, fee: 900, figure: computed,
+     rule: 'no deduction stated: on all it asks, 60,000 DH: 1 % + 300 = 900 DH',
+     witness: cross_appeal, cites: [/ma/code/court-fees/art_35, /ma/code/court-fees/art_24]}
+  - {key: original_appeal_final_judgment, on: '2026-11-30', act: appeal_final, claim: {asked_on_appeal: 60000}, fee: 990, figure: computed,
+     rule: '(1 % × 60,000 + 300) × 1.10 = 990 DH', witness: cross_appeal, cites: [/ma/code/court-fees/art_32, /ma/code/court-fees/art_24]}

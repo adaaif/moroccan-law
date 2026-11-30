@@ -429,7 +429,7 @@
     "lead": "Ce qui nous parvient quand vous utilisez 3adala, où cela reste, qui le voit, quand c’est effacé, et comment le récupérer ou l’effacer : ce que l’article 5 de la loi 09.08 impose à quiconque traite les données des personnes.",
     "plaque": "Vous lisez 3adala et y cherchez sans compte ; nous ne posons dans votre navigateur aucune publicité, et deux cookies au plus, qui ne contiennent qu’un numéro au hasard : « reader » au premier article, pour compter votre lecture du jour, et « reading_pass » si vous passez la vérification après une journée entière de lecture. Ce que vous gardez reste sur votre téléphone. Ce qui nous parvient, nous ne le vendons pas, et cette page dit quand nous l’effaçons.",
     "draft": "Brouillon : cette page attend la relecture d’un avocat marocain, l’autorisation et la déclaration à la CNDP, avant l’ouverture de l’écriture au public.",
-    "changed": "Dernière modification : 15 novembre 2026",
+    "changed": "Dernière modification : 18 novembre 2026",
     "article": "Art. {{n}}",
     "ask": {
       "label": "Que faites-vous sur 3adala ?",
@@ -556,8 +556,8 @@
             "d": "Nous comptons les articles et les pages imprimées que le site donne à chaque navigateur dans la journée, sous un numéro qui change chaque jour et non sous l’adresse, et le compte s’efface après minuit. Pour cela, au premier article que vous lisez, nous déposons dans votre navigateur un cookie, « reader », qui ne contient qu’un numéro au hasard, reste un an et lui donne 3000 articles par jour, plus que n’en a lu aucun lecteur jusqu’ici ; chaque adresse IP a un plafond de dix jours de lecture pour tous les navigateurs qui sont derrière elle ensemble, pour qu’on ne copie pas toute la loi d’un coup. Au-delà, nous vous demandons de revenir demain, ou Cloudflare vérifie que vous êtes une personne (Turnstile) : si c’est le cas, nous plaçons dans votre navigateur un second cookie, « reading_pass », contenant un numéro aléatoire, qui vous donne une journée de lecture à vous et s’efface à minuit."
           },
           "web": {
-            "t": "Les deux journaux du serveur",
-            "d": "Le serveur web écrit votre adresse IP complète avec la page demandée et votre navigateur, sans ce qui suit « ? » dans son adresse, et l’efface après 7 jours : c’est un registre de sécurité. Une requête qu’il refuse ou qui reste sans réponse est écrite entière, avec ce qui suit « ? », dans son journal des erreurs, gardé 14 jours. Le journal de l’application écrit l’adresse de chaque requête, sans IP, et la garde jusqu’à ce qu’il soit plein (il remonte aujourd’hui au 25 octobre 2026)."
+            "t": "Les journaux du serveur",
+            "d": "Le serveur web écrit votre adresse IP complète avec la page demandée et votre navigateur, sans ce qui suit « ? » dans son adresse, et l’efface après 7 jours : c’est un registre de sécurité. Une requête qu’il refuse ou qui reste sans réponse est écrite entière, avec ce qui suit « ? », dans son journal des erreurs, gardé 14 jours. Le journal de l’application écrit l’adresse de chaque requête, sans IP, et la garde jusqu’à ce qu’il soit plein (il remonte aujourd’hui au 25 octobre 2026). Quand nous envoyons une note par un lien (son adresse commence par /notes/), nous écrivons chaque ouverture et chaque téléchargement : votre adresse IP, le pays, l’heure, le navigateur et sa langue, la page d’où vous venez et le repère de votre lien, effacés après 180 jours, pour savoir que la note est arrivée. En lisant ce journal, nous lisons dans votre adresse la ville et l’opérateur, sans les écrire."
           },
           "counted": {
             "t": "Ce que nous comptons",
@@ -706,7 +706,7 @@
       "gpc": "Le signal Global Privacy Control, si votre navigateur l’envoie, fait ce que fait ce bouton sans que vous ayez à le presser."
     },
     "measures": {
-      "page_shown": "Chaque page que le site affiche : son adresse sans ce qui suit « ? », son genre (article, texte, outil…), et si elle s’ouvre depuis l’application installée. À la première page d’une visite : le nom du site d’où vous venez, seul, jamais sa page, qui nous dit son genre (moteur de recherche, assistant d’intelligence artificielle, réseau social, autre site) ; le temps écoulé depuis le dernier jour où ce téléphone a ouvert le site, et si c’est sa première visite du jour, de la semaine ou du mois.",
+      "page_shown": "Chaque page que le site affiche : son adresse sans ce qui suit « ? », son genre (article, texte, outil…), et si elle s’ouvre depuis l’application installée. À la première page d’une visite : le nom du site d’où vous venez, seul, jamais sa page, qui nous dit son genre (moteur de recherche, assistant d’intelligence artificielle, réseau social, autre site), ou, par la marque du lien, que vous venez de l’application « Héritage marocain » ; le temps écoulé depuis le dernier jour où ce téléphone a ouvert le site, et si c’est sa première visite du jour, de la semaine ou du mois.",
       "tool_step": "Chaque étape d’un outil : ouvert, votre première réponse, votre résultat affiché, partagé, une image, un rappel, l’écoute, une scène bien ou mal répondue, une étape d’un parcours, une porte prise depuis la recherche. Chaque ouverture d’un outil porte un numéro au hasard, tiré dans la mémoire de la page et jamais gardé, pour savoir où l’on s’arrête. Jamais ce que vous avez tapé ou choisi.",
       "page_speed": "La vitesse de la première page de chaque chargement : quand sa plus grande partie est apparue, combien elle a bougé en s’affichant, à quelle vitesse elle répond à votre doigt, quand la première réponse du serveur est arrivée ; le genre de réseau tel que le navigateur l’estime (4G, 3G…), et si l’économiseur de données est activé.",
       "app_error": "Une erreur que le site n’a pas rattrapée : son nom (comme TypeError) et sa place dans les fichiers du site. Jamais son texte.",
@@ -757,6 +757,34 @@
         "when": "Quand nous vous envoyons un e-mail.",
         "what": "Votre adresse et le texte du message : votre nom d’utilisateur, parfois un code ou un lien.",
         "why": "Pour que nos e-mails arrivent, et pas dans les indésirables. Nous ne suivons ni leur ouverture ni les clics sur leurs liens."
+      }
+    },
+    "app": {
+      "title": "L’application « Héritage marocain »",
+      "lead": "Le calcul de l’héritage selon le Code de la famille sur le téléphone, fait par 3adala.",
+      "page": "La page de l’application",
+      "answer": "L’application ne recueille rien sur vous : ni compte, ni statistiques, ni publicité, ni traceur. Ce que vous y saisissez reste sur votre téléphone.",
+      "items": {
+        "file": {
+          "t": "Un petit fichier, une fois par jour",
+          "d": "Quand l’application s’ouvre et que le téléphone a Internet, elle demande à 3adala.com un seul petit fichier, une fois par jour au plus, pour savoir si le calcul a été corrigé ou si la loi a changé. La requête ne porte rien sur vous ni sur votre famille ; c’est une requête ordinaire, comme celle de n’importe quelle page : elle passe par Cloudflare, et le journal du serveur web l’écrit avec votre adresse IP et son heure, puis l’efface après 7 jours (plus haut). L’application installée depuis Google Play demande aussi, à son ouverture, si une mise à jour est parue, et la télécharge : une requête semblable, qui ne porte rien sur vous."
+        },
+        "kept": {
+          "t": "Sur votre téléphone",
+          "d": "La famille que vous saisissez, la succession, les familles que vous gardez sous le nom de votre choix et la langue de l’application : dans la mémoire de l’application seule, jusqu’à ce que vous les effaciez ou supprimiez l’application. Rien ne quitte le téléphone sauf un lien, une image ou une feuille que vous choisissez d’envoyer ; la famille y est après « # », qu’aucun serveur ne lit. Si vous signalez un chiffre qui vous semble faux, vous écrivez la lettre dans l’application de messagerie de votre téléphone, avec le lien de la famille, et vous l’envoyez vous-même : l’application, elle, n’envoie rien."
+        },
+        "links": {
+          "t": "Les liens",
+          "d": "L’article, « Après un décès », les choix du calculateur et tout autre lien de l’application ouvrent une page de 3adala dans le navigateur de votre téléphone : là, toute cette page s’applique, comme à n’importe quelle visite. Le lien porte une marque (ref=irth-app) qui nous fait compter la visite comme venue de l’application (« Ce que nous comptons », plus haut), puis elle est retirée de l’adresse."
+        },
+        "stores": {
+          "t": "Les deux magasins",
+          "d": "Ce que Google Play et l’App Store comptent sur l’application, installations, suppressions et pannes, ils le comptent eux-mêmes, selon leurs conditions : cela leur appartient, pas à nous, et nous n’en voyons dans notre compte chez eux que des nombres et des rapports de pannes sans nom."
+        },
+        "testers": {
+          "t": "Le test avant la publication",
+          "d": "Qui rejoint le groupe des testeurs avant la publication de l’application donne son adresse e-mail à Google, chez qui le groupe est tenu ; nous qui l’organisons voyons les adresses de ses membres. Nous supprimons le groupe à la fin du test."
+        }
       }
     },
     "rights": {

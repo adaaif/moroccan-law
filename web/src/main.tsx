@@ -13,6 +13,7 @@ import { measurePageTiming } from '@/shared/services/timing';
 import { watchInstall } from '@/shared/services/install';
 import { moveOldKeys } from '@/shared/services/oldKeys';
 import { hand } from '@/shared/analytics/note';
+import { unmarked } from '@/shared/analytics/mark';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -24,6 +25,12 @@ const queryClient = new QueryClient({
 
 // What this device kept under the project's first name moves to today's names, before anything reads it.
 moveOldKeys();
+
+// A link from the phone app carries its mark (shared/analytics/mark.ts): the measures count it from the navigation's own
+// address, and the address bar loses it here, before the router reads it, with no reload. A page just opened has no
+// history state to keep.
+const plain = unmarked(location.href);
+if (plain) history.replaceState(null, '', plain);
 
 // Android's offer to install, caught as the page loads; the days this phone came (U8).
 watchInstall();

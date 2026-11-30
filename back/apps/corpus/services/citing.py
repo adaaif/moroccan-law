@@ -68,7 +68,8 @@ def citer(text: Text, version: Version | None = None, issues: dict | None = None
         bo = f'الجريدة الرسمية عدد {number} بتاريخ {_day(issue.date)}'
     note = ''
     if compiled:
-        as_of = meta.get('as_of')
+        # A version a person consolidated from an official copy stands from its own first day, not the copy's cover date.
+        as_of = meta.get('as_of') if version.consolidation != 'checked' else None
         day = date.fromisoformat(as_of) if as_of else version.valid_from
         note = f' (نص بعد التعديلات، {COMPILERS[version.consolidation]}، {_day(day)})'
 

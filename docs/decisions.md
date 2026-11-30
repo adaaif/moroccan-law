@@ -19,6 +19,10 @@ How to read a code:
   project's editor checked and a lawyer, or another specialist, has yet to read. Each is read again when one joins.
 - A recommendation answered no is not built and not proposed again.
 
+Since 29 November 2026 the calculators (the inheritance calculator and its phone app, the accident-compensation
+simulator) are developed outside this repository; the calculator in this repository's history, engine 2.0, is no
+longer corrected.
+
 | Tag | Codes | Date | What it was about | What it decided |
 |---|---|---|---|---|
 | the decisions | rows 1–12 | 18 Oct 2026 | The sources, the rights, the data model, search, the use of language models, the pipeline, the roadmap. | All twelve taken, row 8 changed: there is no chat about the law; language models work only inside the pipeline. |

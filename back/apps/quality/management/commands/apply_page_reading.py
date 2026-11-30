@@ -4,6 +4,8 @@ wherever they stand. Each becomes a correction «read against the page's image»
 of the text, and listed in «ما صححناه» at the first article its heading stands over. A correction recorded before is
 already in the text, so running a file again changes nothing (a word put back, «بنص» → «بنص تنظيمي», is put back once).
 `title` and `preamble` list words put right in the title and the visas, as they stand (no correction recorded).
+`heading_paths` gives named articles the divisions they stand in, whole, as printed (no correction recorded either: a
+reload of the text needs the file run again).
 
     apply_page_reading apps/quality/data/family_code_70_03.yaml
 
@@ -147,6 +149,16 @@ class Command(BaseCommand):
                     a.heading_path = heading
                     a.save(update_fields=['heading_path'])
                     changed += 1
+        # The divisions an article stands in, whole, where the copy lost a heading or kept a subsection over its first
+        # article only (law 18.12's three subsections of «إيرادات ذوي الحقوق»): set as printed, like the title below.
+        for fix in spec.get('heading_paths') or []:
+            hit = [a for a in rows if a.number in {str(n) for n in fix['arts']}]
+            for a in hit:
+                if a.heading_path != fix['path']:
+                    a.heading_path = fix['path']
+                    a.save(update_fields=['heading_path'])
+                    changed += 1
+            missing.extend(f'heading path: art. {n}' for n in fix['arts'] if str(n) not in {a.number for a in hit})
         # The title and the preamble (BO 7554, 1 Nov 2026: a minister's name misread in a dahir's title, a visa cut short
         # by the columns): put right as they stand, once; a reload of the text needs the file run again.
         for fix in spec.get('title') or []:

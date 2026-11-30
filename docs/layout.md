@@ -72,6 +72,7 @@ apps/                  one Django app per part of the product; apps/tests/ holds
 | `mcp` | the MCP server that lets assistants read the law |
 | `analytics` | what the site counts about its own use: tasks, never people |
 | `media` | voices and pictures people attach: conversion, metadata removed, signed links |
+| `notes` | pages sent to one reader by a link: unlisted, never indexed, each opening and download logged |
 | `oauth` | the OAuth 2.1 authorization server for the MCP resource |
 | `opendata` | access on request: a request and its answer, an access and its keys with their limits and use, the versioned API (`/api/v1/`), the database's monthly edition and its download |
 | `parliament` | bills as filed and their explanatory memoranda |
@@ -88,7 +89,7 @@ apps/                  one Django app per part of the product; apps/tests/ holds
 - `models.py` and `migrations/`.
 - `services/`: the logic. A view never holds it.
 - `api/`: `urls.py` and `views.py`. A view validates with a serializer, calls a service and answers. A few small
-  apps keep `urls.py` and `views.py` at their root (`blog`, `gate`, `opendata`, `seo`).
+  apps keep `urls.py` and `views.py` at their root (`blog`, `gate`, `notes`, `opendata`, `seo`).
 - `management/commands/`: one command per pipeline step or chore.
 - `tests/`: `test_*.py`, plain pytest functions, most with the `api` fixture. Their names say the behaviour.
 - `data/`: checked-in data files (JSON, YAML) the services read.
@@ -116,7 +117,8 @@ src/main.tsx              the query client, the router, i18n, the stylesheet
 src/entry-server.tsx      the prerender's renderer
 src/app/                  the shell: App (routes), Header, BottomBar, Footer, SearchSheet, InstallOffer
 src/features/<name>/      one folder per feature: its screens, its API calls, its own CSS
-src/topics/               a life topic's own pages: kit/, registry.ts, one folder per topic
+src/topics/               a life topic's own pages: kit/, registry.ts, slot.ts, one folder per topic
+src/parts/                the slot for parts kept outside this repository, empty here (its README.md)
 src/shared/design/        app.css (Tailwind and the design tokens), french.css (the French law's face)
 src/shared/components/    ui.tsx (the kit), Sheet.tsx and dismiss.ts, Field.tsx, buttons.ts, EmptyArt.tsx
 src/shared/services/      api.ts (the one fetch wrapper), saved.ts, motion.ts, today.ts, title.ts, install.ts
@@ -137,8 +139,9 @@ viewer), `corrections`, `discussion`, `explain`, `follows`, `me`, `opendata`, `p
 `situations`, `topics` and `words`.
 
 `src/topics/` holds `kit/` (the parts every topic with a folder uses: journeys, checklists, pages, tools, the hub's
-extras), `registry.ts` (each topic's tools) and one folder per topic: `business`, `consumer`, `digital`, `family`,
-`health`, `housing`, `justice`, `land`, `papers`, `road`, `tax`, `work`.
+extras), `registry.ts` (each topic's tools), `slot.ts` (the parts found in `src/parts/`, whose descriptor is
+`kit/part.ts`) and one folder per topic: `business`, `consumer`, `digital`, `family`, `health`, `housing`, `justice`,
+`land`, `papers`, `road`, `tax`, `work`.
 
 Rules:
 

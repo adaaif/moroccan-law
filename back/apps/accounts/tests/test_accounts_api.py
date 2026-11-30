@@ -30,7 +30,7 @@ def test_register_creates_the_account_and_signs_it_in(api):
 def test_register_refuses_while_sign_up_is_closed_and_says_so(api, settings):
     settings.REGISTRATION_OPEN = False
     settings.DISCUSSION_OPEN = False
-    assert api.get('/api/auth/register/').json() == {'open': False, 'discussion': False, 'talk_alive': False, 'mcp_open': True, 'google': ''}
+    assert api.get('/api/auth/register/').json() == {'open': False, 'discussion': False, 'talk_alive': False, 'mcp_open': True, 'google': '', 'app': {}}
     r = register(api)
     assert r.status_code == 403
     assert codes(r) == {('registration', 'closed')}
@@ -38,7 +38,7 @@ def test_register_refuses_while_sign_up_is_closed_and_says_so(api, settings):
 
 
 def test_register_says_when_sign_up_is_open(api):
-    assert api.get('/api/auth/register/').json() == {'open': True, 'discussion': True, 'talk_alive': False, 'mcp_open': True, 'google': ''}
+    assert api.get('/api/auth/register/').json() == {'open': True, 'discussion': True, 'talk_alive': False, 'mcp_open': True, 'google': '', 'app': {}}
 
 
 def test_asking_what_is_open_is_never_throttled(api, settings):

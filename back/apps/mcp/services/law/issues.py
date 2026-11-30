@@ -59,10 +59,3 @@ def bulletin_text(data: dict) -> str:
             lines.append(f"  … {i['count'] - len(i['texts'])} more: get_bulletin with issue {i['key']} lists them all.")
         lines.append('')
     return '\n'.join(lines).strip()
-
-
-def bulletin_data(data: dict) -> dict:
-    """The structured side without the titles the text already gives (MC15: the words once)."""
-    return {'issues': [{**{k: v for k, v in i.items() if k != 'texts'},
-                        'texts': [{'id': t['id'], 'kind': t['kind'], 'page': t['page']} for t in i['texts']]}
-                       for i in data['issues']]}

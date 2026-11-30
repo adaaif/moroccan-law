@@ -35,6 +35,8 @@ urlpatterns = [
     path('words', words_page),
     path('words/<slug:slug>', words_page),
     path('texts/<int:pk>', text_by_id),
+    # Notes sent to one reader by a link, unlisted (apps.notes).
+    path('notes/', include('apps.notes.urls')),
     # robots.txt, the sitemaps and IndexNow's key (apps.seo).
     path('', include('apps.seo.urls')),
 ]

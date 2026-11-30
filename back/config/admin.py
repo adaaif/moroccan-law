@@ -49,6 +49,7 @@ SECTIONS = [
                                                               'Download']),
     ('mcp', 'Assistants\' shares', []),
     ('analytics', 'What readers do: the counts', []),
+    ('notes', 'Notes sent by a link: who opened them', ['Visit']),
     ('admin', 'The admin\'s own log', []),
 ]
 

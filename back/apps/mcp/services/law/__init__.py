@@ -20,7 +20,7 @@ doors; a `Problem`'s `code` is its refusal there.
 """
 from apps.mcp.services.law.common import (ISSUE_ID, LONG_ARTICLE, OFFICIAL_VERSIONS, STATUS, Problem, address,
                                           site)
-from apps.mcp.services.law.issues import BULLETIN_TEXTS, bulletin, bulletin_data, bulletin_text
+from apps.mcp.services.law.issues import BULLETIN_TEXTS, bulletin, bulletin_text
 from apps.mcp.services.law.references import MAX_REFERENCES, STATES, check_references
 from apps.mcp.services.law.texts import (CITED, MAX_RESULTS, MAX_RUN, OUTLINE_SHOWN, articles, fetch, read_articles,
                                          search)

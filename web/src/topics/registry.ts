@@ -1,5 +1,6 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from 'react';
 import type { Door, Module } from './kit/api';
+import { PARTS } from './slot';
 
 /** One page of a topic whose tools share a chunk. */
 const named = <M,>(load: () => Promise<M>, name: keyof M) =>
@@ -9,7 +10,6 @@ const named = <M,>(load: () => Promise<M>, name: keyof M) =>
  *  stays at its budget. A topic without a module keeps the kit's pages and its hub. */
 export const TOOLS: Record<string, Record<string, LazyExoticComponent<ComponentType<{ slug: string }>>>> = {
   family: {
-    inheritance: lazy(() => import('./family/inheritance/InheritancePage')),
     dates: lazy(() => import('./family/dates/DatesPage')),
     support: lazy(() => import('./family/support/SupportPage')),
   },
@@ -35,7 +35,6 @@ export const TOOLS: Record<string, Record<string, LazyExoticComponent<ComponentT
     speed: lazy(() => import('./road/SpeedPage')),
     now: lazy(() => import('./road/NowPage')),
     points: lazy(() => import('./road/PointsPage')),
-    compensation: lazy(() => import('./road/CompensationPage')),
     scenes: lazy(() => import('./road/ScenesPage')),
     signs: lazy(() => import('./road/SignsPage')),
     practice: lazy(() => import('./road/PracticePage')),
@@ -132,7 +131,7 @@ export const REVIEW_EXTRAS: Record<string, LazyExoticComponent<ComponentType<{ s
  *  anything, and the one component that draws them, loaded with the topic's page. */
 export const INSTRUMENTS: Record<string, { keys: Record<string, true>; component: LazyExoticComponent<ComponentType<{ slug: string; tools: Door[]; side: boolean }>> }> = {
   road: { keys: { fine: true, speed: true, points: true }, component: lazy(() => import('./road/Instruments')) },
-  family: { keys: { years: true, inheritance: true, dates: true }, component: lazy(() => import('./family/Instruments')) },
+  family: { keys: { years: true, dates: true }, component: lazy(() => import('./family/Instruments')) },
   work: { keys: { end: true, pay: true, cnss: true }, component: lazy(() => import('./work/Instruments')) },
   consumer: { keys: { receipt: true, return: true, guarantee: true }, component: lazy(() => import('./consumer/Instruments')) },
   land: { keys: { clock: true, permit: true, before: true }, component: lazy(() => import('./land/Instruments')) },
@@ -144,17 +143,16 @@ export const INSTRUMENTS: Record<string, { keys: Record<string, true>; component
   digital: { keys: { offence: true, info: true, letter: true }, component: lazy(() => import('./digital/Instruments')) },
 };
 
-/** The tools that open without a network (A17 of the road-signposted review): the accident's «دابا». Their page renders
- *  even when the topic cannot be asked for, from what `KEEP` put on the phone. */
-/** The tools that answer addresses under their own: the inheritance calculator's common families, each opening on its
- *  answer, and the page of its readings (IR11, IR28 of the inheritance review). The tool's page reads the rest of
- *  the address itself. */
-export const UNDER: Record<string, string[]> = { family: ['inheritance'] };
-/** What an address says after a tool's own: «zawja-ibn-bint» in «/topics/family/tools/inheritance/zawja-ibn-bint»,
- *  '' on the tool's page. Read from the address itself: the router's own remainder is the topic's, not the tool's. */
+/** The tools that answer addresses under their own (a common case's address that opens on its answer, a page of the
+ *  tool's choices): the tool's page reads the rest of the address itself. Only a part's tools do (`under`). */
+export const UNDER: Record<string, string[]> = {};
+/** What an address says after a tool's own: «a-case» in «/topics/<slug>/tools/<key>/a-case», '' on the tool's page.
+ *  Read from the address itself: the router's own remainder is the topic's, not the tool's. */
 export const underTool = (pathname: string, key: string): string =>
   (pathname.split(`/tools/${key}`)[1] ?? '').replace(/^\/+|\/+$/g, '');
 
+/** The tools that open without a network (A17 of the road-signposted review): the accident's «دابا». Their page renders
+ *  even when the topic cannot be asked for, from what `KEEP` put on the phone. */
 export const OFFLINE: Record<string, string[]> = { road: ['now'] };
 
 /** What a topic keeps on the phone once its page has been opened, in the browser's idle time. */
@@ -163,3 +161,18 @@ export const KEEP: Record<string, (module: Module) => Promise<void>> = {
   family: () => import('./family/keep').then((m) => m.keep()),
   health: () => import('./health/keep').then((m) => m.keep()),
 };
+
+/** What the parts in the slot bring (topics/slot.ts, kit/part.ts): their tools' pages, the addresses under them, and
+ *  their tools among a topic's instruments, where the topic draws them (its component reads the part's drawing). With
+ *  the slot empty nothing changes. */
+for (const part of PARTS) {
+  for (const [slug, pages] of Object.entries(part.tools)) TOOLS[slug] = { ...TOOLS[slug], ...pages };
+  for (const [slug, keys] of Object.entries(part.under ?? {})) UNDER[slug] = [...(UNDER[slug] ?? []), ...keys];
+  for (const [slug, drawn] of Object.entries(part.instruments ?? {})) {
+    for (const key of Object.keys(drawn)) if (INSTRUMENTS[slug]) INSTRUMENTS[slug].keys[key] = true;
+  }
+}
+
+/** A tool a part brings: its page answers «not found» when the server does not give its door (the server gives it only
+ *  where its setting PARTS names the part). */
+export const fromPart = (slug: string, key: string) => PARTS.some((p) => Boolean(p.tools[slug]?.[key]));

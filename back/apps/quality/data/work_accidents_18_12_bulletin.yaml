@@ -1,0 +1,129 @@
+# /ma/loi/18-12 as Adala's consolidation (to 3 March 2025) prints it, read whole against the Bulletin on 29 November 2026:
+# the law as BO 6328 (22 January 2015) printed it, pages 490 to 511, every article on its page image, and the words law
+# 27.23 put in arts 13, 17, 25, 27 and 186 against BO 7383 (3 March 2025), page 1530. Where Adala's words and the page
+# differ, the page's words are put back: ligatures the copy turned round («لألجرة», «ثالثة», «رأسماال بدال»), words cut
+# apart («ولا كاف لين», «الم عتق لون»), words moved out of their order (arts 29, 95, 132), a heading read into art. 102,
+# items numbered «-5» for «5 -». Where the Bulletin misprints a word («المنوح» for «الممنوح», art. 98 and others),
+# the copy's word stays. Arts 22 and 26 hold every sentence the page prints; art. 73 too (its «عن كل سنة»).
+# The text as printed in 2015 is its own version: apps/corpus/data/versions/loi_18_12_2015.yaml.
+text: /ma/loi/18-12
+document: issues/bo_ar/BO_6328_ar.pdf
+read_on: '2026-11-29'
+fixes:
+  - {arts: [4], wrong: 'والملح', right: 'والمحل'}      # BO 6328 p. 490: «و المحل الذي يتناول فيه بصفة اعتيادية طعامه», the lam turned
+  - {arts: [5], wrong: 'وصالحيته', right: 'وصلاحيته'}      # BO 6328 p. 490: «وصلاحيته وطرق تنفيذه», the lam-alif turned
+  - {arts: [6], wrong: 'ولا فنا نون', right: 'والفنانون'}      # BO 6328 p. 491: «الصحفيون والفنانون المهنيون»
+  - {arts: [7], wrong: 'ولا مرس مين', right: 'والمرسمين'}      # BO 6328 p. 491: «المتمرنين و المرسمين»
+  - {arts: [7, 29], wrong: 'والعرض يون ولا مياو مون', right: 'والعرضيون والمياومون'}      # BO 6328 pp. 491 and 494: «المؤقتون و العرضيون و المياومون والمتعاقدون»
+  - {arts: [7, 97, 109, 170, 187], wrong: 'عمال', right: 'عملا'}      # BO 6328 pp. 491, 501, 502, 508, 510-511: «عملا» (an act, «عملا بأحكام»), the lam-alif turned
+  - {arts: [7], wrong: 'الم عتق لون', right: 'المعتقلون'}      # BO 6328 p. 491: «المعتقلون الذين يمارسون عملا بالمؤسسات السجنية»
+  - {arts: [9], wrong: 'عائالتهم', right: 'عائلاتهم'}      # BO 6328 p. 491: «أو أفراد عائلاتهم»
+  - {arts: [13], wrong: 'منه. يحدد', right: 'منه، يحدد'}      # BO 6328 p. 491: «نسخة موجزة منه، يحدد مضمونها», a comma, not the end of a sentence
+  - {arts: [13], wrong: 'المؤمنة الإدارة المختصة', right: 'المؤمنة والإدارة المختصة'}      # BO 6328 p. 491 prints «المقاولة المؤمنة والمديرية الجهوية أو الإقليمية للتشغيل المختصة»; law 27.23 art. 1 (BO 7383 p. 1530) puts «الإدارة المختصة» in the place of the directorate's name, and the «و» before it stays
+  - {arts: [15], wrong: 'مأمورية', right: 'مأموريه'}      # BO 6328 p. 492: «أو أحد مأموريه» (his agents), not «مأمورية»
+  - {arts: [18, 49, 180], wrong: 'إلجبارية', right: 'لإجبارية'}      # BO 6328 pp. 492, 496, 509: «لإجبارية التأمين», the lam-alif turned
+  - {arts: [26], wrong: 'إطالعه', right: 'إطلاعه'}      # BO 6328 p. 493: «من أجل إطلاعه على الحالة الصحية»
+  - {arts: [27], wrong: 'نطير', right: 'نظير'}      # BO 6328 p. 493 and BO 7383 p. 1530: «إيداع نظير من الرسالة»
+  - {arts: [28], wrong: 'المعالج، فإن هذا الأخير', right: 'المعالج، بأن هذا الأخير'}      # BO 6328 p. 493: «إذا شهد الطبيب … أو الطبيب المعالج، بأن هذا الأخير قادر على استئناف عمله»
+  - {arts: [29], wrong: 'المتعلق بنظام الضمان ، أن يبرموا لزوما لدى مقاولات التأمين المرخص لها الاجتماعي، كما تم تغييره وتتميمه بذلك عقد تأمين', right: 'المتعلق بنظام الضمان الاجتماعي، كما تم تغييره وتتميمه، أن يبرموا لزوما لدى مقاولات التأمين المرخص لها بذلك عقد تأمين'}      # BO 6328 p. 493: the words in the order the Bulletin prints them; the copy had moved «الاجتماعي، كما تم تغييره وتتميمه» into the next line
+  - {arts: [35], wrong: 'بإحالل', right: 'بإحلال'}      # BO 6328 p. 494: «بإحلال المؤمن محل المؤمن له»
+  - {arts: [38], wrong: 'ولا مؤمنين', right: 'والمؤمنين'}      # BO 6328 p. 495: «والمشغلين والأجراء والمؤمنين»
+  - {arts: [39], wrong: 'الثالثة', right: 'الثلاثة'}      # BO 6328 p. 495: «في ظرف الثلاثة أشهر»
+  - {arts: [42], wrong: 'الدولة. أن يؤدي للصندوق الوطني للتقاعد ، والتأمين، المحدث', right: 'الدولة، أن يؤدي للصندوق الوطني للتقاعد والتأمين، المحدث'}      # BO 6328 p. 495: «باستثناء الدولة، أن يؤدي للصندوق الوطني للتقاعد والتأمين، المحدث»
+  - {arts: [42], wrong: 'أكتوبر1959 الرأسمال', right: 'أكتوبر 1959، الرأسمال'}      # BO 6328 p. 495: «27 أكتوبر 1959، الرأسمال اللازم»
+  - {arts: [42], wrong: 'بمرسوم. وذلك', right: 'بمرسوم، وذلك'}      # BO 6328 p. 495: «تعريفة تحدد بمرسوم، وذلك في ظرف الستين يوما»
+  - {arts: [47], wrong: 'بلا مصا بين', right: 'بالمصابين'}      # BO 6328 p. 496: «صندوق الضمان الخاص بالمصابين بحوادث الشغل»
+  - {arts: [48], wrong: 'المساهم تين', right: 'المساهمتين'}      # BO 6328 p. 496: «بالمتحصل من المساهمتين التاليتين»
+  - {arts: [50], wrong: 'وتس تخل صها', right: 'وتستخلصها'}      # BO 6328 p. 496: «وتستخلصها لحساب الصندوق المذكور»
+  - {arts: [54], wrong: 'العالقة', right: 'العلاقة'}      # BO 6328 p. 496: «العلاقة بين مداخيل ونفقات السنة السابقة»
+  - {arts: [54], wrong: 'الرتفاعها', right: 'لارتفاعها'}      # BO 6328 p. 496: «التوقعات المرتقبة لارتفاعها أو لانخفاضها»
+  - {arts: [54], wrong: 'النخفاضها', right: 'لانخفاضها'}      # BO 6328 p. 496: «لارتفاعها أو لانخفاضها»
+  - {arts: [55], wrong: 'الإدخا رات', right: 'الإدخارات'}      # BO 6328 p. 496: «تحويل جزء من الإدخارات المالية»
+  - {arts: [62], wrong: 'لألجرة وللتعويض', right: 'للأجرة والتعويض'}      # BO 6328 p. 497: «المبلغ الإجمالي للأجرة والتعويض المحتفظ به» (one lam after the «و», the alif printed short)
+  - {arts: [68, 70], wrong: 'لألجرة', right: 'للأجرة'}      # BO 6328 p. 498: «المعدل اليومي للأجرة التي تقاضاها المصاب»
+  - {arts: [71], wrong: 'فعال', right: 'فعلا'}      # BO 6328 p. 498: «الأجرة التي تقاضاها فعلا منذ تشغيله»
+  - {arts: [73], wrong: 'ثالثة أشهر', right: 'ثلاثة أشهر'}      # BO 6328 p. 498: «عن كل ثلاثة أشهر»
+  - {arts: [73], wrong: 'الثالثة أشهر', right: 'الثلاثة أشهر'}      # BO 6328 p. 498: «أو الثلاثة أشهر أو الشهر السابق»
+  - {arts: [78, 136, 184], wrong: 'ثالثة', right: 'ثلاثة'}      # BO 6328 pp. 499, 505, 510: «ثلاثة في المائة» (art. 78), «ثلاثة أشهر» (arts 136, 184)
+  - {arts: [81], wrong: '(%10)', right: '(10%)'}      # BO 6328 p. 499: «عشرة في المائة (10%)», the sign after the figure
+  - {arts: [82], wrong: '(%30)؛', right: '(30%)؛'}      # BO 6328 p. 499: «ثلاثين في المائة (30%)»
+  - {arts: [83], wrong: 'رأسماال بدال', right: 'رأسمالا بدلا'}      # BO 6328 p. 499: «منح رأسمالا بدلا من الإيراد»
+  - {arts: [83], wrong: 'بدال', right: 'بدلا'}      # BO 6328 p. 499: «فإن الرأسمال يمنح بحكم القانون بدلا من الإيراد المذكور»
+  - {arts: [86], wrong: 'لال ستعانة', right: 'للاستعانة'}      # BO 6328 p. 499: «يضطر معه المصاب للاستعانة بشخص آخر»
+  - {arts: [89], wrong: '(%20)', right: '(20%)'}      # BO 6328 p. 500: «عشرين في المائة (20%)»
+  - {arts: [90], wrong: 'لألرامل', right: 'للأرامل'}      # BO 6328 p. 500: «الإيرادات المؤداة للأرامل المطلقات»
+  - {arts: [90], wrong: 'لألرملة', right: 'للأرملة'}      # BO 6328 p. 500: «بالإيراد الممنوح للأرملة الجديدة»
+  - {arts: [94], wrong: 'البنية', right: 'البينة'}      # BO 6328 p. 500: «فإن البينة تقع على عاتق الزوج المتوفى عنه» (the proof)
+  - {arts: [95], wrong: 'الصادر بتنفيذه الظهير الشريف ، شريطة أن يكتسب رقم 1.92.30 بتاريخ 22 من ربيع الأول 1414 (10 ديسمبر 1993) الأيتام صفة', right: 'الصادر بتنفيذه الظهير الشريف رقم 1.92.30 بتاريخ 22 من ربيع الأول 1414 (10 ديسمبر 1993)، شريطة أن يكتسب الأيتام صفة'}      # BO 6328 p. 500: the words in the order the Bulletin prints them
+  - {arts: [97], wrong: 'المئوية', right: 'المائوية'}      # BO 6328 p. 501: «على أساس النسبة المائوية المطبقة», as the article spells it twice
+  - {arts: [97], wrong: 'إيراد اتهم', right: 'إيراداتهم'}      # BO 6328 p. 501: «فإن مبلغ إيراداتهم يقدر إجماليا»
+  - {arts: [102], wrong: 'في الإيراد. القسم الفرعي الثالث: الإيراد الممنوح للأصول ولا كاف لين', right: 'في الإيراد.'}      # BO 6328 p. 501: the heading of the third subsection stands over art. 103, not in art. 102 (put over arts 103 and 104 below)
+  - {arts: [104], wrong: 'ولا كاف لين', right: 'والكافلين'}      # BO 6328 p. 501: «للأصول والكافلين», twice
+  - {arts: [109], wrong: 'ألقدميته', right: 'لأقدميته'}      # BO 6328 p. 502: «أو لأقدميته في العمل»
+  - {arts: [119], wrong: 'لأليلولة', right: 'للأيلولة'}      # BO 6328 p. 503: «الإيراد العمري القابل للأيلولة»
+  - {arts: [123], wrong: 'رأسماال', right: 'رأسمالا'}      # BO 6328 p. 503: «مقابل كل تعويض رأسمالا يعادل ثلاث مرات»
+  - {arts: [127, 128], wrong: 'ألجير', right: 'لأجير'}      # BO 6328 p. 504: «الأجرة الدنيا الممنوحة لأجير»
+  - {arts: [129], wrong: 'إلى109', right: 'إلى 109'}      # BO 6328 p. 504: «من 105 إلى 109», a space lost
+  - {arts: [132], wrong: 'طبقا لأحكام ، للإشراف وتتبع مسطرة الصلح مع المقاولة القانون رقم 28.08 المنظم لمهنة المحاماة المؤمنة للمشغل.', right: 'طبقا لأحكام القانون رقم 28.08 المنظم لمهنة المحاماة، للإشراف وتتبع مسطرة الصلح مع المقاولة المؤمنة للمشغل.'}      # BO 6328 p. 504: the words in the order the Bulletin prints them
+  - {arts: [138], wrong: 'وبالئحة', right: 'وبلائحة'}      # BO 6328 p. 505: «وبلائحة الأجور»
+  - {arts: [145], wrong: 'المواد87', right: 'المواد 87'}      # BO 6328 p. 506: «في المواد 87 و 89 و 95 و 101 و 103», a space lost
+  - {arts: [146], wrong: 'لإلصابة. إما', right: 'للإصابة، إما'}      # BO 6328 p. 506: «قائما بالنسبة للإصابة، إما بعد فحص المصاب»
+  - {arts: [151], wrong: 'الجيد', right: 'الجديد'}      # BO 6328 p. 506: «طيلة مدة العجز المؤقت الجديد»
+  - {arts: [152], wrong: 'أوفي', right: 'أو في'}      # BO 6328 p. 506: «أو في حالة وجود خطأ مادي», a space lost
+  - {arts: [159], wrong: 'لتمكين هما', right: 'لتمكينهما'}      # BO 6328 p. 507: «لتمكينهما من المطالبة بحقوقهما»
+  - {arts: [163], wrong: 'معادال', right: 'معادلا'}      # BO 6328 p. 508: «يصبح معه التعويض معادلا للضرر», twice
+  - {arts: [170], wrong: 'المواليين', right: 'الموالين'}      # BO 6328 p. 508: «داخل الشهرين الموالين»
+  - {arts: [173], wrong: 'ألمنصوص', right: 'المنصوص'}      # BO 6328 p. 509: «طبق الشروط المنصوص عليها»
+  - {arts: [173], wrong: 'تعديلات هما', right: 'تعديلاتهما'}      # BO 6328 p. 509: «وعند الاقتضاء، تعديلاتهما»
+  - {arts: [176, 178], wrong: 'وتعديالت', right: 'وتعديلات'}      # BO 6328 p. 509: «زيادات وتعديلات»
+  - {arts: [190], wrong: 'ولا مرتكبة', right: 'والمرتكبة'}      # BO 6328 p. 511: «من هذا القانون والمرتكبة من طرف مقاولات التأمين»
+  - {arts: [192], wrong: 'بعالج', right: 'بعلاج'}      # BO 6328 p. 511: «كل شخص له علاقة بعلاج المصاب»
+  - {arts: [197], wrong: 'يونيو1927', right: 'يونيو 1927'}      # BO 6328 p. 511: «(25 يونيو 1927)», a space lost
+  - {arts: [6], wrong: '-1 الأشخاص', right: '1 - الأشخاص'}      # BO 6328: the item's number before its dash, «1 - …»
+  - {arts: [6], wrong: '-2 الأشخاص', right: '2 - الأشخاص'}      # BO 6328: the item's number before its dash, «2 - …»
+  - {arts: [6], wrong: '-3 الأجراء', right: '3 - الأجراء'}      # BO 6328: the item's number before its dash, «3 - …»
+  - {arts: [6], wrong: '-4 البحارة', right: '4 - البحارة'}      # BO 6328: the item's number before its dash, «4 - …»
+  - {arts: [6], wrong: '-5 أجراء', right: '5 - أجراء'}      # BO 6328: the item's number before its dash, «5 - …»
+  - {arts: [6], wrong: '-6 الصحفيون', right: '6 - الصحفيون'}      # BO 6328: the item's number before its dash, «6 - …»
+  - {arts: [6], wrong: '-7 أجراء', right: '7 - أجراء'}      # BO 6328: the item's number before its dash, «7 - …»
+  - {arts: [6], wrong: '-8 البوابون', right: '8 - البوابون'}      # BO 6328: the item's number before its dash, «8 - …»
+  - {arts: [6], wrong: '-9 العمال', right: '9 - العمال'}      # BO 6328: the item's number before its dash, «9 - …»
+  - {arts: [7], wrong: '-1 مستخدمو', right: '1 - مستخدمو'}      # BO 6328: the item's number before its dash, «1 - …»
+  - {arts: [7], wrong: '-2 مستخدمو', right: '2 - مستخدمو'}      # BO 6328: the item's number before its dash, «2 - …»
+  - {arts: [7], wrong: '-3 الأعوان', right: '3 - الأعوان'}      # BO 6328: the item's number before its dash, «3 - …»
+  - {arts: [7], wrong: '-4 الأشخاص', right: '4 - الأشخاص'}      # BO 6328: the item's number before its dash, «4 - …»
+  - {arts: [7], wrong: '-5 الأشخاص', right: '5 - الأشخاص'}      # BO 6328: the item's number before its dash, «5 - …»
+  - {arts: [7], wrong: '-6 المعتقلون', right: '6 - المعتقلون'}      # BO 6328: the item's number before its dash, «6 - …»
+  - {arts: [7], wrong: '-7 الأحداث', right: '7 - الأحداث'}      # BO 6328: the item's number before its dash, «7 - …»
+  - {arts: [37], wrong: '-1 مصاريف', right: '1 - مصاريف'}      # BO 6328: the item's number before its dash, «1 - …»
+  - {arts: [37], wrong: '-2 مصاريف', right: '2 - مصاريف'}      # BO 6328: the item's number before its dash, «2 - …»
+  - {arts: [37], wrong: '-3 مصاريف', right: '3 - مصاريف'}      # BO 6328: the item's number before its dash, «3 - …»
+  - {arts: [37], wrong: '-4 في', right: '4 - في'}      # BO 6328: the item's number before its dash, «4 - …»
+  - {arts: [39], wrong: '-1 إذا', right: '1 - إذا'}      # BO 6328: the item's number before its dash, «1 - …»
+  - {arts: [39], wrong: '-2 إذا', right: '2 - إذا'}      # BO 6328: the item's number before its dash, «2 - …»
+  - {arts: [48], wrong: '-1 مساهمة', right: '1 - مساهمة'}      # BO 6328: the item's number before its dash, «1 - …»
+  - {arts: [48], wrong: '-2 مساهمة', right: '2 - مساهمة'}      # BO 6328: the item's number before its dash, «2 - …»
+  - {arts: [60], wrong: '-1 تعويض', right: '1 - تعويض'}      # BO 6328: the item's number before its dash, «1 - …»
+  - {arts: [60], wrong: '-2 تعويض', right: '2 - تعويض'}      # BO 6328: the item's number before its dash, «2 - …»
+  - {arts: [60], wrong: '-3 تعويض', right: '3 - تعويض'}      # BO 6328: the item's number before its dash, «3 - …»
+  - {arts: [64], wrong: '-1 اليوم', right: '1 - اليوم'}      # BO 6328: the item's number before its dash, «1 - …»
+  - {arts: [64], wrong: '-2 يوم', right: '2 - يوم'}      # BO 6328: the item's number before its dash, «2 - …»
+  - {arts: [64], wrong: '-3 التاريخ', right: '3 - التاريخ'}      # BO 6328: the item's number before its dash, «3 - …»
+  - {arts: [117], wrong: '-1 إذا', right: '1 - إذا'}      # BO 6328: the item's number before its dash, «1 - …»
+  - {arts: [117], wrong: '-2 إذا', right: '2 - إذا'}      # BO 6328: the item's number before its dash, «2 - …»
+  - {arts: [128], wrong: '-1 مبلغ', right: '1 - مبلغ'}      # BO 6328: the item's number before its dash, «1 - …»
+  - {arts: [128], wrong: '-2 مبلغ', right: '2 - مبلغ'}      # BO 6328: the item's number before its dash, «2 - …»
+  - {arts: [158], wrong: '-1 إذا', right: '1 - إذا'}      # BO 6328: the item's number before its dash, «1 - …»
+  - {arts: [158], wrong: '-2 إذا', right: '2 - إذا'}      # BO 6328: the item's number before its dash, «2 - …»
+  - {arts: [163], wrong: '-1 في', right: '1 - في'}      # BO 6328: the item's number before its dash, «1 - …»
+  - {arts: [163], wrong: '-2 في', right: '2 - في'}      # BO 6328: the item's number before its dash, «2 - …»
+  - {arts: [187], wrong: '-1 التهديد', right: '1 - التهديد'}      # BO 6328: the item's number before its dash, «1 - …»
+  - {arts: [187], wrong: '-2 الفصل', right: '2 - الفصل'}      # BO 6328: the item's number before its dash, «2 - …»
+  - {arts: [187], wrong: '-3 الحرمان', right: '3 - الحرمان'}      # BO 6328: the item's number before its dash, «3 - …»
+headings:
+  - {wrong: 'وبا لم تدر بين', right: 'وبالمتمرنين'}      # BO 6328 p. 503: «… الذين تقل سنهم عن 18 سنة وبالمتمرنين», over arts 125 to 129
+heading_paths:      # the copy kept each subsection over its first article only, and the third in art. 102's words
+  - {arts: [88, 89, 90, 91, 92, 93, 94], path: ['القسم الرابع: التعويض في حالة العجز المؤقت أو الدائم أو في حالة الوفاة', 'الباب الثاني: الإيرادات', 'الفرع الثاني: إيرادات ذوي الحقوق', 'القسم الفرعي الأول: إيراد الزوج المتوفى عنه']}      # BO 6328 p. 500, over arts 87 to 94
+  - {arts: [96, 97, 98, 99, 100, 101, 102], path: ['القسم الرابع: التعويض في حالة العجز المؤقت أو الدائم أو في حالة الوفاة', 'الباب الثاني: الإيرادات', 'الفرع الثاني: إيرادات ذوي الحقوق', 'القسم الفرعي الثاني: الإيراد الممنوح لليتامى']}      # BO 6328 p. 500, over arts 95 to 102
+  - {arts: [103, 104], path: ['القسم الرابع: التعويض في حالة العجز المؤقت أو الدائم أو في حالة الوفاة', 'الباب الثاني: الإيرادات', 'الفرع الثاني: إيرادات ذوي الحقوق', 'القسم الفرعي الثالث: الإيراد الممنوح للأصول والكافلين']}      # BO 6328 p. 501, over arts 103 and 104
+checked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197]

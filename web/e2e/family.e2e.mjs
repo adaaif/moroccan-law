@@ -50,76 +50,22 @@ try {
   await page.getByText('1 من 7').waitFor();
   await shot(page, '02-papers');
 
-  // The calculator asks the family a question at a time (IR13 of the inheritance review): the review's first family
-  // (a wife, three daughters, two full brothers) by its questions, each share said in words, the tree drawn from the
-  // answers, the family kept in the address through a reload and on the phone under a name.
+  // The inheritance calculator is a part's (src/parts/README.md): the server gives its door only where PARTS names the
+  // part, and the page shows it then. Without it the topic's page has no way to it and its address answers «not found».
+  const hub = await (await page.request.get(`${base}/api/topics/family/`)).json();
+  const given = hub.module.tools.some((d) => d.key === 'inheritance');
+  await page.goto(`${base}/topics/family`);
+  await page.getByRole('link', { name: /غادي نتزوج/ }).waitFor();
+  const ways = await page.locator('a[href$="/topics/family/tools/inheritance"]').count();
   await page.goto(`${base}/topics/family/tools/inheritance`);
-  await page.getByRole('link', { name: 'كيفاش حسبنا؟' }).waitFor();   // open before a check; «عن «قانون»» says so (#ab-tools)
-  await page.getByRole('heading', { name: 'شكون مات؟' }).waitFor();
-  const ask = page.locator('#inh-ask');
-  const tree = page.locator('#inh-tree');
-  const next = () => ask.getByRole('button', { name: 'التالي', exact: true }).click();
-  const plus = async (group, n = 1) => {
-    for (let i = 0; i < n; i++) await ask.getByRole('group', { name: group, exact: true }).getByRole('button', { name: '+' }).click();
-  };
-  await next();                                                                  // a man, the death after 2004
-  await ask.getByRole('radio', { name: '1', exact: true }).click();              // one wife: the children's question opens
-  await plus('البنات', 3);
-  await next();                                                                  // no dead child
-  await next();                                                                  // no father, no mother
-  await next();                                                                  // no grandparent
-  await plus('خوتو من الأب والأم', 2);
-  // Every tap shows its effect under the question, in words.
-  await ask.getByText('الزوجة: الثمن').waitFor();
-  await ask.getByText('كل بنت: 2 من 9').waitFor();
-  await next();
-  await ask.getByRole('button', { name: 'إنهاء الأسئلة' }).click();
-  await tree.getByText('كل وحدة: 2 من 9').waitFor();
-  await tree.getByText('كل واحد: 5 من 48').waitFor();
-  assert.equal(new URL(page.url()).hash, '#v2~m~w1~d3~fb2', 'the family is in the address');
-  // A tap on a relative says why, with the article.
-  await tree.getByRole('button', { name: /الزوجة/ }).click();
-  await tree.getByText('حيت كاينين ولاد، الزوجة كتاخد الثمن', { exact: false }).waitFor();
-  await tree.getByRole('button', { name: 'المادة 344' }).waitFor();
-  await shot(page, '03-inheritance');
-
-  // A reload keeps the family, every question folded to its answer.
-  await page.reload();
-  await page.getByRole('button', { name: /الولاد: 3 بنات/ }).waitFor();
-  await tree.getByText('كل وحدة: 2 من 9').waitFor();
-  // Kept under a name, it is listed in «محفوظاتي» and opens the calculator on it.
-  await ask.getByRole('button', { name: 'احفظ هذه العائلة' }).click();
-  await ask.getByRole('textbox', { name: 'سمّي هاد العائلة' }).fill('تركة الوالد');
-  await ask.getByRole('button', { name: 'حفظ', exact: true }).click();
-  await ask.getByText('تحفظات «تركة الوالد»', { exact: false }).waitFor();
-  await page.goto(`${base}/saved`);
-  await page.getByRole('link', { name: 'تركة الوالد' }).click();
-  await page.waitForURL('**/tools/inheritance#v2~m~w1~d3~fb2');
-  await tree.getByText('كل واحد: 5 من 48').waitFor();
-
-  // A grandchild is entered through their dead father (IR1): his son and daughter get the compulsory bequest, on the tree.
-  await ask.getByRole('button', { name: 'ابدأ من جديد' }).click();
-  await next();
-  await ask.getByRole('radio', { name: '1', exact: true }).click();
-  await plus('الأبناء (ذكور)');
-  await plus('البنات');
-  await ask.getByRole('radiogroup', { name: 'شي ولد مات قبل منو وخلّى ولادو؟' }).getByRole('radio', { name: 'نعم' }).click();
-  await plus('ولادو الذكور');
-  await plus('بناتو');
-  await ask.getByRole('radiogroup', { name: 'مراتو باقية حية؟' }).getByRole('radio', { name: 'نعم' }).click();
-  assert.equal(new URL(page.url()).hash, '#v2~m~w1~s1~d1~xm1a1wp', 'the dead son, his widow alive, his mother the wife');
-  await ask.getByText('الحفيد (وصية واجبة): 119 من 720').waitFor();
-  await tree.getByRole('button', { name: 'عرض الشجرة' }).first().click();
-  await tree.getByText('ولاد الابن اللي مات قبل منو').waitFor();
-  assert.equal(await tree.getByText('وصية واجبة', { exact: true }).count(), 2, 'a bequest line under each of his children');
-  await tree.getByText('119 من 720').waitFor();
-  await tree.getByText('119 من 1440').waitFor();
-
-  // The Minbariyya, as art. 368 writes it: the shares rise to 27.
-  await page.goto(`${base}/topics/family/tools/inheritance#v2~m~w1~d2~fa~mo`);
-  await page.reload();
-  await tree.getByText('كل وحدة: 8 من 27').waitFor();
-  await tree.getByText('4 من 27').first().waitFor();
+  if (given) {
+    assert.ok(ways > 0, 'the door the server gives is on the page');
+    await page.getByRole('link', { name: 'كيفاش حسبنا؟' }).waitFor();
+  } else {
+    assert.equal(ways, 0, 'no way to a tool whose door the server does not give');
+    await page.getByRole('heading', { name: 'لم نجد هذه الصفحة' }).waitFor();
+  }
+  console.log(`family: the inheritance door ${given ? 'given and shown' : 'not given, not shown'}`);
 
   // Dates from the day of a birth.
   await page.goto(`${base}/topics/family/tools/dates`);
@@ -129,7 +75,7 @@ try {
   // U12 of the Moroccan-design review).
   await page.getByText('19 نونبر 2026').first().waitFor();
   await page.getByText(/عيد الاستقلال/).first().waitFor();
-  await page.getByText('19 أبريل 2027').waitFor();
+  await page.getByText('19 أبريل 2027').first().waitFor();
 
   // Protection: the quick exit leaves and takes the page out of the history.
   await page.goto(`${base}/topics/family`);

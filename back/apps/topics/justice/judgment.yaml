@@ -1,0 +1,430 @@
+# A judgment's account as data: what the texts say a court-ordered sum becomes on the day it is paid or enforced. The
+# legal rate of interest in civil and commercial matters day by day since 1913; what the Code of Obligations says of
+# delay, interest and which debt a payment settles; how much of a wage, a salary or a pension can be seized; the numbers
+# of an enforcement under the civil procedure of 2025 (law 58.25, in force 23 August 2026); what a bailiff charges. Each
+# row names the articles (the site's addresses), the Bulletin's issue and page of the wording in force, or the page of
+# the official copy the site holds (Adala's copy of the Code of Obligations, `document`), and `read: true` when a person
+# read that page's image on 30 November 2026. Nothing on the site reads this file yet: the tools that compute on these
+# texts read it, and its test keeps every row whole. Where the text allows two computations, `readings` names both.
+read_on: '2026-11-30'
+last_issue_searched: {database: 7551, text_layers: 7556}    # BO of 12 Oct 2026 in the database; 7552-7556 by their text layers
+
+# ── The legal rate of interest in civil and commercial matters (Code of Obligations art. 875: «يحدد السعر القانوني
+# للفوائد والحد الأقصى للفوائد الاتفاقية بمقتضى نص قانوني خاص»): the dahir of 9 October 1913 and its five changes.
+# `civil` and `commercial` are the legal rate in percent a year; `ceiling` the highest agreed rate the same text set.
+legal_rate:
+  in_force: '1950-07-14'
+  rows:
+    - {from: '1913-10-15', to: '1926-03-31', civil: 6, commercial: 6, ceiling: {civil: 12, commercial: null},
+       text: dahir of 10 Dhu al-Qa'da 1331 (9 October 1913), cites: [/ma/dahir/1913-10-17/bo24-2/art_1],
+       page: {issue: '24', page: 184}, french: {issue: '51', page: 425}, read: true,
+       says: '«ان كمية الفائظ القانوني في المسائل المدنية والتجارية يكون مستقبلا ست في الماية . ومنها الفائظ الاختياري في الامور المدنية تكون اثنى عشر على المايه»',
+       doubt: 'Its art. 2 (p. 185) sets 15 October 1913. The Arabic sets the 12 % ceiling «في الامور المدنية» only; the French
+         (BO 51 p. 425) «en matière civile et en matière commerciale». The Arabic dates the dahir 10 Dhu al-Qa''da 1331, the French
+         and every later text 8 Kaada 1331; both say 9 October 1913. In the corpus the text swallows the next texts of the issue
+         (its art_2 onwards hold two Grand Vizier''s orders).'}
+    - {from: '1926-04-01', to: '1935-01-14', civil: 7, commercial: 8, ceiling: {civil: 12, commercial: null},
+       text: dahir of 5 Ramadan 1344 (20 March 1926), cites: [/ma/dahir/1926-03-30/bo701-5/art_1],
+       page: {issue: '701', page: 524}, read: true,
+       says: '«ان قدر الفائدة القانونية يحد بسبعة في المائة في الامور المدنية وثمانية في المائة في الامور التجارية»',
+       doubt: 'It replaces only the first paragraph of the 1913 dahir''s article 1, so the ceiling stays; its art. 2 sets 1 April 1926.'}
+    - {from: '1935-01-15', to: '1935-08-31', civil: 6, commercial: 6, ceiling: {civil: 10, commercial: 10},
+       text: dahir of 27 Ramadan 1353 (3 January 1935), cites: [/ma/dahir/1935-02-15/bo1164-4/art_1, /ma/dahir/1935-02-15/bo1164-4/art_2],
+       page: {issue: '1164', page: 224}, read: true,
+       says: '«ان قدر الفائدة القانونية في الامور المدنية او التجارية يحد بستة بالمائة / واما نهاية الفائدة في الامور المدنية والتجارية فتحد بعشرة بالمائة»',
+       doubt: 'Its art. 2 sets 15 January 1935, a month before the issue of 15 February 1935 printed it. The dahir of August 1935
+         names it «26 رمضان»; its own page prints 27 Ramadan 1353.'}
+    - {from: '1935-09-01', to: '1945-04-26', civil: 5, commercial: 5, ceiling: {civil: 9, commercial: 9},
+       text: dahir of 28 Jumada I 1354 (29 August 1935), cites: [/ma/dahir/1935-09-27/bo1196-8/art_2, /ma/dahir/1935-09-27/bo1196-8/art_3],
+       page: {issue: '1196', page: 1503}, read: true,
+       says: '«يحد بخمسة في المائة المقدار القانوني الخاص بالفوائد فيما يتعلق بالأمور المدنية والتجارية / ويحد بتسعة في المائة اقصى الفوائد المتعلقة بالامور المدنية والتجارية»',
+       doubt: 'Its art. 1 repeals the dahir of January 1935; its art. 3 sets 1 September 1935.'}
+    - {from: '1945-04-27', to: '1948-03-25', civil: 4, commercial: 4, ceiling: {civil: 7, commercial: 7},
+       text: dahir of 5 Rabi' II 1364 (19 March 1945), cites: [/ma/dahir/1945-04-27/bo1696-6/art_1],
+       page: {issue: '1696', page: 353}, read: true,
+       says: '«يحدد باربعة في المائة (4) قدر الفوائد القانوني فيما يرجع للقضايا المدنية والتجارية / … فيحد اقصاه بسبعة في المائة (7)»',
+       doubt: 'The dahir names no day: held from the day of the issue that printed it (reading R14). The dahir of 1948 dates it «4 ربيع الثاني 1364»; its page prints 5.'}
+    - {from: '1948-03-26', to: '1950-07-13', civil: 5, commercial: 5, ceiling: {civil: 8.5, commercial: 8.5},
+       text: dahir of 29 Rabi' I 1367 (10 February 1948), cites: [/ma/dahir/1948-03-26/bo1848-2/art_1],
+       page: {issue: '1848', page: 487}, read: true,
+       says: '«يحدد بخمسة في المائة (5) قدر الفوائد القانوني في الامور المدنية والتجارية / كما يحدد ثمانية ونصف في المائة (1/2 8) اقصى الفوائد الاتفاقية»',
+       doubt: 'No day named: held from the issue''s day (reading R14).'}
+    - {from: '1950-07-14', to: null, civil: 6, commercial: 6, ceiling: {civil: 10, commercial: 10},
+       text: dahir of 30 Sha'ban 1369 (16 June 1950), cites: [/ma/dahir/1950-07-14/bo1968-4/art_1],
+       page: {issue: '1968', page: 1416}, read: true,
+       says: '«يحدد فى ستة فى المائة (٦ ٠/٠) مقدار الفوائد القانونى فى الامور المدنية والتجارية / كما يحدد فى عشرة فى المائة (١٠ ٠/٠) أقصى الفوائد الاتفاقية»',
+       doubt: 'No day named: held from the issue''s day (reading R14). No later text sets, replaces or repeals the legal rate:
+         every article in the database and every page read after 20 March 1959 were searched for the rate''s phrasings.'}
+  extension:
+    - {what: 'The 1913 dahir as changed in 1950 applies in the former Spanish zone and the province of Tangier; the texts that ruled there are repealed',
+       cites: [/ma/decision/1959-03-20/bo2421-15/art_1, /ma/decision/1959-03-20/bo2421-15/art_2],
+       page: {issue: '2421', page: 929}, since: '1959-03-20', read: true,
+       doubt: 'The decision of 4 February 1959 notes its French text in BO 2418 of 27 February 1959. What rate ruled in the north before is not read here.'}
+  witness: {page: {issue: 7364 bis, page: 10246}, read: true,
+            says: '«فوائد حسب السعر القانوني المعمول به في المعاملات المدنية والتجارية، قدرت في 6 % طبقا للظهير المؤرخ في 16 يونيو 1950»',
+            what: 'The Mediator''s annual report for 2023, printed in the Bulletin on 27 December 2024 (a report, not a text of law).'}
+  # Texts that only name the legal rate («بالسعر القانوني»); none sets it.
+  named_by:
+    - {cites: [/ma/loi/15-95/art_202, /ma/loi/15-95/art_203], what: 'A bill of exchange: interest at the legal rate from the due day; for whoever paid it, from the day he paid', page: {issue: '4418', page: 2207}, read: false}
+    - {cites: [/ma/loi/15-95/art_288, /ma/loi/15-95/art_289], what: 'A cheque: interest at the legal rate from presentation, the rate plus 1 % for a cheque not both issued and payable in Morocco', page: {issue: '4418', page: 2216}, read: false}
+    - {cites: [/ma/loi/31-08/art_14, /ma/loi/31-08/art_37, /ma/loi/31-08/art_40, /ma/loi/31-08/art_97, /ma/loi/31-08/art_127, /ma/loi/31-08/art_141], what: 'Consumer protection: sums to be refunded bear interest at the legal rate from a set day', page: {issue: '5932', page: 1074}, read: false}
+    - {cites: [/ma/loi/7-81/art_31], what: 'Expropriation: interest at the legal rate in civil matters once the month to pay has run', page: {issue: '3685', page: null}, read: false,
+       doubt: 'The corpus holds law 7.81 as the SGG consolidated it (art. 31, its p. 11); the page of BO 3685 was not looked for.'}
+    - {cites: [/ma/loi/58-25/art_22], what: 'The court''s final jurisdiction is counted on the claim without costs, legal interest and fines', page: {issue: '7485', page: 1223}, read: false}
+  not_for_credit_institutions:
+    - {cites: [/ma/loi/103-12/art_153], page: {issue: '6328', page: 484}, read: true,
+       says: '«لا تطبق على عمليات الإيداع والائتمان التي تقوم بها مؤسسات الائتمان أحكام الظهير الشريف بتاريخ 8 ذي القعدة 1331 (9 أكتوبر 1913) … كما وقع تغييره»'}
+    - {cites: [/ma/loi/34-03/art_115], page: {issue: '5397', page: 449}, read: false, doubt: 'The 2006 banking law, replaced by 103.12.'}
+    - {cites: [/ma/dahir/1-93-147/art_105], page: {issue: '4210', page: 1167}, read: false, doubt: 'The 1993 banking dahir, replaced by 34.03.'}
+
+# Who sets the highest agreed rate today. Named, never counted.
+conventional_ceiling:
+  credit_institutions:
+    cites: [/ma/loi/103-12/art_51, /ma/arrete/2250-06/art_1, /ma/arrete/2250-06/art_2]
+    page: {issue: '5470', page: 3368}
+    read: true
+    says: 'The minister of finance sets it by order after the credit institutions committee''s opinion (103.12 art. 51); order 2250.06 caps the overall effective rate at the average rate of consumer credit plus 200 basis points, set again each 1 April; Bank Al-Maghrib computes and publishes it (13,21 % from 1 April 2026 to 31 March 2027).'
+    doubt: '103.12 art. 51 is read on the SGG''s copy, not on BO 6328''s page (its p. 467 names it).'
+  everyone_else: {cites: [/ma/dahir/1950-07-14/bo1968-4/art_1], rate: 10, page: {issue: '1968', page: 1416}, read: true}
+  microcredit: {cites: [/ma/loi/18-97/art_8, /ma/loi/41-12/art_1], page: {issue: '6120', page: 1399}, read: false,
+                says: 'Set by an order of the minister of finance, by way of exception to the 1913 dahir.'}
+
+# ── The Code of Obligations (/ma/code/doc): Adala's copy, page by page (document sources/adala/doc_1913.pdf, its printed
+# page = its PDF page). Rules a judgment's account stands on, and where the Code says nothing.
+obligations:
+  - {key: delay_defined, cites: [/ma/code/doc/art_254], page: {document: sources/adala/doc_1913.pdf, page: 62}, read: true,
+     says: '«يكون المدين في حالة مَطْل، إذا تأخر عن تنفيذ التزامه، كليا أو جزئيا، من غير سبب مقبول.»'}
+  - {key: delay_at_term, cites: [/ma/code/doc/art_255], page: {document: sources/adala/doc_1913.pdf, page: 62}, read: true,
+     says: '«يصبح المدين في حالة مَطْل بمجرد حلول الأجل المقرر في السند المنشئ للالتزام.»'}
+  - {key: delay_by_notice, cites: [/ma/code/doc/art_255], page: {document: sources/adala/doc_1913.pdf, page: 63}, read: false,
+     says: 'With no term, delay starts only after a written notice («إنذار صريح») with a reasonable time to pay; a telegram, a registered letter or a claim in court, even before a court without jurisdiction, is a notice.',
+     doubt: 'Page 63 read in the corpus''s words; page 62 (its first lines) read on the image.'}
+  - {key: no_notice_needed, cites: [/ma/code/doc/art_256], page: {document: sources/adala/doc_1913.pdf, page: 63}, read: false,
+     says: 'No notice after a flat refusal to pay or when payment has become impossible.'}
+  - {key: damages_for_delay, cites: [/ma/code/doc/art_263, /ma/code/doc/art_264], page: {document: sources/adala/doc_1913.pdf, page: 64}, read: false,
+     says: '«يستحق التعويض، إما بسبب عدم الوفاء بالالتزام، وإما بسبب التأخر في الوفاء به وذلك ولو لم يكن هناك أي سوء نية من جانب المدين.»'}
+  - {key: term_from_judgment, cites: [/ma/code/doc/art_130], page: {document: sources/adala/doc_1913.pdf, page: 39}, read: true,
+     says: '«وفي الالتزامات الناتجة من جريمة أو شبه جريمة يبدأ سريان الأجل من يوم الحكم الذي يحدد التعويض الواجب على المدين أداؤه.»'}
+  - {key: first_day_not_counted, cites: [/ma/code/doc/art_131], page: {document: sources/adala/doc_1913.pdf, page: 39}, read: true,
+     says: '«اليوم الذي يبدأ منه العد لا يحسب في الأجل. الأجل المقدر بعدد من الأيام ينقضي بانتهاء يومه الأخير.»'}
+  - {key: year_of_365_days, cites: [/ma/code/doc/art_132], page: {document: sources/adala/doc_1913.pdf, page: 39}, read: true, days: 365, month_days: 30,
+     says: '«عندما يكون الأجل مقدرا بالأسابيع أو بالأشهر أو بالسنة، يكون المقصود … بالشهر مدة ثلاثين يوما كاملة، وبالسنة مدة ثلاثمائة وخمسة وستين يوما كاملة.»'}
+  - {key: holiday_moves_term, cites: [/ma/code/doc/art_133], page: {document: sources/adala/doc_1913.pdf, page: 39}, read: true,
+     says: '«إذا وافق حلول الأجل يوم عطلة رسمية قام مقامه أول يوم من أيام العمل يأتي بعده.»'}
+  - {key: no_grace_but_by_law, cites: [/ma/code/doc/art_128], page: {document: sources/adala/doc_1913.pdf, page: 38}, read: false,
+     says: '«لا يسوغ للقاضي أن يمنح أجلا أو أن ينظر إلى ميسرة، ما لم يمنح هذا الحق بمقتضى الاتفاق أو القانون.»'}
+  - {key: grace_by_judges, cites: [/ma/code/doc/art_243], page: {document: sources/adala/doc_1913.pdf, page: 60}, read: false,
+     says: '«ومع ذلك، يسوغ للقضاة، مراعاة منهم لمركز المدين، ومع استعمال هذه السلطة في نطاق ضيق، أن يمنحوه آجالا معتدلة للوفاء، وأن يوقفوا إجراءات المطالبة، مع إبقاء الأشياء على حالها.»',
+     doubt: 'A paragraph added by the dahir of 18 March 1917. No length is set.'}
+  - {key: costs_of_paying, cites: [/ma/code/doc/art_250], page: {document: sources/adala/doc_1913.pdf, page: 62}, read: true,
+     says: '«مصروفات الوفاء تقع على عاتق المدين، ومصروفات القبض تقع على عاتق الدائن»'}
+  - {key: interest_only_if_written, cites: [/ma/code/doc/art_870, /ma/code/doc/art_871], page: {document: sources/adala/doc_1913.pdf, page: 195}, read: true,
+     says: 'Interest stipulated between Muslims is void and voids the contract; otherwise interest is due only if stipulated in writing, presumed when one party is a trader.'}
+  - {key: rate_for_a_whole_year, cites: [/ma/code/doc/art_873], page: {document: sources/adala/doc_1913.pdf, page: 195}, read: true,
+     says: '«لا يسوغ حساب الفوائد إلا على أساس سعر يعين عن سنة كاملة. ويسوغ، في الشؤون التجارية، احتساب الفوائد بالشهر. ولكن لا يسوغ اعتبارها من رأس المال المنتج للفوائد، حتى في الحسابات الجارية إلا بعد انتهاء كل نصف سنة.»'}
+  - {key: no_interest_on_interest, cites: [/ma/code/doc/art_874], page: {document: sources/adala/doc_1913.pdf, page: 196}, read: true,
+     says: '«يكون باطلا، بين كل الناس اشتراط كون الفوائد غير المدفوعة تضم في آخر كل عام إلى رأس المال الأصلي، لتصبح هي نفسها منتجة للفوائد.»'}
+  - {key: real_offer, cites: [/ma/code/doc/art_275, /ma/code/doc/art_279, /ma/code/doc/art_280], page: {document: sources/adala/doc_1913.pdf, page: 69}, read: true,
+     says: 'A sum is offered in full («أن يحصل عن كل ما يجب أداؤه»); an offer not followed by a deposit frees nothing; a deposit frees for the future only.'}
+  - {key: deposit_stops_interest, cites: [/ma/code/doc/art_283, /ma/loi/58-25/art_254], page: {document: sources/adala/doc_1913.pdf, page: 69}, read: true,
+     says: '«ابتداء من يوم الإيداع … والفوائد حينما تكون واجبة تقف عن السريان»',
+     doubt: '58.25 art. 254 (BO 7485 p. 1257, read): the judgment that holds an offer valid orders the deposit and «تقرر فيه وقف سريان الفوائد من تاريخ الإيداع».'}
+  - {key: which_debt_is_paid, cites: [/ma/code/doc/art_323, /ma/code/doc/art_324], page: {document: sources/adala/doc_1913.pdf, page: 77}, read: true,
+     order: [named_by_debtor, named_later_by_debtor, most_interest_to_debtor_due_first, least_secured, most_costly, oldest],
+     says: '«تخصم المدفوعات من الدين الذي يعينه المدين عند الدفع. فإذا سكت المدين، بقي له الحق في تعيين الدين الذي قصد وفاءه وعند الشك يقع الخصم من الدين الذي للمدين إذ ذاك مصلحة أكبر في أدائه، والأولى أن يكون من الدين الذي حل أجله، فإن تعددت الديون الحالة، وقع الخصم من الدين الذي يكون فيه ضمان الدائن أقل من ضمانه في غيره، فإن تساوت الديون في الضمان، وقع الخصم من أكثرها كلفة على المدين؛ وإن تساوت في كلفتها على المدين، وقع الخصم من أقدمها تاريخا.»'}
+  - {key: interest_prescribed_in_five_years, cites: [/ma/code/doc/art_391], page: {document: sources/adala/doc_1913.pdf, page: 89}, read: true, years: 5,
+     says: '«الحقوق الدورية والمعاشات وأكرية الأراضي والمباني والفوائد وغيرها من الأداءات المماثلة تتقادم في مواجهة أي شخص كان بخمس سنوات ابتداء من حلول كل قسط.»'}
+  - {key: actions_prescribed_in_fifteen_years, cites: [/ma/code/doc/art_387], page: {document: sources/adala/doc_1913.pdf, page: 87}, read: false, years: 15}
+silent:
+  - 'No article says that a delay in paying a sum of money is repaid by interest at the legal rate, nor from which day such interest runs (there is no counterpart of the French civil code''s former art. 1153): the legal rate is set by the special dahir (art. 875), and damages for delay are due (art. 263); the rest is the judgment''s.'
+  - 'No article says whether a part payment settles costs before interest before capital: art. 323 orders several debts, not the heads of one.'
+  - 'No article says whether the costs of a lawsuit bear interest.'
+  - 'Arts 325 to 334 (payment by cheque) are no longer in the Code.'
+
+# ── A wage (Labour Code, /ma/loi/65-99, BO 5167 of 8 December 2003, pp. 4078-4080, read on the images).
+wage:
+  base: yearly
+  bands:      # art. 387: the share of each slice of the YEARLY wage that can be seized, the slices in multiples of the legal minimum wage
+    - {upto: 4, share: [1, 20]}
+    - {upto: 8, share: [1, 10]}
+    - {upto: 12, share: [1, 5]}
+    - {upto: 16, share: [1, 4]}
+    - {upto: 20, share: [1, 3]}
+    - {upto: null, share: [1, 1]}
+  cites: [/ma/loi/65-99/art_387]
+  page: {issue: '5167', page: 4078}
+  read: true
+  says: '«يمكن إجراء الحجز على الأجور المستحقة لأي أجير، مهما كان نوعها ومبلغها، إذا كانت دينا له على مشغل واحد أو أكثر، على ألا يتجاوز الحجز النسب التالية من الأجر السنوي: - جزءا من عشرين جزءا من الحصة التي تقل عن أربعة أضعاف الحد الأدنى القانوني للأجر، أو تعادل هذه النسبة؛ …»'
+  assignment: {cites: [/ma/loi/65-99/art_388], page: {issue: '5167', page: 4079}, read: true, same_as_seizable: true,
+               says: '«يمكن، علاوة على مقتضيات المادة 387 أعلاه، حوالة حصة أخرى من الأجر، في حدود الحصة نفسها القابلة للحجز، وذلك مهما كان عدد الدائنين.»'}
+  employer_advance: {cites: [/ma/loi/65-99/art_386], page: {issue: '5167', page: 4078}, read: true, share: [1, 10],
+                     says: 'An employer recovers an advance only by instalments of at most a tenth of each wage due, apart from the seizable and assignable shares.'}
+  not_counted:   # art. 389: what is left out of the wage the bands fall on (BO 5167 p. 4079)
+    cites: [/ma/loi/65-99/art_389]
+    page: {issue: '5167', page: 4079}
+    read: true
+    items:
+      - {key: unseizable_by_law, ar: 'التعويضات، والإيرادات، التي نص القانون على عدم جواز حجزها', fr: 'les indemnités et rentes que la loi déclare insaisissables'}
+      - {key: expense_refunds, ar: 'المبالغ المستردة تغطية لمصاريف أو لنفقات سبق أن تحملها الأجير بسبب شغله', fr: 'les remboursements de frais exposés par le salarié pour son travail'}
+      - {key: birth_allowance, ar: 'التعويض عن الولادة', fr: 'l’indemnité de naissance'}
+      - {key: housing_allowance, ar: 'التعويض عن السكن', fr: 'l’indemnité de logement'}
+      - {key: family_allowances, ar: 'التعويضات العائلية', fr: 'les allocations familiales'}
+      - {key: occasional_bonuses, ar: 'بعض التعويضات المنصوص عليها في عقد الشغل، أو اتفاقية الشغل الجماعية، أو النظام الداخلي، أو يقضي بها العرف، وذلك مثل التعويضات المؤداة في بعض المناسبات، ومنها الأعياد الدينية', fr: 'certaines primes prévues par le contrat, la convention collective, le règlement intérieur ou l’usage, comme celles des fêtes religieuses'}
+  maintenance:   # art. 390 (BO 5167 pp. 4079-4080)
+    cites: [/ma/loi/65-99/art_390]
+    page: {issue: '5167', page: 4079}
+    read: true
+    says: '«إذا كانت النفقة المستحقة للزوج طبقا لمدونة الأحوال الشخصية واجبة الأداء شهريا، لزم اقتطاع مبلغها بأكمله، كل شهر ، من حصة الأجر التي لا يمكن حجزها … يمكن عند الاقتضاء، أن تضاف حصة الأجر القابلة للحجز إلى ذلك الاقتطاع، إما ضمانا للوفاء بالاستحقاقات المتأخرة من النفقة مع المصاريف، وإما سدادا لديون وجبت لدائنين عاديين، أو متعرضين.»'
+  minimum_wage:   # the «الحد الأدنى القانوني للأجر» the bands are counted in: the work topic's rates (smig, smag) and the year's hours
+    rates: work/rates.yaml#smig
+    hourly_today: {amount: 17.92, from: '2026-01-01', cites: [/ma/decret/2-25-983/art_1], page: {issue: '7469', page: 10038}, read: true}
+    daily_agriculture_today: {amount: 97.44, from: '2026-04-01', cites: [/ma/decret/2-25-983/art_2], page: {issue: '7469', page: 10038}, read: true}
+    hours_a_year: {amount: 2288, cites: [/ma/loi/65-99/art_184], page: {issue: '5167', page: 4027}, read: true}
+    hours_a_year_agriculture: {amount: 2496, cites: [/ma/loi/65-99/art_184], page: {issue: '5167', page: 4028}, read: true}
+    hours_a_month_for_leave: {amount: 191, cites: [/ma/loi/65-99/art_238], page: {issue: '5167', page: 4041}, read: true,
+                              doubt: 'Art. 238 counts 191 hours as a month of work for paid leave only; named for reading R10.'}
+  repealed: {what: 'The dahir of 11 Jumada I 1360 (7 June 1941) on seizing and assigning a wage, repealed by art. 586 of the Labour Code', cites: [/ma/loi/65-99/art_586],
+             read: false, doubt: 'Art. 586 read on Adala''s copy only.'}
+
+# ── Point by point: what the law says of each kind of income (seizable or not, in what share, by which article).
+seizable:
+  - {key: private_wage, ar: 'أجر الأجير', fr: 'salaire d’un salarié', rule: bands, share_of: wage.bands,
+     cites: [/ma/loi/65-99/art_387, /ma/loi/65-99/art_388, /ma/loi/65-99/art_389, /ma/loi/65-99/art_390], page: {issue: '5167', page: 4078}, read: true}
+  - {key: civil_servant_pay, ar: 'راتب الموظف أو العون (الدولة، الجماعات، المؤسسات العمومية)', fr: 'traitement d’un fonctionnaire ou agent public', rule: bands_1962, share_of: civil_servant_bands,
+     cites: [/ma/dahir/1-61-090/art_1, /ma/dahir/1941-07-18/bo1499-2/art_6], page: {issue: '2612', page: 2669}, read: true,
+     doubt: 'The dahir of 18 Jumada I 1360 (14 June 1941), BO 1499 p. 1186, arts 1-2 as dahir 1.61.090 rewrote them in 1962: bands in dirhams a year never updated since. Its art. 4 leaves out birth, housing and family allowances; its art. 5 takes a monthly maintenance whole from the unseizable part. In the corpus the 1941 dahir for public pay is held inside the 7 June 1941 dahir''s text (/ma/dahir/1941-07-18/bo1499-2, from its art_1; its own arts 3 to 6 inside art_6). Reading R11.'}
+  - {key: cmr_pension, ar: 'معاش مدني من الصندوق المغربي للتقاعد', fr: 'pension civile (CMR)', rule: only_for, for: [state_balance, privileged_debt, maintenance], share: [1, 4], together: 50,
+     cites: [/ma/loi/11-71/art_7_17, /ma/loi/58-25/art_572], page: {issue: 3087 bis, page: 3400}, read: true,
+     doubt: 'Art. 39 of law 011.71 as printed in 1971; the corpus holds it inside the row art_7_17 (the law''s cut runs its articles 18 to 61 together). Later changes to art. 39 were not searched. The military pensions (013.71 art. 41) are said the same by 58.25 art. 572, not read.'}
+  - {key: rcar_pension, ar: 'معاش النظام الجماعي لمنح رواتب التقاعد', fr: 'pension du RCAR', rule: only_for, for: [state_balance, privileged_debt, maintenance], share: [1, 4], together: 50, assignable: [1, 4], floor: minimum_pension,
+     cites: [/ma/dahir/1-77-216/art_50, /ma/loi/91-12/art_2], page: {issue: '6156', page: 4390}, read: true}
+  - {key: private_pension, ar: 'معاش تقاعد أو عجز من القطاع الخاص', fr: 'pension de retraite ou d’invalidité du secteur privé', rule: bands, share_of: wage.bands, care_home_share: {married: 50, other: 90},
+     cites: [/ma/loi/58-25/art_572], page: {issue: '7485', page: 1299}, read: true,
+     says: '«ومع ذلك يجوز حجز وتحويل هذه المعاشات بنفس الشروط والحدود الخاصة بالأجور، ويجوز أن يصل الحد القابل للحجز والتحويل لفائدة المؤسسات الصحية أو دور إيواء المسنين لاستيفاء مقابل العلاج أو إقامة بها إلى 50 في المائة، إذا كان صاحبها متزوجا وإلى 90 في المائة في الحالات الأخرى.»'}
+  - {key: cnss_benefits, ar: 'تعويضات الضمان الاجتماعي (منها التعويضات العائلية ومعاشات الصندوق)', fr: 'prestations de la CNSS (dont allocations familiales et pensions)', rule: only_for, for: [maintenance], share_of: wage.bands,
+     cites: [/ma/dahir/1-72-184/art_67], page: {issue: '3121', page: 2186}, read: true,
+     says: '«ان التعويضات المقررة في ظهيرنا الشريف هذا لايمكن التخلي عنها ولا حجزها ما عدا فيما يخص اداء الديون المتعلقة بالنفقة التي قد يلزم بها المستفيدون من التعويضات وذلك طبق نفس الشيروط والحدود المطبقة على الاجور.»'}
+  - {key: family_allowances, ar: 'التعويضات العائلية', fr: 'allocations familiales', rule: never,
+     cites: [/ma/loi/58-25/art_572, /ma/loi/65-99/art_389, /ma/dahir/1-72-184/art_67], page: {issue: '7485', page: 1299}, read: true,
+     doubt: 'Unseizable for an ordinary creditor; CNSS art. 67 lets its benefits be seized for maintenance under the wage''s limits.'}
+  - {key: work_accident_annuity, ar: 'إيراد حادثة الشغل', fr: 'rente d’accident du travail', rule: never,
+     cites: [/ma/loi/18-12/art_115], page: {issue: '6328', page: 502}, read: true,
+     says: '«إن الإيرادات الممنوحة تطبيقا لهذا القانون غير قابلة للتحويل أو الحجز.»'}
+  - {key: work_accident_daily_allowance, ar: 'التعويض اليومي عن حادثة الشغل', fr: 'indemnité journalière d’accident du travail', rule: bands, share_of: wage.bands,
+     cites: [/ma/loi/18-12/art_77], page: {issue: '6328', page: 499}, read: false}
+  - {key: maintenance_received, ar: 'نفقة مستحقة للمحجوز عليه', fr: 'pension alimentaire reçue', rule: never,
+     cites: [/ma/loi/58-25/art_572], page: {issue: '7485', page: 1299}, read: true}
+  - {key: maintenance_owed, ar: 'نفقة واجبة على صاحب الأجر', fr: 'pension alimentaire due par le salarié', rule: whole_from_unseizable,
+     cites: [/ma/loi/65-99/art_390, /ma/loi/70-03/art_191], page: {issue: '5167', page: 4079}, read: true,
+     doubt: 'Family code art. 191 (Adala''s copy, not read on its page) lets the court have it deducted at source from a wage or an income.'}
+  - {key: expense_refunds, ar: 'مصاريف المكتب والتنقل وما يرد من تسبيقات العمل', fr: 'frais de bureau, de déplacement, remboursements de frais', rule: never,
+     cites: [/ma/loi/58-25/art_572, /ma/loi/65-99/art_389], page: {issue: '7485', page: 1299}, read: true}
+  - {key: death_capital, ar: 'رأسمال الوفاة (المرسوم 2.98.500)', fr: 'capital-décès des fonctionnaires', rule: never,
+     cites: [/ma/loi/58-25/art_572], page: {issue: '7485', page: 1299}, read: true}
+  - {key: bank_account, ar: 'حساب بنكي يتغذى من أجر', fr: 'compte bancaire alimenté par un salaire', rule: silent,
+     cites: [/ma/loi/58-25/art_572, /ma/loi/58-25/art_573], page: {issue: '7485', page: 1299}, read: true,
+     doubt: 'Law 58.25 says nothing of an account a wage is paid into. Art. 573 lets the debtor take from the garnishee «الجزء غير القابل للحجز من أجره أو راتبه»; art. 572 protects sums by what they are. Reading R12.'}
+civil_servant_bands:     # dahir 1.61.090 (BO 2612 of 16 November 1962, p. 2669), in dirhams a year
+  - {upto: 2000, share: [1, 10]}
+  - {upto: 4000, share: [1, 5]}
+  - {upto: 6000, share: [2, 5]}
+  - {upto: 8000, share: [1, 2]}
+  - {upto: 10000, share: [2, 3]}
+  - {upto: null, share: [1, 1]}
+
+# ── Enforcing a judgment under law 58.25 (BO 7485 of 23 February 2026, in force 23 August 2026).
+enforcement:
+  - {key: enforceable_years, years: 30, cites: [/ma/loi/58-25/art_449], page: {issue: '7485', page: 1282}, read: true,
+     says: '«تكون المقررات القضائية قابلة للتنفيذ خلال ثلاثين (30) سنة من تاريخ صدورها، وتسقط قابليتها للتنفيذ في مواجهة كل طرف محكوم عليه بانصرام هذا الأجل.»'}
+  - {key: final_or_provisional, cites: [/ma/loi/58-25/art_449, /ma/loi/58-25/art_223], page: {issue: '7485', page: 1252}, read: true,
+     says: 'A judgment is enforced once final, unless provisional enforcement is ordered; it must be ordered, without security, on an official deed, an acknowledged undertaking or a judgment that is res judicata; the court seized of the appeal rules on a stay within 30 days.'}
+  - {key: title_certain_due_liquid, cites: [/ma/loi/58-25/art_450], page: {issue: '7485', page: 1282}, read: true,
+     says: '«لا يجوز التنفيذ الجبري إلا بمقتضى سند تنفيذي يتضمن حقا محقق الوجود وحال الأداء ومعين المقدار.»'}
+  - {key: notice_to_pay, days: 10, cites: [/ma/loi/58-25/art_485, /ma/loi/58-25/art_486], page: {issue: '7485', page: 1286}, read: true,
+     says: 'Within 10 days of the request the bailiff serves the title with a notice to pay at once («إعذاره بالتنفيذ اختياريا حالا») or say what he means to do.'}
+  - {key: sums_into_court_fund, hours: 48, cites: [/ma/loi/58-25/art_487], page: {issue: '7485', page: 1286}, read: true}
+  - {key: debtor_proposes_payment, cites: [/ma/loi/58-25/art_488], page: {issue: '7485', page: 1286}, read: true,
+     says: 'The debtor may propose a way of paying suited to his means; with the creditor''s consent the judge adopts it, otherwise decides.'}
+  - {key: seizure_report, days: 4, cites: [/ma/loi/58-25/art_489], page: {issue: '7485', page: 1286}, read: true}
+  - {key: grace_period, max_months: 2, cites: [/ma/loi/58-25/art_477], page: {issue: '7485', page: 1285}, read: true,
+     says: '«يختص رئيس المحكمة بالبت في صعوبات التنفيذ الوقتية، وفي منح الأجل الإسترحامي الذي لا يعطى إلا لظروف خاصة، على أن لا يتعدى في مجموعه شهرين.»'}
+  - {key: threatening_fine, cites: [/ma/loi/58-25/art_470], page: {issue: '7485', page: 1285}, read: true,
+     says: 'For an obligation to do or not to do, the enforcement judge may impose a threatening fine unless one was already ordered; the creditor may also ask the court that judged for damages. The law sets no amount and no way of turning the fine into a sum.'}
+  - {key: offer_does_not_stop_enforcement, cites: [/ma/loi/58-25/art_490], page: {issue: '7485', page: 1286}, read: true}
+  - {key: offer_and_deposit, days: 15, cites: [/ma/loi/58-25/art_249, /ma/loi/58-25/art_252, /ma/loi/58-25/art_254], page: {issue: '7485', page: 1257}, read: true,
+     says: 'Offer through a bailiff; deposit at the registry within 15 days of the creditor''s refusal; the judgment holding the offer valid stops interest from the deposit''s day.'}
+  - {key: garnishment_declaration, days: 8, cites: [/ma/loi/58-25/art_576, /ma/loi/58-25/art_579], page: {issue: '7485', page: 1300}, read: true}
+  - {key: garnishment_payment, days: 15, cites: [/ma/loi/58-25/art_580], page: {issue: '7485', page: 1300}, read: true,
+     says: 'On an enforceable title, the garnishee hands the sums to the bailiff 15 days after his declaration unless a party disputes it.'}
+  - {key: garnishment_validation, days: 8, cites: [/ma/loi/58-25/art_581], page: {issue: '7485', page: 1300}, read: true,
+     says: 'On a president''s order, the creditor sues to validate within 8 days; sums not enough for all are shared among creditors pro rata («بالمحاصة»).'}
+  - {key: wage_garnishment_served_on_payer, cites: [/ma/loi/58-25/art_577], page: {issue: '7485', page: 1300}, read: true,
+     says: 'For wages or salaries the order is served on whoever pays them or on the paying accountant, «مع مراعاة التشريع المتعلق بعقل الأجور».'}
+  - {key: unseizable_things, cites: [/ma/loi/58-25/art_502, /ma/loi/58-25/art_572], page: {issue: '7485', page: 1288}, read: false}
+  - {key: distribution_order, order: [enforcement_costs, privileged_debts, ordinary_debts_pro_rata], cites: [/ma/loi/58-25/art_595], page: {issue: '7485', page: 1302}, read: true,
+     says: '«1 - مصاريف التنفيذ ؛ 2 - الديون الممتازة وغيرها من الديون ذات الأولوية مع مراعاة رتبها ؛ 3 - الديون العادية بالنسبة لمقدارها.»'}
+  - {key: distribution_days, cites: [/ma/loi/58-25/art_592, /ma/loi/58-25/art_593, /ma/loi/58-25/art_594, /ma/loi/58-25/art_595], page: {issue: '7485', page: 1302}, read: true,
+     says: 'Privileged creditors join within 15 days of notice; enough for all: paid within 10 days of the deposit; not enough: the judge has 3 days'' referral and 10 days to draw the distribution, open to objection for 15 days.'}
+  - {key: costs_follow_the_loser, cites: [/ma/loi/58-25/art_194, /ma/loi/58-25/art_195], page: {issue: '7485', page: 1248}, read: false,
+     says: 'Costs are borne by the party who lost, within what was ordered against him; the judgment states the costs liquidated.'}
+
+# ── What enforcement costs.
+bailiff:
+  tariff: {text: joint order 4306.14 of 26 November 2014, cites: [/ma/arrete/4306-14/art_1, /ma/arrete/4306-14/art_2], page: {issue: '6318', page: 8509}, read: true,
+           vat: excluded,
+           doubt: 'The order''s table (BO 6318 pp. 8509-8510) is not held in the corpus: the rows below are read on the page images. It was made under law 81.03; law 46.21 (BO 7412 of 12 June 2025, in force three months later) repealed 81.03 and keeps the texts made under it in force until replaced (art. 170); no newer tariff was found up to BO 7556.'}
+  law: {cites: [/ma/loi/46-21/art_19, /ma/loi/46-21/art_20, /ma/loi/46-21/art_170], page: {issue: '7412', page: 4325}, read: false,
+        says: 'Fees by a tariff set by regulation, with a fixed sum paid in advance (art. 19); paid by whoever asks for the act; part of the costs of the lawsuit; a settlement or withdrawal does not cancel them (art. 20).'}
+  rows:
+    - {key: summons, cites: [/ma/arrete/4306-14/art_1], amount: 50, per: person_or_domicile, page: {issue: '6318', page: 8509}, read: true, ar: 'تبليغ الاستدعاءات والمذكرات (كل المحاكم)', fr: 'signification des convocations et mémoires'}
+    - {key: notice_by_order, cites: [/ma/arrete/4306-14/art_1], amount: 100, page: {issue: '6318', page: 8509}, read: true, ar: 'تبليغ الإنذارات بناء على أمر قضائي', fr: 'signification des sommations sur ordonnance'}
+    - {key: judgment_service, cites: [/ma/arrete/4306-14/art_1], amount: 50, page: {issue: '6318', page: 8509}, read: true, ar: 'تبليغ الأوامر والأحكام والقرارات', fr: 'signification des ordonnances, jugements et arrêts'}
+    - {key: several_served_one_domicile, cites: [/ma/arrete/4306-14/art_1], amount: 30, per: person, page: {issue: '6318', page: 8509}, read: true, ar: 'إذا كان للمبلغ إليهم موطن أو محل إقامة واحد: 30 × عددهم', fr: 'même domicile : 30 DH par personne'}
+    - {key: protest, cites: [/ma/arrete/4306-14/art_1], amount: 150, rate: 1, most: 400, page: {issue: '6318', page: 8509}, read: true, ar: 'الاحتجاج: 150 بإضافة 1 % من مبلغ السند أو الشيك وأقصى ما يستوفى 400 درهم', fr: 'protêt : 150 DH plus 1 % du titre, au plus 400 DH',
+       doubt: 'Whether the 400 bounds the 1 % added or the whole fee: reading R13 does not cover it; not counted.'}
+    - {key: report_on_order, cites: [/ma/arrete/4306-14/art_1], amount: 150, page: {issue: '6318', page: 8509}, read: true, ar: 'محاضر المعاينة بناء على أمر قضائي', fr: 'constat sur ordonnance'}
+    - {key: interrogatory_notice, cites: [/ma/arrete/4306-14/art_1], amount: 150, per: domicile, page: {issue: '6318', page: 8509}, read: true, ar: 'الإنذار الاستجوابي بناء على أمر قضائي', fr: 'sommation interpellative'}
+    - {key: real_offer, cites: [/ma/arrete/4306-14/art_1], amount: 150, per: domicile, page: {issue: '6318', page: 8509}, read: true, ar: 'العرض العيني', fr: 'offre réelle'}
+    - {key: conservatory_seizure_movables, cites: [/ma/arrete/4306-14/art_1], amount: 100, page: {issue: '6318', page: 8510}, read: true, ar: 'الحجز التحفظي على المنقول', fr: 'saisie conservatoire mobilière'}
+    - {key: seizure_other, cites: [/ma/arrete/4306-14/art_1], amount: 150, page: {issue: '6318', page: 8510}, read: true, ar: 'الحجز التحفظي على الأصل التجاري أو العقار، الحجز لدى الغير، الوصفي، الارتهاني، الاستحقاقي، التنفيذي على المنقول، رفع الحجز بمقرر قضائي', fr: 'autres saisies, saisie-arrêt, mainlevée'}
+    - {key: seizure_with_difficulty, cites: [/ma/arrete/4306-14/art_1], multiply: 2, page: {issue: '6318', page: 8510}, read: true, ar: 'التعريفة × 2 إذا اضطر المفوض القضائي إلى المثول أمام قاضي المستعجلات بسبب صعوبة في التنفيذ', fr: 'tarif doublé en cas de difficulté portée en référé'}
+    - {key: sale_of_movables, cites: [/ma/arrete/4306-14/art_1], rate: 1, least: 200, most: 1000, page: {issue: '6318', page: 8510}, read: true, ar: 'بيع المنقول المادي بالمزاد العلني: 1 % من ثمن البيع، أقله 200 درهم وأقصاه «1000 ألف درهم»', fr: 'vente aux enchères de meubles : 1 % du prix, au moins 200 DH',
+       doubt: 'The page prints «وأقصى ما يستوفى مبلغ 1000 ألف درهم»: one thousand, or a thousand thousand. Held as printed; reading R15.'}
+    - {key: enforce_to_do, cites: [/ma/arrete/4306-14/art_1], amount: 500, page: {issue: '6318', page: 8510}, read: true, ar: 'تنفيذ الأوامر والأحكام والقرارات القاضية بالقيام بعمل أو الامتناع عن القيام بعمل', fr: 'exécution d’une obligation de faire ou de ne pas faire'}
+    - {key: travel, cites: [/ma/arrete/4306-14/art_1], per_km: 3, page: {issue: '6318', page: 8510}, read: true, ar: 'تعويض كيلومتري قدره 3 دراهم ذهابا وإيابا انطلاقا من مقر المحكمة', fr: '3 DH du kilomètre aller-retour depuis le siège du tribunal'}
+    - {key: settlement, cites: [/ma/arrete/4306-14/art_1], page: {issue: '6318', page: 8510}, read: true, ar: 'الصلح أو التنازل لا يعفي طالب التنفيذ من أداء أجر المفوض القضائي متى بدأ في إجراءات التنفيذ', fr: 'la transaction ou le désistement ne dispense pas de payer l’huissier une fois l’exécution commencée'}
+  collection:      # «استيفاء وتحصيل المبالغ المالية» (BO 6318 p. 8510): borne by the creditor, on the sums actually collected
+    cites: [/ma/arrete/4306-14/art_1]
+    page: {issue: '6318', page: 8510}
+    read: true
+    borne_by: creditor
+    fixed: {amount: 150, upto: 3000, paid_in_advance: true}
+    bands:
+      - {from: 3001, to: 6000, rate: 4}
+      - {from: 6001, to: 20000, rate: 3}
+      - {over: 20000, rate: 2, least: 800}
+    most: 10000
+    says: '«- مبلغ ثابت: قدره 150 درهما عن المبلغ المتراوح بين 1 و 3000 درهم يؤدى مسبقا. يضاف إليه رسم نسبي يحدد كما يلي: 4 % عن الجزء من المبلغ المتراوح بين 3001 و6000 درهم؛ 3 % عن الجزء من المبلغ المتراوح بين 6001 و20000 درهم؛ 2 % فيما زاد عن مبلغ 20000 درهم وأقل ما يستحق 800 درهم؛ وفي جميع الحالات فإن أقصى ما يستحق هو مبلغ 10.000 درهم؛ ويحسب الرسم النسبي المذكور الذي يتحمله الدائن باعتبار المبالغ المحصلة أو المستوفاة بالفعل.»'
+    doubt: 'Whether «أقل ما يستحق 800 درهم» bounds the whole fee or the 2 % slice: reading R13.'
+  registry_fees: [deposit_of_sums, payment_during_enforcement, notification, real_offers, garnishment, movable_seizure, real_estate_seizure,
+                  seizure_conversion, seizure_resumption, public_sale_movables, judicial_sale_real_estate, distribution]   # court_fees.yaml, arts 53 to 60
+  registration_duty:
+    cites: [/ma/code/cgi/art_127, /ma/code/cgi/art_128, /ma/code/cgi/art_133]
+    read: false
+    page: {issue: null, page: null}
+    says: 'The tax code makes judgments subject to registration when their nature or content bears a proportional duty (art. 127-I-C-3°), within three months (art. 128-II); a writing that holds a money obligation not already registered bears 1,5 % (art. 133-I-C-5°). Named, never counted.'
+    doubt: 'Read on the DGI''s 2026 edition held in the corpus, not on a page; whether a judgment ordering a sum falls under art. 133-I-C-5° is not said here.'
+
+# ── Where the texts allow two computations. Each is a named switch; `default` is the first option unless said.
+readings:
+  - key: R1
+    question: How a year's rate is spread over days
+    cites: [/ma/code/doc/art_873, /ma/code/doc/art_132]
+    options:
+      - {key: days_365, says: 'interest = capital × rate × days ÷ 365, every year (art. 132 counts a year as 365 full days)'}
+      - {key: actual_actual, says: 'each calendar year''s days divided by that year''s length (366 in a leap year)'}
+      - {key: whole_years_then_days, says: 'whole years from the starting day at the full rate (art. 873: a rate for a whole year), the rest × days ÷ 365'}
+    default: days_365
+  - key: R2
+    question: Whether the first and the last day bear interest
+    cites: [/ma/code/doc/art_131]
+    options:
+      - {key: start_excluded, says: 'the starting day is not counted (art. 131), the day of payment is: days = payment day − starting day'}
+      - {key: both_counted, says: 'both days counted: days + 1'}
+    default: start_excluded
+  - key: R3
+    question: From which day interest runs when the judgment orders legal interest without a day
+    cites: [/ma/code/doc/art_255, /ma/code/doc/art_130, /ma/code/doc/art_263]
+    options:
+      - {key: claim_day, says: 'from the day the claim was filed (a claim in court is a notice, art. 255)'}
+      - {key: judgment_day, says: 'from the judgment (art. 130 for an obligation born of a delict; a sum the judgment fixes)'}
+      - {key: final_judgment_day, says: 'from the day the judgment became final'}
+      - {key: notice_day, says: 'from a notice to pay served before the claim, when there was one'}
+    default: claim_day
+    note: 'The judgment''s own words always win; the tool asks for the day and only proposes these.'
+  - key: R4
+    question: Which head a part payment settles first when the debtor names none
+    cites: [/ma/code/doc/art_323]
+    options:
+      - {key: costs_interest_capital, says: 'costs, then interest, then capital (the order the French civil code prints; the Moroccan code is silent)'}
+      - {key: capital_first, says: 'capital first, as «أكثرها كلفة على المدين» (art. 323): capital bears interest, interest does not (art. 874)'}
+      - {key: costs_capital_interest, says: 'costs, then capital, then interest'}
+    default: capital_first      # the order the Code itself prints (art. 323); the tools that compute on these texts count by it and show the other
+  - key: R5
+    question: Whether costs and the bailiff's fees bear interest
+    cites: [/ma/loi/58-25/art_194]
+    options:
+      - {key: no, says: 'interest only on the sum the judgment orders it on'}
+      - {key: yes_from_liquidation, says: 'legal interest on liquidated costs from their liquidation'}
+    default: no
+  - key: R6
+    question: Whether unpaid interest becomes capital
+    cites: [/ma/code/doc/art_873, /ma/code/doc/art_874]
+    options:
+      - {key: never, says: 'never (art. 874; a judgment does not stipulate)'}
+      - {key: half_yearly_commercial, says: 'in commercial matters, after each half year (art. 873) when the judgment orders it'}
+    default: never
+  - key: R7
+    question: The wage the bands fall on
+    cites: [/ma/loi/65-99/art_389]
+    options:
+      - {key: gross, says: 'the gross wage with all its additions, less art. 389''s list'}
+      - {key: net_of_withholdings, says: 'the same, less the contributions and income tax the employer must withhold'}
+    default: gross
+  - key: R8
+    question: Year or month
+    cites: [/ma/loi/65-99/art_387]
+    options:
+      - {key: yearly_spread, says: 'the bands on the yearly wage; the monthly share is the yearly share ÷ 12'}
+      - {key: monthly, says: 'each month''s wage against the yearly thresholds ÷ 12 (differs when the wage varies)'}
+    default: yearly_spread
+  - key: R9
+    question: Which legal minimum wage
+    cites: [/ma/loi/65-99/art_387, /ma/decret/2-25-983/art_1, /ma/decret/2-25-983/art_2]
+    options:
+      - {key: own_sector, says: 'the hourly minimum for a worker outside agriculture, the daily minimum for an agricultural worker'}
+      - {key: always_hourly, says: 'the hourly minimum for everyone'}
+    default: own_sector
+  - key: R10
+    question: The minimum wage of a year
+    cites: [/ma/loi/65-99/art_184, /ma/loi/65-99/art_238]
+    options:
+      - {key: hours_2288, says: 'hourly minimum × 2,288 (art. 184): 41,000.96 DH in 2026; agriculture: daily minimum × 312 (art. 238: 26 days of work make a month)'}
+      - {key: hours_191_by_12, says: 'hourly minimum × 191 × 12 (the month of art. 238): 41,072.64 DH in 2026'}
+    default: hours_2288
+  - key: R11
+    question: A civil servant's pay
+    cites: [/ma/dahir/1-61-090/art_1, /ma/loi/65-99/art_387]
+    options:
+      - {key: dahir_1962, says: 'the 1941 dahir''s bands as set in dirhams in 1962 (everything above 10,000 DH a year seizable)'}
+      - {key: labour_code_bands, says: 'the Labour Code''s art. 387 by analogy'}
+    default: dahir_1962
+    note: 'The text in force is the 1962 one; the tool shows both and says which one is printed law.'
+  - key: R12
+    question: A bank account fed by a wage
+    cites: [/ma/loi/58-25/art_572, /ma/loi/58-25/art_573]
+    options:
+      - {key: whole_account, says: 'the account is seizable whole: the law protects a wage in the employer''s hands'}
+      - {key: wage_share_protected, says: 'the month''s unseizable share stays protected once paid in'}
+    default: whole_account
+  - key: R13
+    question: The least fee of 800 DH on a collection above 20,000 DH
+    cites: [/ma/arrete/4306-14/art_1]
+    options:
+      - {key: whole_fee, says: 'the whole fee is at least 800 DH once the sum collected passes 20,000'}
+      - {key: top_slice, says: 'the 2 % slice alone is at least 800 DH'}
+    default: whole_fee
+  - key: R14
+    question: The day a dahir that names none took effect (1945, 1948, 1950)
+    cites: [/ma/dahir/1945-04-27/bo1696-6/art_1, /ma/dahir/1948-03-26/bo1848-2/art_1, /ma/dahir/1950-07-14/bo1968-4/art_1]
+    options:
+      - {key: issue_day, says: 'the day of the issue that printed it'}
+      - {key: promulgation_day, says: 'the day of its «اطلع عليه واذن بنشره» (19 March 1945, 15 March 1948, 3 July 1950)'}
+    default: issue_day
+  - key: R15
+    question: The most a bailiff takes on a sale of movables
+    cites: [/ma/arrete/4306-14/art_1]
+    options:
+      - {key: one_thousand, says: '1,000 DH («1000 … درهم»)'}
+      - {key: one_million, says: '1,000,000 DH («1000 ألف درهم» read as written)'}
+    default: one_thousand

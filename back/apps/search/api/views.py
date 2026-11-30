@@ -181,7 +181,7 @@ class Suggest(PublicView):
 
     def get(self, request):
         q = _asked(request, TYPED_MOST)
-        return generation.answer(['suggest', settings.SHOW_DRAFTS, q], lambda: suggest(q), timeout=SUGGEST_KEPT)
+        return generation.answer(['suggest', settings.SHOW_DRAFTS, settings.PARTS, q], lambda: suggest(q), timeout=SUGGEST_KEPT)
 
 
 def _cited(c: dict) -> dict:

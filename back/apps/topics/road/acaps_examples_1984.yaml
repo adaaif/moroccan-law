@@ -1,0 +1,50 @@
+# The three worked examples of ACAPS's Arabic guide to dahir 1.84.177 («دليل موضوعاتي: تعويض ضحايا حوادث تسببت فيها عربات
+# برية ذات محرك، ظهير 1984», July 2023), as the guide prints them, each with its page: a witness of the table in force
+# before 29 January 2026 (compensation_1984.json: 346,500 at 40 years and 54,000 dirhams a year, 116,046 at 40 years and
+# the lowest earnings, 9,270) and of how the regulator computed under the earlier text. Amounts in dirhams as printed.
+# The guide's file is kept with its hash in data/sources/road/MANIFEST.tsv (acaps_guide_dahir_1984_ar.pdf).
+source:
+  file: sources/road/acaps_guide_dahir_1984_ar.pdf
+  url: https://www.acaps.ma/sites/default/files/acaps_guide_dahir_1984_version_arabe_finale.pdf
+  sha256: 095d7000ec23158546fb9e5abb6caba488b4349204d6208a328f0b2862105bd0
+  made: '2023-07-28'
+examples:
+  - key: basic
+    page: 11
+    words: 'نأخذ على سبيل المثال شخصا تعرض لحادثة سير وتبث أن نسبة مسؤوليته في الحادثة 50% … الضحية من مواليد 1983 (سنه 40 سنة) يبلغ دخله السنوي 54000 درهم'
+    victim: {born: 1983, age: 40, earnings: 54000}
+    share_borne_by_the_victim: 50      # «نسبة مسؤوليته في الحادثة 50%»: half the indemnity is due
+    rate: 20
+    capital: 346500                    # «رأس المال المعتمد للضحية في هذه الحالة هو 346 500 درهم»
+    lines:
+      - {head: basic, formula: '346 500 x 20% x 50%', amount: 34650}
+  - key: complementary
+    page: 13
+    words: 'لنأخذ حالة ضحية المثال 1 … تقرير الطبيب الخبير حدد أيضا ألما جسمانيا مهما (نسبته 5 %) وكذا تشوها خلقيا ليس له عواقب سلبية على المسار المهني للضحية لكنه على جانب من الأهمية بنسبة تصل إلى (5 %)'
+    victim: {age: 40, earnings: 54000}
+    share_borne_by_the_victim: 50
+    rate: 20
+    capital: 346500
+    capital_at_minimum: 116046         # «116 046 درهم (حسب جدول الظهير)»: age 40, the lowest earnings (9,270 since 1999)
+    lines:
+      - {head: pain, degree_as_printed: 'مهم', percent_as_printed: 5, formula: '116 046 x 5% x 50%', amount: 2901.15}
+      - {head: disfigurement, degree_as_printed: 'على جانب من الأهمية', career: false, percent_as_printed: 5,
+         formula: '346500 x 5% x 50%', amount: 8662.5}
+    # The guide calls the pain «مهم» and applies 5 %. Art. 10 b) of the dahir as BO 3753 printed it (p. 931) gives 5 % for a
+    # pain «على جانب من الأهمية», 7 % for «مهم», 10 % for «مهم جدا»; the guide's own table (p. 12) says the same. With 7 %
+    # the line would be 4,061.61. Its figure is kept as printed; the difference is the guide's.
+  - key: death
+    page: 16
+    words: 'لنأخذ حالة الضحية في المثال 1. إذا توفي، سيحصل ذوو حقوقه على تعويضات محسوبة وفقا للنسب المستحقة لهم المطبقة على الرأس المال المعتمد، مع مراعاة حصة المسؤولية'
+    capital: 346500
+    share_borne_by_the_victim: 50
+    beneficiaries:                     # «تعويض من كل (الرأس المال المعتمد x النسبة x نسبة المسؤولية)»
+      - {who: spouse, percent: 25, amount: 43312.50}
+      - {who: child, age_as_printed: 'الأقل من 5 سنوات', percent: 25, amount: 43312.50}
+      - {who: child, age_as_printed: 'الذين تتراوح أعمارهم بين 5 و10 سنوات', percent: 20, amount: 34650.00}
+      - {who: child, age_as_printed: 'الذين تزيد أعمارهم عن 17 سنة', percent: 10, amount: 17325.00}
+      - {who: father, percent: 10, amount: 17325.00}
+      - {who: mother, percent: 10, amount: 17325.00}
+    total: {percent: 100, amount: 173250.00}
+    # The percentages add up to 100: art. 12's reduction and art. 13's increase do not come into play. The guide (p. 15)
+    # reads art. 13's limit as each one's share: «لا يمكن أن يتجاوز إجمالي حصة كل مستفيد 50% من الرأس المال المعتمد».

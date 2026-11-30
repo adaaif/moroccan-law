@@ -22,7 +22,7 @@ const KIND: [RegExp, Kind][] = [
   [/^\/blog\/[^/]+$/, 'post'],
   [/^\/(discussion|talk|explain)(\/.*)?$|^\/(questions|people\/[^/]+)$/, 'talk'],
   [/^\/(me(\/following)?|saved|account(\/settings)?|login|register|forgot|reset|connect|auth\/google|letters\/stop|review)$/, 'account'],
-  [/^\/(about|data|rules|privacy|corrections|check|ai)$/, 'page'],
+  [/^\/(about|data|rules|privacy|corrections|check|ai|app)$/, 'page'],
   [/^\/embed\/./, 'embed'],
 ];
 

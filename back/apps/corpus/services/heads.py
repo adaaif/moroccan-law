@@ -68,9 +68,10 @@ def flags() -> str:
     the hard-moment review: a cold page made that request each visit)."""
     from apps.accounts.services import google
     from apps.discussion.services import counters
+    from apps.seo.services import phone_app
     on = {'open': settings.REGISTRATION_OPEN, 'discussion': settings.DISCUSSION_OPEN,
           'talk_alive': settings.DISCUSSION_OPEN and counters.alive(), 'mcp_open': settings.MCP_AUTH != 'required',
-          'google': google.client_id()}
+          'google': google.client_id(), 'app': phone_app.links()}
     return f'<script type="application/json" id="flags">{json.dumps(on)}</script>'
 
 

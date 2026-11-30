@@ -1,0 +1,53 @@
+# /ma/loi/65-99 as Adala's copy prints it, read against the Bulletin on 30 November 2026: the articles on the end of a
+# contract and what it gives (13, 14, 32 to 76, 184, 231, 232, 238, 249 to 254, 350 to 353, 356, 358, 395, 526), each on
+# its page image of BO 5167 (8 December 2003), pages 3980 to 4116, every figure, every «أو» and every list item; art. 32
+# as law 2.21 left it, against BO 6959 bis (9 February 2021), page 1140. The words of the copy were already the page's
+# (the readings of 20 October and 7 November put its turned and split words right): what is put right here is how a
+# figure or a list stands. A percentage keeps its sign after the figure, as the page prints it («100%» in art. 58,
+# «5 %» in art. 350); art. 32's items get the numbers law 2.21 prints («1.» to «7.»); art. 184's second paragraph ends
+# on «192.» and the third starts on its own line; art. 252 names «المادة 238،» with its comma after the number.
+# Where the Bulletin misprints a word, the copy's word stays: art. 67 prints «والبث فيها» for «والبت فيها», art. 54
+# «النوافس» (kept as printed by the copy too).
+text: /ma/loi/65-99
+document: issues/bo_ar/BO_5167_ar.pdf
+read_on: '2026-11-30'
+fixes:
+  - {arts: [32], wrong: 'فترة أداء الخدمة العسكرية؛', right: '1. فترة أداء الخدمة العسكرية؛'}      # BO 6959 bis p. 1140: «1. فترة أداء الخدمة العسكرية ؛» (law 2.21 art. 1)
+  - {arts: [32], wrong: '.2 تغيب', right: '2. تغيب'}      # BO 6959 bis p. 1140: «2. تغيب الأجير لمرض»
+  - {arts: [32], wrong: '.3 فترة', right: '3. فترة'}      # BO 6959 bis p. 1140: «3. فترة ما قبل وضع الحامل حملها»
+  - {arts: [32], wrong: '.4 فترة', right: '4. فترة'}      # BO 6959 bis p. 1140: «4. فترة العجز المؤقت»
+  - {arts: [32], wrong: '.5 فترات', right: '5. فترات'}      # BO 6959 bis p. 1140: «5. فترات تغيب الأجير»
+  - {arts: [32], wrong: '.6 مدة', right: '6. مدة'}      # BO 6959 bis p. 1140: «6. مدة الإضراب ؛»
+  - {arts: [32], wrong: '.7 الإغلاق', right: '7. الإغلاق'}      # BO 6959 bis p. 1140: «7. الإغلاق القانوني للمقاولة بصفة مؤقتة.»
+  - {arts: [38], wrong: 'استنفاذ', right: 'استنفاد'}      # BO 5167 p. 3988: «بعد استنفاد هذه العقوبات داخل السنة»
+  - {arts: [58], wrong: '%100', right: '100%'}      # BO 5167 p. 3994: «يرفع بنسبة 100% التعويض المستحق»
+  - {arts: [68], wrong: 'تسييرها بنص تنظيمي', right: 'تسييرها بنص تنظيمي.'}      # BO 5167 p. 3996: the article ends on its full stop
+  - {arts: [75], wrong: 'مازال', right: 'ما زال'}      # BO 5167 p. 3999: «مختلف الحقوق التي ما زال متمسكا بها»
+  - {arts: [184], wrong: 'و .192 تحدد', right: "و 192.\nتحدد"}      # BO 5167 pp. 4027-4028: «… في المواد 189 و190 و192.», then «تحدد مدة الشغل العادية في النشاطات الفلاحية …» as its own paragraph
+  - {arts: [252], wrong: 'المادة ،238 وذلك', right: 'المادة 238، وذلك'}      # BO 5167 p. 4045: «كما تم تعريفه في المادة 238، وذلك إذا ثبت»
+  - {arts: [350], wrong: '%5', right: '5 %'}      # BO 5167 p. 4069: «5 % من الأجر المؤدى له، بعد قضائه سنتين في الشغل»
+  - {arts: [350], wrong: '%10', right: '10 %'}      # BO 5167 p. 4069: «10 % … بعد قضائه خمس سنوات»
+  - {arts: [350], wrong: '%15', right: '15 %'}      # BO 5167 p. 4069: «15 % … بعد قضائه اثنتي عشرة سنة»
+  - {arts: [350], wrong: '%20', right: '20 %'}      # BO 5167 p. 4069: «20 % … بعد قضائه عشرين سنة»
+  - {arts: [350], wrong: '%25', right: '25 %'}      # BO 5167 p. 4069: «25 % … بعد قضائه خمسة وعشرين سنة»
+  - {arts: [352], wrong: 'لايمكن', right: 'لا يمكن'}      # BO 5167 p. 4069: «بحيث لا يمكن إسقاطها»
+headings:
+  - {wrong: 'الفرع الثامن : توصيل', right: 'الفرع الثامن: توصيل'}      # BO 5167 p. 3998: «الفرع الثامن / توصيل تصفية كل حساب», over arts 73 to 76
+---
+# /ma/decret/2-04-469 (the notice) as Adala's copy prints it, read against BO 5279 (3 January 2005), page 11. The table
+# of article 1 is the page's to the figure (managers: under a year one month, from one year to 5 two months, over 5
+# three; employees and workers: eight days, one month, two months); the copy had run the managers' last two rows into
+# one line without their dashes and drawn each group's bullet as «٠». The decree was signed on 16 Dhu al-Qa'da 1425,
+# 29 December 2004, as its title and its last line print it; the copy's title said 9 December. The page's second visa
+# («وبعد دراسة المشروع في المجلس الوزاري المنعقد في 9 ذي القعدة 1425 (22 ديسمبر 2004)») is not in the copy's preamble:
+# a preamble's words are put right as they stand, never added to, so it is said here and left.
+text: /ma/decret/2-04-469
+document: issues/bo_ar/BO_5279_ar.pdf
+read_on: '2026-11-30'
+fixes:
+  - {arts: [1], wrong: '٠بالنسبة للأطر', right: '• بالنسبة للأطر'}      # BO 5279 p. 11: «• بالنسبة للأطر ومن شابههم، حسب أقدميتهم :»
+  - {arts: [1], wrong: '٠ بالنسبة للمستخدمين', right: '• بالنسبة للمستخدمين'}      # BO 5279 p. 11: «• بالنسبة للمستخدمين والعمال، حسب أقدميتهم :»
+  - {arts: [1], wrong: 'أقل من سنة ................................................... شهر واحد؛ من سنة إلى 5 سنوات ............................................شهران؛ أكثر من 5 سنوات ........................................... ثلاثة أشهر.', right: "- أقل من سنة ................................................... شهر واحد؛\n- من سنة إلى 5 سنوات ............................................ شهران؛\n- أكثر من 5 سنوات ........................................... ثلاثة أشهر."}      # BO 5279 p. 11: the managers' three rows, each on its line after its dash
+title:
+  - {wrong: '(9 ديسمبر 2004)', right: '(29 ديسمبر 2004)'}      # BO 5279 p. 11: «مرسوم رقم 2.04.469 صادر في 16من ذي القعدة 1425 (29 ديسمبر 2004)»
+signed_on: '2004-12-29'

@@ -170,6 +170,7 @@
         fr: 'L’action est introduite par une requête écrite déposée au greffe ou par voie électronique, datée et signée par le demandeur, son mandataire ou son avocat. Elle contient, à peine d’irrecevabilité, les nom et prénom, qualité et domicile de chaque partie, le numéro de carte nationale du demandeur, les données du mandataire ou de l’avocat, et un résumé de l’objet, des faits et des moyens. Les pièces y sont jointes contre un récépissé qui en indique le nombre et la nature.'
       cites: [/ma/loi/58-25/art_76, /ma/loi/58-25/art_77]
       papers: checklists/claim
+      tool: tools/fees-count    # shown only where its part is installed
     - title: {ar: 'من يمثلك', fr: 'Qui vous représente'}
       answer: {ar: 'تترافع بنفسك أمام محاكم الدرجة الأولى، أو بمحام، أو بوكيل من زوجك أو أصهارك أو أقاربك إلى الدرجة الثانية بوكالة مصادق عليها.', fr: 'Vous plaidez vous-même en première instance, ou par avocat, ou par un mandataire — conjoint, allié ou parent jusqu’au deuxième degré — muni d’une procuration légalisée.'}
       body:
@@ -303,12 +304,14 @@
         ar: 'يجب أن يتضمن مقال الاستئناف، تحت طائلة عدم القبول، أسماء المستأنف والمستأنف عليه وصفتهما وموطنهما، ورقم البطاقة الوطنية للمستأنف، وبيانات المحامي عند الاقتضاء، وموضوع الطلب والوقائع والوسائل، مع المستندات، ونسخ مشهود بمطابقتها بعدد المستأنف عليهم؛ وإلا طلبت كتابة الضبط النسخ داخل عشرة أيام.'
         fr: 'La requête d’appel contient, à peine d’irrecevabilité, les noms, qualités et domiciles de l’appelant et de l’intimé, le numéro de carte de l’appelant, les données de l’avocat le cas échéant, l’objet, les faits et moyens, avec les pièces et des copies certifiées pour chaque intimé ; à défaut, le greffe les demande sous dix jours.'
       cites: [/ma/loi/58-25/art_216]
+      tool: tools/fees-count?k=appeal    # shown only where its part is installed
     - title: {ar: 'النقض', fr: 'La cassation'}
       answer: {ar: 'ثلاثون يوما من التبليغ في المدني، بمقال يوقعه محام مقبول أمام محكمة النقض؛ ولا نقض في الطلبات حتى 30.000 درهم ولا في الكراء.', fr: 'Trente jours dès la notification au civil, par une requête signée d’un avocat agréé près la Cour de cassation ; pas de cassation jusqu’à 30 000 DH ni pour les loyers.'}
       body:
         ar: 'يحدد أجل الطعن أمام محكمة النقض في ثلاثين يوما من تاريخ تبليغ الحكم إلى الشخص نفسه أو في موطنه. ويقدم بمقال مكتوب موقع عليه من أحد المحامين المقبولين للترافع أمامها. ولا يقبل النقض في الأحكام الصادرة في الطلبات التي لا تتجاوز ثلاثين ألف درهم، ولا في استيفاء واجبات الكراء ومراجعتها. ولا يوقف النقض التنفيذ إلا في الأحوال الشخصية والزور والتحفيظ العقاري وحالات أخرى يحددها القانون. ويوقف أجله إيداع طلب المساعدة القضائية.'
         fr: 'Le pourvoi est formé dans les trente jours de la notification du jugement à la personne ou à son domicile, par requête signée d’un avocat agréé près la Cour de cassation. Il n’est pas ouvert contre les jugements sur des demandes de trente mille dirhams ou moins, ni sur le recouvrement et la révision des loyers. Il ne suspend l’exécution qu’en statut personnel, en faux, en immatriculation foncière et dans d’autres cas légaux. Le dépôt d’une demande d’assistance judiciaire suspend son délai.'
       cites: [/ma/loi/58-25/art_380, /ma/loi/58-25/art_376, /ma/loi/58-25/art_375, /ma/loi/58-25/art_383]
+      tool: tools/fees-count?k=cassation    # shown only where its part is installed
     - title: {ar: 'في الزجري', fr: 'Au pénal'}
       answer: {ar: 'الاستئناف عشرة أيام من النطق بالحكم أو من التبليغ، والتعرض عشرة أيام من التبليغ، والنقض عشرة أيام من صدور القرار.', fr: 'L’appel dix jours dès le prononcé ou la notification, l’opposition dix jours dès la notification, la cassation dix jours dès la décision.'}
       body:
@@ -345,12 +348,14 @@
         fr: 'L’agent d’exécution notifie au débiteur, dans les dix jours de la demande, la demande et le titre, à personne ou à domicile, en le sommant d’exécuter volontairement sur-le-champ ou de faire connaître ses intentions. S’il demande un délai, le juge de l’exécution décide ; s’il refuse ou se dit insolvable, l’agent procède aux mesures sous le contrôle du juge.'
       cites: [/ma/loi/58-25/art_486]
       delay: {on_day: true, days: 10, from: {ar: من تقديم طلب التنفيذ, fr: de la demande d’exécution}}
+      tool: tools/judgment-count    # shown only where its part is installed
     - title: {ar: 'الحجز', fr: 'La saisie'}
       answer: {ar: 'الحجز التحفظي بأمر من الرئيس يرفع بعده الدعوى داخل 10 أيام؛ ثم الحجز التنفيذي والبيع بالمزاد.', fr: 'La saisie conservatoire sur ordonnance du président, l’action au fond dans les 10 jours ; puis la saisie-exécution et la vente aux enchères.'}
       body:
         ar: 'يصدر الأمر بالحجز التحفظي عن رئيس المحكمة لضمان دين يرجح جديته، وإذا لم يرفع طالبه دعوى في الموضوع وجب عليه رفعها داخل عشرة أيام من الأمر وإلا شطب عليه. وللمحجوز عليه أن يعترض خلال ثمانية أيام من تبليغه. وينتقل المكلف بالتنفيذ إلى مكان الأموال المراد حجزها، ويستعين عند الاقتضاء بالقوة العمومية.'
         fr: 'La saisie conservatoire est ordonnée par le président pour une créance qui paraît fondée ; si l’action au fond n’est pas déjà engagée, elle doit l’être dans les dix jours, sinon la saisie est levée. Le saisi peut s’y opposer dans les huit jours de la notification. L’agent se rend sur les lieux des biens, avec la force publique si besoin.'
       cites: [/ma/loi/58-25/art_496, /ma/loi/58-25/art_508]
+      tool: tools/judgment-count?k=wage    # shown only where its part is installed
     - title: {ar: 'الصعوبات', fr: 'Les difficultés'}
       answer: {ar: 'أوامر الرئيس في صعوبات التنفيذ الوقتية تستأنف داخل 10 أيام.', fr: 'Les ordonnances du président sur les difficultés d’exécution provisoires sont susceptibles d’appel dans les 10 jours.'}
       body:

@@ -23,9 +23,12 @@ let items: SavedArticle[] = [];
 let loaded = false;
 const listeners = new Set<() => void>();
 
-/** A family kept from the inheritance calculator (IR16 of the inheritance review): its code, which holds the whole
- *  case, under the name the reader gave it. On this device only, like the articles. */
-export type SavedFamily = { code: string; name: string; savedAt: string };
+/** A case kept from a part's tool (kit/part.ts, `saved`), in the store named `families` since its first one: its code,
+ *  which holds the whole case, under the name the reader gave it. On this device only, like the articles. `plan`: the
+ *  reader counted for themselves, and the case reopens in that mode; absent on a case kept before, an ordinary count.
+ *  `kind`: the part whose tool kept it, so «محفوظاتي» lists it under that part; absent on a case kept before a second
+ *  part kept cases. The store's name and the database's version never change: a case kept on a phone would be lost. */
+export type SavedFamily = { code: string; name: string; savedAt: string; plan?: boolean; kind?: string };
 const FAMILIES = 'families';
 
 function open(): Promise<IDBDatabase> {
@@ -110,14 +113,23 @@ async function loadFamilies() {
     // A private window may refuse IndexedDB: nothing is kept.
   }
 }
-export async function saveFamily(code: string, name: string) {
-  const record: SavedFamily = { code, name, savedAt: new Date().toISOString() };
+export async function saveFamily(code: string, name: string, plan = false, kind?: string) {
+  const record: SavedFamily = { code, name, savedAt: new Date().toISOString(), ...(plan ? { plan } : {}), ...(kind ? { kind } : {}) };
   await run('readwrite', (s) => s.put(record), FAMILIES);
   publishFamilies([record, ...families.filter((x) => x.code !== code)]);
 }
 export async function forgetFamily(code: string) {
   await run('readwrite', (s) => s.delete(code), FAMILIES);
   publishFamilies(families.filter((x) => x.code !== code));
+}
+/** The tab's planner mode («كنحسب لراسي»): the tool reads it as it opens. A kept case opened from «محفوظاتي» sets it
+ *  first, so the case comes back in the mode it was kept in. */
+export const PLANNER = 'law.inherit.plan';
+export function reopenIn(f: SavedFamily) {
+  try {
+    if (f.plan) window.sessionStorage.setItem(PLANNER, '1');
+    else window.sessionStorage.removeItem(PLANNER);
+  } catch { /* a tab that keeps nothing opens the family as an ordinary count */ }
 }
 /** The families kept on this device, the latest first. */
 export function useFamilies(): SavedFamily[] {

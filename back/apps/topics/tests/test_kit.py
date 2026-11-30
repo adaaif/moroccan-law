@@ -124,7 +124,10 @@ def test_a_topic_folder_is_whole_in_both_languages(slug):
     for kind in kit.KINDS:
         for key, item in content[kind].items():
             assert kit.links(item) <= keys, (kind, key, kit.links(item) - keys)
-    assert all(re.fullmatch(r'/ma/(loi|decret|dahir|loi-organique|code|projet-loi)/[\w-]+/art_[\w-]+', p) for p in kit.cited(content))
+    # An article's address, or a text's annex; a minister's order too, at the address its kind and year give it (the
+    # work-accident figures cite orders 4373.14, 4372.14, 2663.19, 2662.19 and decree 2.10.319's tables).
+    article = r'/ma/(?:(?:loi|decret|dahir|loi-organique|code|projet-loi|arrete)|(?:decision|texte)/\d{4})/[\w-]+/(?:art_[\w-]+|annex)'
+    assert all(re.fullmatch(article, p) for p in kit.cited(content)), [p for p in kit.cited(content) if not re.fullmatch(article, p)]
 
     def bilingual(obj, where):
         if isinstance(obj, dict):
@@ -145,6 +148,7 @@ def test_a_topic_folder_is_whole_in_both_languages(slug):
 def test_search_suggests_a_topics_tool_once_shown_and_keeps_violence_searches_as_counts(settings):
     kit.load.cache_clear()
     settings.SHOW_DRAFTS = False
+    settings.PARTS = ('irth',)                       # the calculator is a part's: installed here (test_parts.py)
     assert [m['path'] for m in kit.matching('كيفاش نقسمو الورث')] == ['/topics/family/tools/inheritance']   # open
     assert kit.matching('شنو هي الآجال') == []          # the dates wait for a person's check
     settings.SHOW_DRAFTS = True

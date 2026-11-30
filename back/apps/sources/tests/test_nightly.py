@@ -11,6 +11,7 @@ from django.core.management import call_command
 from django.core.management.base import CommandError
 
 from apps.corpus.models import Article, Text
+from apps.corpus.services import generation
 from apps.parliament.tests.pdfs import pdf_bytes
 from apps.search.models import SearchEntry
 from apps.sources.models import Issue, OcrRun, Page, TextSource
@@ -75,7 +76,10 @@ def test_the_night_fetches_reads_loads_and_indexes_each_new_issue(sgg, settings,
     (tmp_path / 'reports' / 'fetch_new_issues.json').write_text(json.dumps(
         {'begun': {}, 'finished': {}, 'failed': {'7410': 3}}))                     # three nights without a file
 
+    renewed = []
+    monkeypatch.setattr(generation, 'bump', lambda *scopes: renewed.append(scopes))
     out, err = run('fetch_new_issues', '--fetch', '--write', '--per-run', '1')
+    assert renewed == [()]                  # an issue was read: every kept answer is renewed, once, by the command
     lines = out.splitlines()
     assert re.fullmatch(r'list: 6 issues \(sha256 [0-9a-f]{16}…\); 3 not held since 2019-01-01: 7600, 7601, 7602', lines[0])
     assert lines[1] == 'left after 3 failed nights: 7410'
@@ -123,11 +127,30 @@ def test_without_fetch_the_night_says_what_it_would_fetch(sgg, settings, tmp_pat
     assert not (tmp_path / 'issues' / 'bo_ar' / 'BO_7601_ar.pdf').exists()
 
 
-def test_a_list_robots_txt_closes_stops_the_night(sgg):
+def test_a_list_robots_txt_closes_stops_the_night(sgg, monkeypatch):
+    renewed = []
+    monkeypatch.setattr(generation, 'bump', lambda *scopes: renewed.append(scopes))
     sgg.pages = {f'{SGG}/robots.txt': b'User-agent: *\nDisallow: /arabe/\n'}
     with pytest.raises(CommandError, match=r'robots\.txt'):
         run('fetch_new_issues', '--fetch')
     assert sgg.asked == [f'{SGG}/robots.txt']
+    assert renewed == []                    # nothing was read: the kept answers stay
+
+
+def test_a_run_that_finds_nothing_new_leaves_the_kept_answers_alone(sgg, settings, tmp_path, monkeypatch):
+    """The timer asks the SGG twice a day, by day, and most runs find nothing: manage.py empties nothing after this
+    command (READ_ONLY), and the command empties the kept answers itself only once it began to read an issue."""
+    import manage
+
+    install(monkeypatch, settings, tmp_path, model)
+    renewed = []
+    monkeypatch.setattr(generation, 'bump', lambda *scopes: renewed.append(scopes))
+    Issue.objects.create(edition='general_ar', number=7599, date='2026-10-29')
+    the_list(sgg, [sgg_row('7599', '2026-10-29')])
+    out, _ = run('fetch_new_issues', '--fetch', '--write', '--per-run', '1')
+    assert out.splitlines()[0].endswith('0 not held since 2019-01-01')
+    assert json.loads((tmp_path / 'reports' / 'fetch_new_issues.json').read_text())['asked']['newest'] == '7599'
+    assert renewed == [] and 'fetch_new_issues' in manage.READ_ONLY
 
 
 def test_the_conventions_kept_are_read_until_the_run_s_ceiling(sgg, settings, tmp_path, monkeypatch):

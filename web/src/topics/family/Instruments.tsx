@@ -2,14 +2,15 @@ import { Link } from 'react-router-dom';
 import { pick, refPath, useKitT, type Door } from '../kit/api';
 import { readAge, readDue } from '../kit/progress';
 import { daysUntil } from '../kit/tool/days';
+import { PARTS } from '../slot';
 
 /** The journeys whose day the reader may have given, the soonest limit first on the dates instrument. */
 const DATED = ['journeys/birth', 'journeys/heirs', 'journeys/divorce-agreement', 'journeys/talaq', 'journeys/shiqaq', 'journeys/kafala'];
 
-/** The family's instruments on its page (G4 of the family-papers review): the inheritance as a small family over
- *  one split bar, a child's years as their bars with the age the reader last chose, the next limit as a strip of days
- *  once a journey has the reader's day. Each opens its tool or page. A phone lays them in a row; a desk stacks them in
- *  its side column with a line each. */
+/** The family's instruments on its page (G4 of the family-papers review): a child's years as their bars with the age the
+ *  reader last chose, the next limit as a strip of days once a journey has the reader's day, and a part's tool by the
+ *  drawing the part brings (kit/part.ts, `instruments`). Each opens its tool or page. A phone lays them in a row; a desk stacks
+ *  them in its side column with a line each. */
 export default function Instruments({ slug, tools, side }: { slug: string; tools: Door[]; side: boolean }) {
   const { t, i18n } = useKitT();
   const lang = i18n.language === 'fr' ? 'fr' : 'ar';
@@ -22,7 +23,7 @@ export default function Instruments({ slug, tools, side }: { slug: string; tools
     dates: due ? t('journey.left', { days: t('days', { count: due.left }) }) : null,
   };
   const drawings: Record<string, React.ReactNode> = {
-    inheritance: <TreeMini />,
+    ...Object.fromEntries(PARTS.flatMap((p) => Object.entries(p.instruments?.[slug] ?? {})).map(([key, Drawing]) => [key, <Drawing />])),
     years: <YearsMini age={age ?? 9} />,
     dates: <DaysMini left={due?.left ?? null} />,
   };
@@ -41,22 +42,6 @@ export default function Instruments({ slug, tools, side }: { slug: string; tools
         </li>
       ))}
     </ul>
-  );
-}
-
-/** The deceased in ink, three heirs under, and the estate as one bar split among them. */
-function TreeMini() {
-  return (
-    <svg viewBox="0 0 120 56" aria-hidden="true" className="block h-14 w-full">
-      <path d="M60 14v8M30 22h60M30 22v6M90 22v6M60 22v6" strokeWidth="2" fill="none" className="stroke-field" />
-      <rect x="48" y="2" width="24" height="12" rx="4" className="fill-ink" />
-      {[18, 48, 78].map((x) => <rect key={x} x={x} y="28" width="24" height="11" rx="4" strokeWidth="2" className="fill-sheet stroke-[var(--t)]" />)}
-      <rect x="6" y="45" width="40" height="9" rx="2" className="fill-[var(--t)]" />
-      <rect x="47" y="45" width="20" height="9" className="fill-[var(--t)] opacity-70" />
-      <rect x="68" y="45" width="20" height="9" className="fill-[var(--t)] opacity-70" />
-      <rect x="89" y="45" width="15" height="9" className="fill-[var(--t)] opacity-45" />
-      <rect x="105" y="45" width="9" height="9" rx="2" className="fill-[var(--t)] opacity-25" />
-    </svg>
   );
 }
 

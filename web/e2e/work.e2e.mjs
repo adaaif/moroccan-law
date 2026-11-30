@@ -69,10 +69,11 @@ try {
   await page.goto(`${base}/topics/work/tools/end`);
   await page.getByRole('link', { name: 'كيفاش حسبنا؟' }).waitFor();
   const years = page.getByRole('group', { name: 'سنوات' });
-  await years.getByRole('button', { name: '+' }).click();
-  await years.getByRole('button', { name: '+' }).click();
+  // The kit's counter names each button with what it counts (HR24 of «Inheritance, the one»): «زيد واحد: سنوات».
+  await years.getByRole('button', { name: /^زيد واحد/ }).click();
+  await years.getByRole('button', { name: /^زيد واحد/ }).click();
   const leave = page.getByRole('group', { name: /أيام العطلة السنوية/ });
-  for (let i = 0; i < 10; i++) await leave.getByRole('button', { name: '+' }).click();
+  for (let i = 0; i < 10; i++) await leave.getByRole('button', { name: /^زيد واحد/ }).click();
   for (const amount of ['8.000,00', '16.083,77', '1.538,46', '42.000,00']) await page.getByText(`${amount} درهم`).first().waitFor();
   await page.getByText('25.622,23 درهم').first().waitFor();                                 // the total, on top
   assert.ok(await page.getByRole('link', { name: /المادة 53/ }).count() > 0, 'the severance cites art. 53');

@@ -41,10 +41,11 @@ def _encoded(value) -> bytes:
     return _control(11, len(value)) + b''.join(_encoded(v) for v in value)      # a list
 
 
-def database(low: int = LOW, high: int = HIGH) -> bytes:
-    """An IPv4 ASN database of one node: an address whose first bit is 0 belongs to `low`, the others to `high`."""
-    first = _encoded({'autonomous_system_number': (U32, low)})
-    second = _encoded({'autonomous_system_number': (U32, high)})
+def database(low: int = LOW, high: int = HIGH, *, records: tuple[dict, dict] | None = None) -> bytes:
+    """An IPv4 database of one node: an address whose first bit is 0 gets the first record, the others the second. By
+    default an ASN database, `low` and `high` the two operators; `records` gives the two records whole."""
+    first, second = (_encoded(record) for record in records or ({'autonomous_system_number': (U32, low)},
+                                                                {'autonomous_system_number': (U32, high)}))
 
     def record(offset: int) -> bytes:            # a pointer into the data section, past the node and the 16 zeros
         return (1 + 16 + offset).to_bytes(3, 'big')
@@ -87,6 +88,25 @@ def test_the_ceiling_holds_one_operators_browsers_together_and_no_other(geo, cod
     assert asked('not an address') == 200                             # no operator known: its address's day alone
 
 
+NAMED = ({'autonomous_system_number': (U32, LOW), 'autonomous_system_organization': 'Maroc Telecom'},
+         {'autonomous_system_number': (U32, HIGH)})
+CITIES = ({'city': {'names': {'en': 'Rabat'}}, 'subdivisions': [{'names': {'en': 'Rabat-Salé-Kénitra'}}]},
+          {'city': {'names': {'en': 'Paris'}}, 'subdivisions': [{'names': {'en': 'Paris'}}], 'country': {}})
+
+
+def test_an_addresss_city_and_its_operators_name_are_read_once_their_databases_are_there(geo):
+    assert operators.city('41.92.10.7') == '' and operators.operator_name('41.92.10.7') == ''     # no database yet
+    geo.mkdir()
+    (geo / operators.ASN).write_bytes(database(records=NAMED))
+    assert operators.operator_name('41.92.10.7') == 'Maroc Telecom'
+    assert operators.operator_name('196.200.1.7') == ''                 # an operator the database does not name
+    assert operators.city('41.92.10.7') == ''                           # the city database is fetched only on ask
+    (geo / operators.CITY).write_bytes(database(records=CITIES))
+    assert operators.city('41.92.10.7') == 'Rabat, Rabat-Salé-Kénitra'
+    assert operators.city('196.200.1.7') == 'Paris'                     # a city named as its region is said once
+    assert operators.city('not an address') == '' and operators.operator_name('2001:db8::1') == ''
+
+
 def _months() -> tuple[str, str]:
     today = date.today()
     return today.strftime('%Y-%m'), (today.replace(day=1) - timedelta(days=1)).strftime('%Y-%m')
@@ -127,3 +147,40 @@ def test_fetch_geoip_says_so_when_no_month_answers(geo, monkeypatch):
     with pytest.raises(CommandError, match=r'^no asn database could be fetched$'):
         call_command('fetch_geoip', stdout=StringIO(), stderr=StringIO())
     assert list(geo.iterdir()) == [] and operators.operator('41.92.10.7') is None
+
+
+def test_fetch_geoip_fetches_the_city_database_only_on_ask(geo, monkeypatch):
+    this, _ = _months()
+    asked = []
+
+    def urlopen(request, timeout):
+        asked.append(request.full_url)
+        return io.BytesIO(gzip.compress(database(records=CITIES if 'city' in request.full_url else NAMED)))
+
+    monkeypatch.setattr('urllib.request.urlopen', urlopen)
+    out = StringIO()
+    call_command('fetch_geoip', '--city', stdout=out, stderr=StringIO())
+    assert asked == [_url(this), _url(this).replace('asn', 'city')]
+    assert out.getvalue() == f'asn: {this}, 0 MB\ncity: {this}, 0 MB\n'
+    assert sorted(p.name for p in geo.iterdir()) == sorted([f'dbip-asn-lite-{this}.mmdb', operators.ASN,
+                                                            f'dbip-city-lite-{this}.mmdb', operators.CITY])
+    assert operators.city('41.92.10.7') == 'Rabat, Rabat-Salé-Kénitra'
+
+
+def test_fetch_geoip_says_so_when_the_city_database_does_not_answer(geo, monkeypatch):
+    def urlopen(request, timeout):
+        if 'city' in request.full_url:
+            raise urllib.error.HTTPError(request.full_url, 403, 'Forbidden', {}, None)
+        return io.BytesIO(gzip.compress(database()))
+
+    monkeypatch.setattr('urllib.request.urlopen', urlopen)
+    with pytest.raises(CommandError, match=r'^no city database could be fetched$'):
+        call_command('fetch_geoip', '--city', stdout=StringIO(), stderr=StringIO())
+    assert (geo / operators.ASN).exists() and not (geo / operators.CITY).exists()      # the operators' is kept
+
+
+def test_fetch_geoip_leaves_the_kept_answers_as_they_are():
+    """It writes files under GEOIP_DIR alone: after any command not in READ_ONLY, manage.py empties every kept answer."""
+    import manage
+
+    assert 'fetch_geoip' in manage.READ_ONLY

@@ -3,7 +3,7 @@ import { Route, Routes, useLocation, useParams } from 'react-router-dom';
 import NotFound from '@/features/corpus/NotFound';
 import { Note, Page, PageSkeleton } from '@/shared/components/ui';
 import { useTopic } from '@/features/topics/topics.api';
-import { OFFLINE, TOOLS, UNDER, underTool } from '../registry';
+import { fromPart, OFFLINE, TOOLS, UNDER, underTool } from '../registry';
 import { useKitT } from './api';
 import ChecklistPage from './ChecklistPage';
 import InfoPage from './InfoPage';
@@ -26,7 +26,7 @@ export default function TopicArea() {
       <Route path="reform/:key" element={<ReformPage slug={slug} />} />
       <Route path="changes" element={<ChangesPage slug={slug} />} />
       <Route path="tools/:key" element={<Tool slug={slug} />} />
-      {/* A tool with addresses of its own under its page (the inheritance calculator's families and readings). */}
+      {/* A tool with addresses of its own under its page (a common case's, its choices'). */}
       <Route path="tools/:key/*" element={<Tool slug={slug} />} />
       <Route path="review" element={<Suspense fallback={<Page width="reading"><PageSkeleton /></Page>}><ReviewDesk slug={slug} /></Suspense>} />
       <Route path="*" element={<NotFound />} />
@@ -51,7 +51,9 @@ function Tool({ slug }: { slug: string }) {
     return <Suspense fallback={<Page width="reading"><PageSkeleton /></Page>}><Component slug={slug} /></Suspense>;
   }
   // Without a network the topic cannot say whether the tool is shown: that is said, never «waiting for a check» (HM15 of
-  // the hard-moment review: offline, the open fine tool claimed it waited for a person's review).
+  // the hard-moment review: offline, the open fine tool claimed it waited for a person's review). A part's tool whose door
+  // the server does not give is not there at all: the server's PARTS does not name its part.
+  if (!door && !topic.isError && fromPart(slug, key)) return <NotFound />;
   if (!door) return <Page width="reading"><Note tone="warn"><p className="m-0 text-body">{t(topic.isError ? 'offlineTool' : 'notYet')}</p></Note></Page>;
   return (
     <Suspense fallback={<Page width="reading"><PageSkeleton /></Page>}>

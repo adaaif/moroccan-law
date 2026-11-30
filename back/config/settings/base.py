@@ -1,4 +1,5 @@
 import os
+import re
 import time
 import zoneinfo
 from datetime import UTC, datetime, timedelta
@@ -6,6 +7,7 @@ from pathlib import Path
 
 import tzdata
 from decouple import config
+from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
@@ -55,6 +57,7 @@ INSTALLED_APPS = [
     'apps.mcp',
     'apps.seo',
     'apps.analytics',
+    'apps.notes',
 ]
 
 MIDDLEWARE = [
@@ -329,8 +332,20 @@ SEARCH_ANSWER = config('SEARCH_ANSWER', default=False, cast=bool)
 # Drafts (topics' items, situations) shown, marked as drafts: in development, and on a server behind the password where
 # the few readers are the reviewers (25 Oct 2026). Off where the public reads: F17, nothing before a check.
 SHOW_DRAFTS = config('SHOW_DRAFTS', default=False, cast=bool)
-# DB-IP's free ASN database (`fetch_geoip`), which names an address's network operator for the day of reading's
-# READING_OPERATOR_CEILING (apps/corpus/services/operators.py).
+# The parts installed with the site's web build (web/src/parts/README.md: folders kept outside this repository, built
+# into the site at deploy), by name, comma-separated: «irth». A topic's door that says `part: <name>` is given only when
+# its part is named here, whatever `open`, a check or SHOW_DRAFTS say (apps/topics/services/kit/items.py, `shown`).
+# Empty by default: the site then shows none of those doors.
+PARTS = tuple(sorted({name.strip() for name in config('PARTS', default='').split(',') if name.strip()}))
+# What each installed part stands on (web/src/parts/README.md, «law.json»), kept as <name>.law.json, and the watch on
+# that law (`manage.py watch_parts`, after each fetch of the Bulletin), kept as watch.json beside them. deploy/deploy.sh
+# writes the parts' files there. Empty: CORPUS_DIR/parts.
+PARTS_LAW_DIR = config('PARTS_LAW_DIR', default='')
+# Who is written to when the Bulletin changes the law a part stands on (comma-separated addresses); empty, nobody: the
+# watch still tells the part's door, and its letter waits for an address.
+PARTS_LETTER_TO = [a.strip() for a in config('PARTS_LETTER_TO', default='').split(',') if a.strip()]
+# DB-IP's free databases (`fetch_geoip`): ASN, which names an address's network operator for the day of reading's
+# READING_OPERATOR_CEILING, and on ask (`--city`) the cities the notes' log shows (apps/corpus/services/operators.py).
 GEOIP_DIR = config('GEOIP_DIR', default=str(CORPUS_DIR / 'geo'))
 
 # The password in front of the whole site (apps.gate, 25 Oct 2026), while it is shown to a few; empty, none.
@@ -563,3 +578,75 @@ SITEMAPS_DIR = config('SITEMAPS_DIR', default=str(CORPUS_DIR / 'seo' / 'sitemaps
 INDEXNOW_KEY = config('INDEXNOW_KEY', default='')
 # The MCP service's threads for the tools (each holds a database connection while it works).
 MCP_THREADS = config('MCP_THREADS', default=4, cast=int)
+
+
+# The inheritance calculator's phone app, «الإرث المغربي» (the review «Inheritance, in the pocket», 18 Nov 2026, AP17–AP21
+# and AP32; apps/seo/services/phone_app.py). Each value is checked here, so a process refuses to start on one that would
+# tell every phone something wrong, rather than serve it.
+def _version(value: str) -> str:
+    """The engine's version as case.ts writes `ENGINE`: «2.0»."""
+    if not re.fullmatch(r'[0-9]+\.[0-9]+', value):
+        raise ImproperlyConfigured(f'APP_ENGINE_MIN is {value!r}: a version such as 2.0 is expected')
+    return value
+
+
+def _day(value: str) -> str:
+    """Empty, or a day written YYYY-MM-DD that the calendar has."""
+    if not value:
+        return ''
+    try:
+        if re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', value):
+            return datetime.strptime(value, '%Y-%m-%d').date().isoformat()
+    except ValueError:
+        pass
+    raise ImproperlyConfigured(f'APP_LAW_CHANGED is {value!r}: empty or a day such as 2027-01-31 is expected')
+
+
+def _fingerprints(value: str) -> list[str]:
+    """SHA-256 fingerprints of the app's signing certificates as Play Console shows them, «AB:CD:…» (32 pairs),
+    comma-separated; kept in capitals, as Android compares them."""
+    found = [part.strip().upper() for part in value.split(',') if part.strip()]
+    for each in found:
+        if not re.fullmatch(r'[0-9A-F]{2}(:[0-9A-F]{2}){31}', each):
+            raise ImproperlyConfigured(f'APP_ANDROID_SHA256 holds {each!r}: 32 pairs of hex digits joined by «:» are expected')
+    return found
+
+
+def _matching(name: str, pattern: str, said: str):
+    def check(value: str) -> str:
+        if value and not re.fullmatch(pattern, value):
+            raise ImproperlyConfigured(f'{name} is {value!r}: {said} is expected')
+        return value
+    return check
+
+
+# What the app reads once a day (GET /app/irth.json): the oldest engine whose results are still trusted, and the day from
+# which a law applies that older apps do not know (empty: none).
+APP_ENGINE_MIN = config('APP_ENGINE_MIN', default='2.1', cast=_version)
+APP_LAW_CHANGED = config('APP_LAW_CHANGED', default='', cast=_day)
+# The files that let the app open the calculator's links (/.well-known/): both name the app by its id (Android's package
+# and Apple's bundle id are the same), Android's with the signing certificates' fingerprints, Apple's with the developer
+# team's id. Without the id and its other half, a file answers 404. The id names the app's publisher's account, so it is
+# the server's to say, never the code's.
+APP_PACKAGE = config('APP_PACKAGE', default='', cast=_matching('APP_PACKAGE', r'[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+',
+                                                               "an app id such as org.example.app"))
+APP_ANDROID_SHA256 = config('APP_ANDROID_SHA256', default='', cast=_fingerprints)
+APP_IOS_TEAM_ID = config('APP_IOS_TEAM_ID', default='', cast=_matching('APP_IOS_TEAM_ID', r'[A-Z0-9]{10}', 'ten capitals or digits'))
+# Where /app and the calculator's line send a reader: the stores' pages once there are any, else the testers' group; with
+# none of the three set, /app says «قريبا» and the calculator says nothing.
+_HTTPS = r'https://[^\s"<>]+'
+APP_TESTERS_URL = config('APP_TESTERS_URL', default='', cast=_matching('APP_TESTERS_URL', _HTTPS, 'an https:// address'))
+APP_PLAY_URL = config('APP_PLAY_URL', default='', cast=_matching('APP_PLAY_URL', _HTTPS, 'an https:// address'))
+APP_IOS_URL = config('APP_IOS_URL', default='', cast=_matching('APP_IOS_URL', _HTTPS, 'an https:// address'))
+# The app's number in the App Store: with it the calculator's page carries Safari's own banner (apple-itunes-app).
+APP_IOS_ID = config('APP_IOS_ID', default='', cast=_matching('APP_IOS_ID', r'[0-9]{6,12}', 'the App Store id, digits'))
+# The app's own updates (AP20), for its Play builds: the folder the app's publishing script uploads each update to,
+# which GET /api/app/updates/manifest reads (apps/seo/services/app_updates.py) and nginx serves at /app/updates/
+# (deploy/nginx.conf, which names the server's CORPUS_DIR/app/updates: a value of its own here needs nginx changed too).
+APP_UPDATES_ROOT = Path(config('APP_UPDATES_ROOT', default=str(CORPUS_DIR / 'app' / 'updates')))
+
+# Notes sent to one reader by a link (apps.notes, /notes/<slug>): a folder each under NOTES_ROOT, holding its pages
+# (ar.html, fr.html), what they load and the files to download. Each page opened and each file downloaded is written
+# down, and kept NOTES_KEEP_DAYS days (/privacy says so). The public tree carries no note: the folder is export-ignored.
+NOTES_ROOT = Path(config('NOTES_ROOT', default=str(BASE_DIR / 'apps' / 'notes' / 'pages')))
+NOTES_KEEP_DAYS = config('NOTES_KEEP_DAYS', default=180, cast=int)
